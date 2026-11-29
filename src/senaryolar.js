@@ -8,8 +8,8 @@
    ============================================== */
 const SCENARIOS = [
 {
-  id: "is-kazasi", baslik: "Fabrikada patlama", ikon: "fabrika",
-  kurum: "ÇelikPelik Galaktik Döküm A.Ş.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
+  id: "is-kazasi", uzman: "İSG Uzmanı", soz: ["uzm", "ilt", "huk", "ik", "gm"], baslik: "Fabrikada patlama", ikon: "fabrika",
+  kurum: "Valyria Döküm Sanayi A.Ş.", ilham: "Buz ve Ateşin Şarkısı'ndaki Valyria çeliğinden: ustalığıyla övünen ama bir felakette sırrını kaybeden bir medeniyet.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
   ozet: "Gece vardiyasında ergitme ocağında küçük bir patlama oldu; iki çalışan yaralandı. Olay anının videosu WhatsApp gruplarından sosyal medyaya düştü.",
   kume: "kaza",
   asamalar: [
@@ -79,8 +79,8 @@ const SCENARIOS = [
   }
 },
 {
-  id: "ai-asistan", baslik: "Yapay zekâ asistanı yanlış konuştu", ikon: "robot",
-  kurum: "ParaPırıl Kuantum Bank", sektor: "Dijital banka · 1,8 milyon müşteri",
+  id: "ai-asistan", uzman: "Yapay Zekâ Ürün Sorumlusu", soz: ["dij", "huk", "uzm", "mus", "gm"], baslik: "Yapay zekâ asistanı yanlış konuştu", ikon: "robot",
+  kurum: "Gringot Dijital Bank", ilham: "Harry Potter'daki Gringotts'tan: bütün işi güven üzerine kurulu bir banka.", sektor: "Dijital banka · 1,8 milyon müşteri",
   ozet: "Bankanın yapay zekâ asistanı bazı müşterilere \"yüzde sıfır faizli kredi\" sözü verdi ve birine alaycı bir yanıt yazdı. Ekran görüntüleri yayılıyor.",
   kume: "kaza",
   asamalar: [
@@ -150,13 +150,13 @@ const SCENARIOS = [
   }
 },
 {
-  id: "deepfake", baslik: "CEO'nun sahte videosu", ikon: "video",
-  kurum: "Zıpzıp Yenilenebilir Enerji A.Ş.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
+  id: "deepfake", uzman: "Yatırımcı İlişkileri Direktörü", soz: ["dij", "uzm", "ik", "ilt", "gm"], baslik: "CEO'nun sahte videosu", ikon: "video",
+  kurum: "Okyanusya Enerji A.Ş.", ilham: "Bin Dokuz Yüz Seksen Dört'teki Okyanusya'dan: gerçeğin yeniden yazıldığı bir dünya.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
   ozet: "Genel müdürün \"İzmir santralini kapatıyor, 1.200 kişiyi çıkarıyoruz\" dediği bir video yayıldı. Video yapay zekâ ile üretilmiş, ama çok gerçekçi.",
   kume: "kurban",
   asamalar: [
     { b: "Video yayılıyor", d: "Video bir saatte 2 milyon kez izlendi. Hisse yüzde 8 düştü. Çalışanlar birbirini arıyor.",
-      g: [["X","Ekonomi hesabı","Zıpzıp Enerji 1.200 kişiyi çıkarıyor, genel müdür açıkladı!",420000,-0.8],["İç kanal","Santral çalışanı","İşten mi çıkarılıyoruz? Kimse bir şey söylemiyor.",2300,-0.9],["Haber","Borsa haber sitesi","Zıpzıp hissesinde sert düşüş.",90000,-0.6]],
+      g: [["X","Ekonomi hesabı","Okyanusya Enerji 1.200 kişiyi çıkarıyor, genel müdür açıkladı!",420000,-0.8],["İç kanal","Santral çalışanı","İşten mi çıkarılıyoruz? Kimse bir şey söylemiyor.",2300,-0.9],["Haber","Borsa haber sitesi","Okyanusya hissesinde sert düşüş.",90000,-0.6]],
       soru: "İlk hamlen ne?",
       ders: "Sahte içerikte hız her şeydir: doğrulanmış kanaldan gelen gerçek yüz, sahte videonun en güçlü cevabıdır.",
       op: [
@@ -175,7 +175,7 @@ const SCENARIOS = [
       ]},
     { b: "Yeni gelişme", d: "Bir haber sitesi, şirketin İzmir santralini gerçekten kapatmayı değerlendirdiğini gösteren bir iç sunumu yayımladı. Video sahte, ama planın bir kısmı gerçek.",
       k: "kaza", a: "Yarı doğru içerik ve şeffaflık eksikliği algısı",
-      g: [["Haber","Haber sitesi","Sahte video, gerçek plan: Zıpzıp'ın iç sunumu ortaya çıktı",200000,-0.7],["X","Sendika","Video sahteyse, bu sunum da mı sahte?",80000,-0.8],["İç kanal","Mühendis","Bize neden söylenmedi?",2300,-0.8]],
+      g: [["Haber","Haber sitesi","Sahte video, gerçek plan: Okyanusya'nın iç sunumu ortaya çıktı",200000,-0.7],["X","Sendika","Video sahteyse, bu sunum da mı sahte?",80000,-0.8],["İç kanal","Mühendis","Bize neden söylenmedi?",2300,-0.8]],
       soru: "Sızan sunuma nasıl yanıt veriyorsun?",
       ders: "Yarı doğru içerikle mücadelede tek yol tam doğruyu söylemektir; inkâr edilen her doğru, sahte videoya inandırıcılık kazandırır.",
       op: [
@@ -193,7 +193,7 @@ const SCENARIOS = [
         {m: "Konuyu kapat, sessiz kal", e: [-6,4,-6], s: "Soruların cevapsız kalması belirsizliği uzattı."}
       ]},
     { b: "Kapanış ve öğrenme", d: "Hisse toparlandı. Santral kararı üç ay sonra verilecek.",
-      g: [["Haber","Ekonomi gazetesi","Zıpzıp krizden nasıl çıktı?",50000,0.3],["İç kanal","Çalışan","En azından artık bize önce söylüyorlar.",2300,0.4],["X","Kullanıcı","Santral kararını yine videodan mı öğreneceğiz?",9000,-0.3]],
+      g: [["Haber","Ekonomi gazetesi","Okyanusya krizden nasıl çıktı?",50000,0.3],["İç kanal","Çalışan","En azından artık bize önce söylüyorlar.",2300,0.4],["X","Kullanıcı","Santral kararını yine videodan mı öğreneceğiz?",9000,-0.3]],
       soru: "Kriz kapanırken ne yapıyorsun?",
       ders: "İyi yönetilen bir kriz, kuruma itibar kazandıran bir vaka çalışmasına dönüşebilir.",
       op: [
@@ -221,8 +221,8 @@ const SCENARIOS = [
   }
 },
 {
-  id: "gida", baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
-  kurum: "ÖzhakikiKörfezKuantum Süt Ürünleri", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
+  id: "gida", uzman: "Kalite Güvence Müdürü", soz: ["ilt", "uzm", "gm", "huk", "ops"], baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
+  kurum: "Panem Süt ve Gıda A.Ş.", ilham: "Açlık Oyunları'ndaki Panem'den: imaj yönetiminin hayatta kalmak demek olduğu bir ülke.", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
   ozet: "Bir ilkokulda 23 öğrenci, okul öğle yemeğinin ardından hastaneye kaldırıldı. Veliler, öğrencilere dağıtılan ayranlardan şüpheleniyor.",
   kume: "kaza",
   asamalar: [
@@ -292,13 +292,13 @@ const SCENARIOS = [
   }
 },
 {
-  id: "siber", baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
-  kurum: "IşınlaGelsin Hiperkargo", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
+  id: "siber", uzman: "Bilgi Güvenliği Direktörü", soz: ["uzm", "dij", "huk", "ops", "gm"], baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
+  kurum: "Fogg Ekspres Kargo", ilham: "Seksen Günde Devri Âlem'deki Phileas Fogg'dan: verdiği sözü saati saatine tutan bir yolcu.", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
   ozet: "Yılın en yoğun alışveriş haftasında şirketin bütün sistemleri fidye yazılımıyla kilitlendi. Kargolar depolarda bekliyor, takip ekranı çalışmıyor.",
   kume: "kurban",
   asamalar: [
     { b: "Sistemler kilitlendi", d: "Takip sayfası açılmıyor. Kuryeler hangi paketi nereye götüreceğini bilmiyor. Şikâyetler patlıyor.",
-      g: [["X","Müşteri","Kargo takip sayfası iki saattir açılmıyor, siparişim nerede?",70000,-0.7],["Şikâyet sitesi","Müşteri","IşınlaGelsin'e ulaşılamıyor, çağrı merkezi kapalı.",15000,-0.8],["İç kanal","Bölge müdürü","Sistemler tamamen kilitli, kuryeler beklemede.",400,-0.7]],
+      g: [["X","Müşteri","Kargo takip sayfası iki saattir açılmıyor, siparişim nerede?",70000,-0.7],["Şikâyet sitesi","Müşteri","Fogg Ekspres'e ulaşılamıyor, çağrı merkezi kapalı.",15000,-0.8],["İç kanal","Bölge müdürü","Sistemler tamamen kilitli, kuryeler beklemede.",400,-0.7]],
       soru: "İlk iletişim hamlen ne?",
       ders: "Siber saldırıda kurum mağdurdur, ama müşteri de mağdurdur; ilk görev müşteriye ne olduğunu ve ne yapacağını söylemektir.",
       op: [
@@ -307,7 +307,7 @@ const SCENARIOS = [
         {m: "Sistemler açılana kadar sessiz kal", e: [-10,14,-8], s: "Sessizlik, \"kargolar kayboldu\" söylentilerini büyüttü."}
       ]},
     { b: "Ortaklar ve sahte SMS", d: "E-ticaret siteleri açıklama istiyor. Müşterilere \"gümrük ücreti ödeyin\" diyen sahte SMS'ler gelmeye başladı.",
-      g: [["Basın","E-ticaret derneği","Üyelerimize ne zaman net bilgi vereceksiniz?",0,-0.4],["X","Müşteri","IşınlaGelsin adına ödeme linki geldi, bu gerçek mi?",55000,-0.6],["Haber","Teknoloji haber sitesi","Kargo devinde fidye saldırısı: teslimatlar durdu",160000,-0.6]],
+      g: [["Basın","E-ticaret derneği","Üyelerimize ne zaman net bilgi vereceksiniz?",0,-0.4],["X","Müşteri","Fogg Ekspres adına ödeme linki geldi, bu gerçek mi?",55000,-0.6],["Haber","Teknoloji haber sitesi","Kargo devinde fidye saldırısı: teslimatlar durdu",160000,-0.6]],
       soru: "Ortaklar ve dolandırıcılık riski için ne yapıyorsun?",
       ders: "Kriz, dolandırıcılar için fırsattır; müşterini koruyan uyarı, en değerli açıklamadır.",
       op: [
@@ -335,7 +335,7 @@ const SCENARIOS = [
         {m: "Kuryelerden sosyal medyada paylaşım yapmamalarını iste", e: [-12,12,-18], s: "Talimatın ekran görüntüsü yayıldı ve tepki çekti."}
       ]},
     { b: "Kapanış ve öğrenme", d: "Teslimatlar normale döndü. Yönetim olay sonrası raporu yayımlayıp yayımlamamayı tartışıyor.",
-      g: [["LinkedIn","Lojistik uzmanı","Sektör bu krizden ders çıkarmalı.",18000,0.2],["X","Müşteri","Telafi kuponunu aldım, iletişim iyiydi.",7000,0.4],["Haber","Teknoloji sitesi","IşınlaGelsin güvenlik yatırımı yapacak mı?",40000,-0.1]],
+      g: [["LinkedIn","Lojistik uzmanı","Sektör bu krizden ders çıkarmalı.",18000,0.2],["X","Müşteri","Telafi kuponunu aldım, iletişim iyiydi.",7000,0.4],["Haber","Teknoloji sitesi","Fogg Ekspres güvenlik yatırımı yapacak mı?",40000,-0.1]],
       soru: "Kriz kapanırken ne yapıyorsun?",
       ders: "Olay sonrası rapor, kurumun bir dahaki krize hazır olduğunun en güçlü kanıtıdır.",
       op: [
@@ -346,7 +346,7 @@ const SCENARIOS = [
   ],
   hazir: {
     taslak: "Sistemlerimizde planlı bir bakım çalışması yapılmaktadır. Sistemlerimiz güvenlidir ve hiçbir veri sızmamıştır. Olası mağduriyetlerin giderilmesi için gerekli çalışmalar yapılmaktadır.",
-    aciklama: "Sistemlerimiz [tarih] günü bir fidye yazılımı saldırısına uğradı. Saldırganlar, güncellemesini zamanında yapmadığımız bir sunucudan girdi; bu bizim hatamızdır.\n\nSaldırganların müşteri bilgilerini ele geçirdiğini tespit ettik. Bilgileri etkilenen müşterilerimizi tek tek bilgilendiriyoruz ve KVKK Kurulu'na bildirim yaptık. Fidye ödemiyoruz; emniyetle birlikte çalışıyoruz.\n\nIşınlaGelsin sizden SMS ile hiçbir zaman ödeme istemez. Bu tür mesajlardaki bağlantılara tıklamayın.\n\nTeslimatlarımızın [tarih] tarihine kadar normale dönmesini bekliyoruz. Gecikme yaşayan müşterilerimize [telafi adımı] sunuyoruz.",
+    aciklama: "Sistemlerimiz [tarih] günü bir fidye yazılımı saldırısına uğradı. Saldırganlar, güncellemesini zamanında yapmadığımız bir sunucudan girdi; bu bizim hatamızdır.\n\nSaldırganların müşteri bilgilerini ele geçirdiğini tespit ettik. Bilgileri etkilenen müşterilerimizi tek tek bilgilendiriyoruz ve KVKK Kurulu'na bildirim yaptık. Fidye ödemiyoruz; emniyetle birlikte çalışıyoruz.\n\nFogg Ekspres sizden SMS ile hiçbir zaman ödeme istemez. Bu tür mesajlardaki bağlantılara tıklamayın.\n\nTeslimatlarımızın [tarih] tarihine kadar normale dönmesini bekliyoruz. Gecikme yaşayan müşterilerimize [telafi adımı] sunuyoruz.",
     sorular: [
       {soru: "Fidye ödeyecek misiniz?", cevap: "Hayır. Emniyet ve ilgili kurumlarla birlikte çalışıyoruz."},
       {soru: "Hangi veriler sızdı?", cevap: "Şu ana kadar doğruladığımız veri türleri [veri türleri]. Etkilenen herkesi tek tek bilgilendiriyoruz."},
@@ -363,13 +363,13 @@ const SCENARIOS = [
   }
 },
 {
-  id: "influencer", baslik: "Kampanya yüzü skandalı", ikon: "megafon",
-  kurum: "ŞıkırŞıkır Moda Evreni", sektor: "Hazır giyim markası · 85 mağaza",
+  id: "influencer", uzman: "Marka Direktörü", soz: ["dij", "ilt", "huk", "ik", "gm"], baslik: "Kampanya yüzü skandalı", ikon: "megafon",
+  kurum: "Runway Moda Evi", ilham: "Şeytan Marka Giyer'deki Runway dergisinden: markanın yüzünün her şey olduğu bir dünya.", sektor: "Hazır giyim markası · 85 mağaza",
   ozet: "Yeni sezon kampanyasının yüzü olan ünlü influencer'ın yıllar önceki ayrımcı paylaşımları, kampanyanın yayına girdiği gün yeniden gündeme geldi.",
   kume: "kaza",
   asamalar: [
     { b: "Eski paylaşımlar", d: "Kampanya sabah yayına girdi. Öğlen eski paylaşımların ekran görüntüleri yayılmaya başladı.",
-      g: [["X","Kullanıcı","ŞıkırŞıkır'ın yeni yüzünün eski paylaşımlarına bakın.",130000,-0.8],["TikTok","İçerik üreticisi","Bu markadan bir daha alışveriş yapmıyorum.",260000,-0.8],["Instagram","Sadık müşteri","Marka bunu bilmiyor muydu?",15000,-0.5]],
+      g: [["X","Kullanıcı","Runway'in yeni yüzünün eski paylaşımlarına bakın.",130000,-0.8],["TikTok","İçerik üreticisi","Bu markadan bir daha alışveriş yapmıyorum.",260000,-0.8],["Instagram","Sadık müşteri","Marka bunu bilmiyor muydu?",15000,-0.5]],
       soru: "İlk tepkin ne?",
       ders: "Bilmediğin konuda hızlı ama tedbirli ol: süre tanıyan bir ilk açıklama, aceleyle verilen karardan iyidir.",
       op: [
@@ -388,7 +388,7 @@ const SCENARIOS = [
       ]},
     { b: "Yeni gelişme", d: "Ajansın iç yazışması sızdı: paylaşımlar kampanyadan önce fark edilmiş ve \"tepki çeker ama konuşulur\" notuyla devam edilmiş. Marka müdürü de yazışmada.",
       k: "onlenebilir", a: "Riskin önceden bilinmesi (kasıt algısı)",
-      g: [["X","Gazeteci","Sızan yazışma: Marka, paylaşımları biliyordu.",210000,-0.95],["Haber","Ekonomi sitesi","\"Tepki çeker ama konuşulur\" notu ortaya çıktı",150000,-0.8],["#","Kullanıcı","#ŞıkırŞıkırÖzürDile gündemde 2. sırada",300000,-0.8]],
+      g: [["X","Gazeteci","Sızan yazışma: Marka, paylaşımları biliyordu.",210000,-0.95],["Haber","Ekonomi sitesi","\"Tepki çeker ama konuşulur\" notu ortaya çıktı",150000,-0.8],["X","Kullanıcı","#RunwayÖzürDile gündemde 2. sırada",300000,-0.8]],
       soru: "Sızan yazışmaya nasıl yanıt veriyorsun?",
       ders: "Kasıt algısı doğduğunda tek çıkış, kararın sahibi olarak açıkça özür dilemektir.",
       op: [

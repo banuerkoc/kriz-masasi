@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: beyaz bir yayın stüdyosu. Açılışta kendi kendine yayılan bir paylaşım ağı ve derse geri sayım; altında koyu sahnede dönen kriz radarı, solda senaryo kartları, sağda kriz ibresi; en altta akan gündem ve mühürle onaylanan plan. Tek, açık bir tema: beyaz zemin, bol boşluk. Renkler iki logodan: İKÇÜ kırmızısı, DEOSGB sarısı ve grisi. */
 :root{
@@ -13,7 +13,7 @@
   --stage:#fbfaf8; --stage-2:#ffffff; --stage-line:#ebe6e0; --stage-text:#26221f;
   --sun-t:#fff5d1; --red-t:#fce6e9; --teal-t:#ddf3ee; --orange-t:#ffecd9; --blue-t:#e3ecfc;
   color-scheme:light;
-  --f-display:"Unbounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-display:"Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-body:"Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --r:18px;
@@ -485,6 +485,146 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
 .vaka .ders-v{background:var(--sun-t);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin:0}
 .vaka .kaynak{font-size:13px;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap;margin:0}
 .vaka .kaynak a{color:var(--violet);font-weight:600}
+
+/* ================= Modern katman ================= */
+:root{--bg:#fafaf9;--surface:#ffffff;--ink:#1c1a19;--muted:#6b6560;--line:#e9e6e2;--soft:#f3f1ee;--r:20px;
+  --sh-1:0 1px 2px rgba(28,26,25,.05),0 6px 20px rgba(28,26,25,.05);--sh-2:0 2px 4px rgba(28,26,25,.05),0 18px 44px rgba(28,26,25,.10)}
+body{font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em}
+.opening,.top{background:#fff}
+.opening h2{font-weight:800;letter-spacing:-.04em}
+.btn{border-radius:12px;padding:11px 18px}
+.btn.big{border-radius:14px;padding:14px 22px}
+.btn.violet{background:var(--ink);color:#fff}
+.btn.violet:hover{filter:none;background:#000}
+.btn.ghost{border:1px solid var(--line);background:var(--surface)}
+.tabs a[aria-current="page"]{background:var(--ink)}
+.card,.vaka,.pcard,.karne,.planbox,.blk{box-shadow:var(--sh-1)}
+.badge b{background:var(--ink)}
+
+/* Adımlar: tek parça ilerleme çubuğu */
+.steps{gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px;justify-self:center;box-shadow:var(--sh-1)}
+.steps>span{display:none}
+.steps button{padding:8px 16px 8px 8px;border-radius:999px;font-size:14px}
+.steps button b{width:26px;height:26px;font-size:12px}
+.steps button[aria-current="step"]{background:var(--soft)}
+.steps button[aria-current="step"] b{background:var(--ink);box-shadow:none}
+body:not(.takim) .takim-only{display:none!important}
+@media (max-width:640px){.steps button{font-size:0;padding:6px}.steps button b{font-size:12px}.steps button[aria-current="step"]{font-size:13px;padding-right:12px}}
+
+/* Oyun biçimi */
+.modlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:880px;width:100%;justify-self:center}
+@media (max-width:640px){.modlar{grid-template-columns:minmax(0,1fr)}}
+.mod{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);transition:border-color .15s,box-shadow .15s,transform .15s}
+.mod:hover{transform:translateY(-2px);box-shadow:var(--sh-1)}
+.mod:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.mod[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 3px rgba(28,26,25,.08)}
+.mod-ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+.mod[aria-checked="true"] .mod-ic{background:var(--ink);color:#fff}
+.mod-ic svg{width:24px;height:24px}
+.mod-t{display:grid;gap:4px}
+.mod-t b{font-family:var(--f-display);font-size:18px;font-weight:800}
+.mod-t span{font-size:14px;color:var(--muted);line-height:1.45}
+
+/* Senaryo kartları */
+.choice{background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);min-height:0;padding:22px;gap:12px;border-radius:20px}
+.choice:hover{box-shadow:var(--sh-2);border-color:#dcd7d1}
+.choice::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc)}
+.choice .ic{background:var(--c);width:46px;height:46px;border-radius:14px}
+.choice .ic svg{width:24px;height:24px}
+.choice .kurum-ad{font-weight:700;font-size:14px;color:var(--ink)}
+.choice .meta{font-size:12.5px;color:var(--muted)}
+.choice .ilham{font-size:13px;color:var(--muted);font-style:italic;border-top:1px solid var(--line);padding-top:10px;margin:0}
+.choice .go{color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.choice .go::after{content:"→";font-size:18px;transition:transform .15s}
+.choice:hover .go::after{transform:translateX(4px)}
+.bar-t .ilham{font-size:13.5px;font-style:italic}
+
+/* Kriz masası */
+.takimad{display:grid;gap:6px;justify-items:center;width:100%;max-width:420px;justify-self:center}
+.takimad label{font-size:13px;font-weight:700;color:var(--muted)}
+.takimad input{width:100%;text-align:center;font-family:var(--f-display);font-weight:800;font-size:22px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}
+.takimad input:focus{outline:none;border-color:var(--ink)}
+.masa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;padding:26px clamp(14px,3vw,34px);border-radius:28px;background:radial-gradient(120% 120% at 50% 0%,#ffffff,#f4f1ec);border:1px solid var(--line);box-shadow:var(--sh-1);width:100%;max-width:1040px;justify-self:center}
+.masa-yuzey{grid-column:1/-1;position:relative;min-height:150px;border-radius:999px;background:linear-gradient(180deg,#e9dfd2,#d9c9b5);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -10px 24px rgba(110,80,50,.18),0 18px 36px rgba(80,60,40,.16);display:grid;place-items:center;text-align:center;padding:20px 12%;color:#3b2f25}
+.masa-yuzey::after{content:"";position:absolute;inset:10px;border-radius:999px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
+.masa-yuzey .eyebrow{color:#7a6553}
+.masa-yuzey strong{display:block;font-family:var(--f-display);font-size:clamp(17px,2.4vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.masa-yuzey small{display:block;font-size:13.5px;margin-top:6px;color:#5c4b3c}
+.masa-yuzey .soz-ok{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.masa-yuzey .soz-ok i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1.2s infinite}
+.koltuk{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;padding:14px 10px 12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);min-width:0;box-shadow:var(--sh-1);transition:border-color .2s,box-shadow .2s,transform .2s}
+.koltuk::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:62%;height:12px;border-radius:10px;background:#cfc6bc}
+.koltuk.ust::before{top:-9px}
+.koltuk.alt::before{bottom:-9px}
+.av-k{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--soft);color:var(--ink);font-family:var(--f-display);margin-bottom:2px}
+.koltuk small,.koltuk .u{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.3}
+.koltuk b,.koltuk .i{font-size:15px;font-weight:700;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.koltuk b.bos{color:#b5aea7;font-weight:600}
+.koltuk input{all:unset;box-sizing:border-box;width:100%;text-align:center;padding:4px 2px;border-bottom:1px dashed #d8d2cb}
+.koltuk input:focus{border-bottom:1.5px solid var(--ink)}
+.koltuk input::placeholder{color:#b5aea7;text-transform:none;letter-spacing:0}
+.koltuk[data-aktif="1"]{border-color:var(--coral);box-shadow:0 0 0 4px rgba(232,65,44,.14),var(--sh-2);transform:translateY(-3px)}
+.koltuk[data-aktif="1"] .av-k{background:var(--coral);color:#fff}
+.koltuk[data-aktif="1"]::before{background:var(--coral)}
+.koltuk .soz{position:absolute;top:-11px;right:10px;background:var(--coral);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px}
+.koltuk.alt .soz{top:auto;bottom:-11px}
+.masa.oyun{gap:16px 12px;padding:18px clamp(12px,2.4vw,26px);max-width:none}
+.masa.oyun .masa-yuzey{min-height:104px;padding:14px 10%}
+.masa.oyun .koltuk{padding:10px 8px}
+.masa.oyun .av-k{width:32px;height:32px;font-size:12px}
+.masa.oyun .koltuk b{font-size:13.5px}
+@media (max-width:640px){.masa{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.masa-yuzey{border-radius:40px;padding:16px}.masa.oyun .masa-yuzey{border-radius:32px}.koltuk .soz{right:6px}}
+@media (max-width:640px){.masa.oyun .av-k{display:none}.masa.oyun .koltuk{padding:9px 6px}.masa.oyun .koltuk small{font-size:10px}.masa.oyun{gap:14px 8px}}
+.masa-alt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1040px;width:100%;justify-self:center}
+
+/* Karar kartı */
+.karar{border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:var(--sh-2)}
+.ksoru{color:var(--ink);font-size:19px}
+.ksahip{margin:0;display:flex;gap:10px;align-items:center;background:#fff4f2;border-radius:12px;padding:10px 14px;font-size:14.5px}
+.ksahip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none;animation:blink 1.2s infinite}
+.secenek{border:1.5px solid var(--line);border-radius:16px;font-weight:600}
+.secenek:hover:not([disabled]){border-color:var(--ink)}
+.secenek b{background:var(--soft);border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.secenek[data-r="secili"]{border-color:var(--ink);background:var(--soft)}
+.secenek[data-r="secili"] b{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kilit{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kilit span{font-size:14px;color:var(--muted)}
+.kisayol{margin:0;font-size:12.5px;color:var(--muted)}
+@media (hover:none){.kisayol{display:none}}
+.asamalar li[data-s="aktif"]{background:var(--ink)}
+.sonuc{animation:fade .35s both}
+@media (min-width:1181px){.col-gauge{position:sticky;top:56px}}
+
+/* Son dakika */
+.toasts{position:fixed;right:16px;bottom:16px;align-content:end;z-index:40;display:grid;gap:10px;width:min(370px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh-2);display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;animation:toastIn .45s cubic-bezier(.2,1.2,.4,1) both;position:relative;overflow:hidden}
+.toast::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c,var(--coral))}
+.toast .av{width:34px;height:34px;border-radius:10px;font-size:11px}
+.toast p{margin:2px 0 0;font-size:14px;line-height:1.4}
+.toast small{display:block;font-size:12px;color:var(--muted)}
+.toast small b{color:var(--coral);font-family:var(--f-mono);letter-spacing:.06em;margin-right:4px}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+
+.flash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(28,12,10,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:fade .25s both}
+.flash-in{width:100%;max-width:580px;background:var(--surface);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.35);animation:flashIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.flash-top{background:var(--coral);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 22px;font-family:var(--f-mono);font-weight:700;letter-spacing:.16em;font-size:12.5px}
+.flash-top i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink .8s infinite}
+.flash-body{padding:24px 26px 26px;display:grid;gap:14px;justify-items:start}
+.flash-body .eyebrow{color:var(--coral)}
+.flash-body h2{font-size:clamp(24px,3.4vw,32px)}
+.flash-body p{margin:0;font-size:16.5px;line-height:1.6}
+.flash-post{width:100%;background:var(--soft);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.flash-post .row{display:flex;gap:10px;align-items:center}
+.flash-post .row .av{width:32px;height:32px;border-radius:10px;font-size:11px}
+.flash-post p{font-size:15px}
+.flash-post small{color:var(--muted);font-size:12.5px}
+@keyframes flashIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;box-shadow:inset 0 0 0 6px var(--coral),inset 0 0 120px rgba(232,65,44,.35);animation:alarm 1.2s ease-out forwards}
+@keyframes alarm{0%,40%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.toast,.flash,.flash-in,.sonuc,.masa-yuzey .soz-ok i,.ksahip::before{animation:none}body.alarm::after{animation:none;opacity:0}}
 </style>
 
 <header class="top">
@@ -524,8 +664,9 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
     <aside class="countdown">
       <span class="eyebrow">Nasıl oynanır?</span>
       <ol class="nasil">
+        <li><b>Bireysel ya da takım olarak gir.</b> Takımda kriz masası kurulur, her koltuğa bir isim yazılır.</li>
         <li><b>Krizi seç.</b> Altı senaryodan biri masaya gelir.</li>
-        <li><b>Beş aşamada karar ver.</b> Her seçim güveni, yayılımı ve çalışan moralini değiştirir. Üçüncü aşamada beklenmedik bir gelişme seni bekliyor.</li>
+        <li><b>Beş aşamada karar ver.</b> Her seçim güveni, yayılımı ve çalışan moralini değiştirir. Son dakika gelişmeleri ekrana düşer.</li>
         <li><b>Karneni al.</b> Puanın, doğru yollar ve onaya hazır açıklama planı.</li>
       </ol>
       <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Banu Erkoç · İKÇÜ Halkla İlişkiler ve Reklamcılık konuk dersi</p>
@@ -544,6 +685,8 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
   <nav class="steps" aria-label="Adımlar">
     <button type="button" data-step="secim"><b>1</b>Krizi seç</button>
     <span aria-hidden="true"></span>
+    <button type="button" data-step="masa" class="takim-only"><b>2</b>Masayı kur</button>
+    <span aria-hidden="true" class="takim-only"></span>
     <button type="button" data-step="yonet"><b>2</b>Krizi yönet</button>
     <span aria-hidden="true"></span>
     <button type="button" data-step="plan"><b>3</b>Karne ve plan</button>
@@ -552,9 +695,36 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
   <div class="step" id="st-secim">
     <div class="stephead">
       <h2>Hangi krizi yöneteceğiz?</h2>
-      <p>Bir senaryo seç. Kriz masası kurulur; her aşamada yeni gelişmeler gelir ve kararı sen verirsin.</p>
+      <p>Önce nasıl oynayacağını, sonra krizi seç. Her aşamada yeni gelişmeler gelir, kararı masa verir.</p>
+    </div>
+    <div class="modlar" role="radiogroup" aria-label="Oyun biçimi">
+      <button type="button" class="mod" role="radio" data-mod="bireysel" aria-checked="true">
+        <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <span class="mod-t"><b>Bireysel</b><span>Tek başına ya da projeksiyonda bütün sınıfla. Kararları sen verirsin.</span></span>
+      </button>
+      <button type="button" class="mod" role="radio" data-mod="takim" aria-checked="false">
+        <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M12.5 15.4c1-.3 2.2-.4 3.5-.4 3 0 5.2 2 6 5"/></svg></span>
+        <span class="mod-t"><b>Takım</b><span>Sınıfta gruplar halinde. Kriz masası kurulur, her koltuğa bir isim yazılır, her aşamada söz bir koltuğa geçer.</span></span>
+      </button>
     </div>
     <div class="choices" id="scenList" role="list"></div>
+  </div>
+
+  <div class="step" id="st-masa" hidden>
+    <div class="stephead">
+      <span class="eyebrow" id="masaEyebrow" style="color:var(--violet)">Kriz masası</span>
+      <h2>Masayı kur</h2>
+      <p>Takımına bir ad ver ve her koltuğa oturacak kişiyi yaz. Unvanları da değiştirebilirsin. Boş koltuk kalabilir.</p>
+    </div>
+    <div class="takimad">
+      <label for="takimAd">Takım adı</label>
+      <input id="takimAd" type="text" maxlength="40" placeholder="Örneğin: Masa 3" autocomplete="off">
+    </div>
+    <div class="masa" id="masaKur" data-edit="1"></div>
+    <div class="masa-alt">
+      <button class="btn ghost" type="button" data-goto="secim">← Krizi değiştir</button>
+      <button class="btn violet big" type="button" id="masaBasla">Masayı kur, krizi başlat →</button>
+    </div>
   </div>
 
   <div class="step" id="st-yonet" hidden>
@@ -563,9 +733,12 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
         <span class="eyebrow" id="scenEyebrow">Kriz</span>
         <h2 id="kurumAd"></h2>
         <p id="scenSummary"></p>
+        <p class="ilham" id="scenIlham"></p>
       </div>
       <button class="btn ghost" type="button" data-goto="secim">Krizi değiştir</button>
     </div>
+
+    <div class="masa oyun" id="masaBand" hidden></div>
 
     <div class="desk">
       <div class="col-feed">
@@ -580,7 +753,13 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
           <h3 id="kBaslik"></h3>
           <p class="kdurum" id="kDurum"></p>
           <p class="ksoru" id="kSoru"></p>
+          <p class="ksahip" id="kSahip" hidden></p>
           <div class="secenekler" id="kSecenek" role="group" aria-label="Seçenekler"></div>
+          <div class="kilit" id="kilitRow" hidden>
+            <button class="btn violet big" type="button" id="kilitBtn" disabled>Kararı kilitle</button>
+            <span id="kilitNot">Masada tartışın, bir seçenek işaretleyin.</span>
+          </div>
+          <p class="kisayol" id="kisayol">Klavye: A, B, C ile seç · Enter ile devam et</p>
           <div class="sonuc" id="kSonuc" hidden aria-live="polite">
             <p class="snc-baslik" id="sBaslik"></p>
             <p id="sMetin"></p>
@@ -721,6 +900,20 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
     <p class="eyebrow" id="setupEyebrow">Kriz masası kuruluyor</p>
     <h2 id="setupTitle"></h2>
     <p class="setup-sub" id="setupSub"></p>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="flash" id="flash" hidden role="dialog" aria-modal="true" aria-labelledby="flashTitle">
+  <div class="flash-in">
+    <div class="flash-top"><i></i>SON DAKİKA</div>
+    <div class="flash-body">
+      <span class="eyebrow" id="flashEyebrow"></span>
+      <h2 id="flashTitle"></h2>
+      <p id="flashText"></p>
+      <div class="flash-post" id="flashPost"></div>
+      <button class="btn violet big" type="button" id="flashBtn">Masaya dön</button>
+    </div>
   </div>
 </div>
 
@@ -868,8 +1061,8 @@ const PROMPTS = [
    ============================================== */
 const SCENARIOS = [
 {
-  id: "is-kazasi", baslik: "Fabrikada patlama", ikon: "fabrika",
-  kurum: "ÇelikPelik Galaktik Döküm A.Ş.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
+  id: "is-kazasi", uzman: "İSG Uzmanı", soz: ["uzm", "ilt", "huk", "ik", "gm"], baslik: "Fabrikada patlama", ikon: "fabrika",
+  kurum: "Valyria Döküm Sanayi A.Ş.", ilham: "Buz ve Ateşin Şarkısı'ndaki Valyria çeliğinden: ustalığıyla övünen ama bir felakette sırrını kaybeden bir medeniyet.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
   ozet: "Gece vardiyasında ergitme ocağında küçük bir patlama oldu; iki çalışan yaralandı. Olay anının videosu WhatsApp gruplarından sosyal medyaya düştü.",
   kume: "kaza",
   asamalar: [
@@ -939,8 +1132,8 @@ const SCENARIOS = [
   }
 },
 {
-  id: "ai-asistan", baslik: "Yapay zekâ asistanı yanlış konuştu", ikon: "robot",
-  kurum: "ParaPırıl Kuantum Bank", sektor: "Dijital banka · 1,8 milyon müşteri",
+  id: "ai-asistan", uzman: "Yapay Zekâ Ürün Sorumlusu", soz: ["dij", "huk", "uzm", "mus", "gm"], baslik: "Yapay zekâ asistanı yanlış konuştu", ikon: "robot",
+  kurum: "Gringot Dijital Bank", ilham: "Harry Potter'daki Gringotts'tan: bütün işi güven üzerine kurulu bir banka.", sektor: "Dijital banka · 1,8 milyon müşteri",
   ozet: "Bankanın yapay zekâ asistanı bazı müşterilere \"yüzde sıfır faizli kredi\" sözü verdi ve birine alaycı bir yanıt yazdı. Ekran görüntüleri yayılıyor.",
   kume: "kaza",
   asamalar: [
@@ -1010,13 +1203,13 @@ const SCENARIOS = [
   }
 },
 {
-  id: "deepfake", baslik: "CEO'nun sahte videosu", ikon: "video",
-  kurum: "Zıpzıp Yenilenebilir Enerji A.Ş.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
+  id: "deepfake", uzman: "Yatırımcı İlişkileri Direktörü", soz: ["dij", "uzm", "ik", "ilt", "gm"], baslik: "CEO'nun sahte videosu", ikon: "video",
+  kurum: "Okyanusya Enerji A.Ş.", ilham: "Bin Dokuz Yüz Seksen Dört'teki Okyanusya'dan: gerçeğin yeniden yazıldığı bir dünya.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
   ozet: "Genel müdürün \"İzmir santralini kapatıyor, 1.200 kişiyi çıkarıyoruz\" dediği bir video yayıldı. Video yapay zekâ ile üretilmiş, ama çok gerçekçi.",
   kume: "kurban",
   asamalar: [
     { b: "Video yayılıyor", d: "Video bir saatte 2 milyon kez izlendi. Hisse yüzde 8 düştü. Çalışanlar birbirini arıyor.",
-      g: [["X","Ekonomi hesabı","Zıpzıp Enerji 1.200 kişiyi çıkarıyor, genel müdür açıkladı!",420000,-0.8],["İç kanal","Santral çalışanı","İşten mi çıkarılıyoruz? Kimse bir şey söylemiyor.",2300,-0.9],["Haber","Borsa haber sitesi","Zıpzıp hissesinde sert düşüş.",90000,-0.6]],
+      g: [["X","Ekonomi hesabı","Okyanusya Enerji 1.200 kişiyi çıkarıyor, genel müdür açıkladı!",420000,-0.8],["İç kanal","Santral çalışanı","İşten mi çıkarılıyoruz? Kimse bir şey söylemiyor.",2300,-0.9],["Haber","Borsa haber sitesi","Okyanusya hissesinde sert düşüş.",90000,-0.6]],
       soru: "İlk hamlen ne?",
       ders: "Sahte içerikte hız her şeydir: doğrulanmış kanaldan gelen gerçek yüz, sahte videonun en güçlü cevabıdır.",
       op: [
@@ -1035,7 +1228,7 @@ const SCENARIOS = [
       ]},
     { b: "Yeni gelişme", d: "Bir haber sitesi, şirketin İzmir santralini gerçekten kapatmayı değerlendirdiğini gösteren bir iç sunumu yayımladı. Video sahte, ama planın bir kısmı gerçek.",
       k: "kaza", a: "Yarı doğru içerik ve şeffaflık eksikliği algısı",
-      g: [["Haber","Haber sitesi","Sahte video, gerçek plan: Zıpzıp'ın iç sunumu ortaya çıktı",200000,-0.7],["X","Sendika","Video sahteyse, bu sunum da mı sahte?",80000,-0.8],["İç kanal","Mühendis","Bize neden söylenmedi?",2300,-0.8]],
+      g: [["Haber","Haber sitesi","Sahte video, gerçek plan: Okyanusya'nın iç sunumu ortaya çıktı",200000,-0.7],["X","Sendika","Video sahteyse, bu sunum da mı sahte?",80000,-0.8],["İç kanal","Mühendis","Bize neden söylenmedi?",2300,-0.8]],
       soru: "Sızan sunuma nasıl yanıt veriyorsun?",
       ders: "Yarı doğru içerikle mücadelede tek yol tam doğruyu söylemektir; inkâr edilen her doğru, sahte videoya inandırıcılık kazandırır.",
       op: [
@@ -1053,7 +1246,7 @@ const SCENARIOS = [
         {m: "Konuyu kapat, sessiz kal", e: [-6,4,-6], s: "Soruların cevapsız kalması belirsizliği uzattı."}
       ]},
     { b: "Kapanış ve öğrenme", d: "Hisse toparlandı. Santral kararı üç ay sonra verilecek.",
-      g: [["Haber","Ekonomi gazetesi","Zıpzıp krizden nasıl çıktı?",50000,0.3],["İç kanal","Çalışan","En azından artık bize önce söylüyorlar.",2300,0.4],["X","Kullanıcı","Santral kararını yine videodan mı öğreneceğiz?",9000,-0.3]],
+      g: [["Haber","Ekonomi gazetesi","Okyanusya krizden nasıl çıktı?",50000,0.3],["İç kanal","Çalışan","En azından artık bize önce söylüyorlar.",2300,0.4],["X","Kullanıcı","Santral kararını yine videodan mı öğreneceğiz?",9000,-0.3]],
       soru: "Kriz kapanırken ne yapıyorsun?",
       ders: "İyi yönetilen bir kriz, kuruma itibar kazandıran bir vaka çalışmasına dönüşebilir.",
       op: [
@@ -1081,8 +1274,8 @@ const SCENARIOS = [
   }
 },
 {
-  id: "gida", baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
-  kurum: "ÖzhakikiKörfezKuantum Süt Ürünleri", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
+  id: "gida", uzman: "Kalite Güvence Müdürü", soz: ["ilt", "uzm", "gm", "huk", "ops"], baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
+  kurum: "Panem Süt ve Gıda A.Ş.", ilham: "Açlık Oyunları'ndaki Panem'den: imaj yönetiminin hayatta kalmak demek olduğu bir ülke.", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
   ozet: "Bir ilkokulda 23 öğrenci, okul öğle yemeğinin ardından hastaneye kaldırıldı. Veliler, öğrencilere dağıtılan ayranlardan şüpheleniyor.",
   kume: "kaza",
   asamalar: [
@@ -1152,13 +1345,13 @@ const SCENARIOS = [
   }
 },
 {
-  id: "siber", baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
-  kurum: "IşınlaGelsin Hiperkargo", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
+  id: "siber", uzman: "Bilgi Güvenliği Direktörü", soz: ["uzm", "dij", "huk", "ops", "gm"], baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
+  kurum: "Fogg Ekspres Kargo", ilham: "Seksen Günde Devri Âlem'deki Phileas Fogg'dan: verdiği sözü saati saatine tutan bir yolcu.", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
   ozet: "Yılın en yoğun alışveriş haftasında şirketin bütün sistemleri fidye yazılımıyla kilitlendi. Kargolar depolarda bekliyor, takip ekranı çalışmıyor.",
   kume: "kurban",
   asamalar: [
     { b: "Sistemler kilitlendi", d: "Takip sayfası açılmıyor. Kuryeler hangi paketi nereye götüreceğini bilmiyor. Şikâyetler patlıyor.",
-      g: [["X","Müşteri","Kargo takip sayfası iki saattir açılmıyor, siparişim nerede?",70000,-0.7],["Şikâyet sitesi","Müşteri","IşınlaGelsin'e ulaşılamıyor, çağrı merkezi kapalı.",15000,-0.8],["İç kanal","Bölge müdürü","Sistemler tamamen kilitli, kuryeler beklemede.",400,-0.7]],
+      g: [["X","Müşteri","Kargo takip sayfası iki saattir açılmıyor, siparişim nerede?",70000,-0.7],["Şikâyet sitesi","Müşteri","Fogg Ekspres'e ulaşılamıyor, çağrı merkezi kapalı.",15000,-0.8],["İç kanal","Bölge müdürü","Sistemler tamamen kilitli, kuryeler beklemede.",400,-0.7]],
       soru: "İlk iletişim hamlen ne?",
       ders: "Siber saldırıda kurum mağdurdur, ama müşteri de mağdurdur; ilk görev müşteriye ne olduğunu ve ne yapacağını söylemektir.",
       op: [
@@ -1167,7 +1360,7 @@ const SCENARIOS = [
         {m: "Sistemler açılana kadar sessiz kal", e: [-10,14,-8], s: "Sessizlik, \"kargolar kayboldu\" söylentilerini büyüttü."}
       ]},
     { b: "Ortaklar ve sahte SMS", d: "E-ticaret siteleri açıklama istiyor. Müşterilere \"gümrük ücreti ödeyin\" diyen sahte SMS'ler gelmeye başladı.",
-      g: [["Basın","E-ticaret derneği","Üyelerimize ne zaman net bilgi vereceksiniz?",0,-0.4],["X","Müşteri","IşınlaGelsin adına ödeme linki geldi, bu gerçek mi?",55000,-0.6],["Haber","Teknoloji haber sitesi","Kargo devinde fidye saldırısı: teslimatlar durdu",160000,-0.6]],
+      g: [["Basın","E-ticaret derneği","Üyelerimize ne zaman net bilgi vereceksiniz?",0,-0.4],["X","Müşteri","Fogg Ekspres adına ödeme linki geldi, bu gerçek mi?",55000,-0.6],["Haber","Teknoloji haber sitesi","Kargo devinde fidye saldırısı: teslimatlar durdu",160000,-0.6]],
       soru: "Ortaklar ve dolandırıcılık riski için ne yapıyorsun?",
       ders: "Kriz, dolandırıcılar için fırsattır; müşterini koruyan uyarı, en değerli açıklamadır.",
       op: [
@@ -1195,7 +1388,7 @@ const SCENARIOS = [
         {m: "Kuryelerden sosyal medyada paylaşım yapmamalarını iste", e: [-12,12,-18], s: "Talimatın ekran görüntüsü yayıldı ve tepki çekti."}
       ]},
     { b: "Kapanış ve öğrenme", d: "Teslimatlar normale döndü. Yönetim olay sonrası raporu yayımlayıp yayımlamamayı tartışıyor.",
-      g: [["LinkedIn","Lojistik uzmanı","Sektör bu krizden ders çıkarmalı.",18000,0.2],["X","Müşteri","Telafi kuponunu aldım, iletişim iyiydi.",7000,0.4],["Haber","Teknoloji sitesi","IşınlaGelsin güvenlik yatırımı yapacak mı?",40000,-0.1]],
+      g: [["LinkedIn","Lojistik uzmanı","Sektör bu krizden ders çıkarmalı.",18000,0.2],["X","Müşteri","Telafi kuponunu aldım, iletişim iyiydi.",7000,0.4],["Haber","Teknoloji sitesi","Fogg Ekspres güvenlik yatırımı yapacak mı?",40000,-0.1]],
       soru: "Kriz kapanırken ne yapıyorsun?",
       ders: "Olay sonrası rapor, kurumun bir dahaki krize hazır olduğunun en güçlü kanıtıdır.",
       op: [
@@ -1206,7 +1399,7 @@ const SCENARIOS = [
   ],
   hazir: {
     taslak: "Sistemlerimizde planlı bir bakım çalışması yapılmaktadır. Sistemlerimiz güvenlidir ve hiçbir veri sızmamıştır. Olası mağduriyetlerin giderilmesi için gerekli çalışmalar yapılmaktadır.",
-    aciklama: "Sistemlerimiz [tarih] günü bir fidye yazılımı saldırısına uğradı. Saldırganlar, güncellemesini zamanında yapmadığımız bir sunucudan girdi; bu bizim hatamızdır.\n\nSaldırganların müşteri bilgilerini ele geçirdiğini tespit ettik. Bilgileri etkilenen müşterilerimizi tek tek bilgilendiriyoruz ve KVKK Kurulu'na bildirim yaptık. Fidye ödemiyoruz; emniyetle birlikte çalışıyoruz.\n\nIşınlaGelsin sizden SMS ile hiçbir zaman ödeme istemez. Bu tür mesajlardaki bağlantılara tıklamayın.\n\nTeslimatlarımızın [tarih] tarihine kadar normale dönmesini bekliyoruz. Gecikme yaşayan müşterilerimize [telafi adımı] sunuyoruz.",
+    aciklama: "Sistemlerimiz [tarih] günü bir fidye yazılımı saldırısına uğradı. Saldırganlar, güncellemesini zamanında yapmadığımız bir sunucudan girdi; bu bizim hatamızdır.\n\nSaldırganların müşteri bilgilerini ele geçirdiğini tespit ettik. Bilgileri etkilenen müşterilerimizi tek tek bilgilendiriyoruz ve KVKK Kurulu'na bildirim yaptık. Fidye ödemiyoruz; emniyetle birlikte çalışıyoruz.\n\nFogg Ekspres sizden SMS ile hiçbir zaman ödeme istemez. Bu tür mesajlardaki bağlantılara tıklamayın.\n\nTeslimatlarımızın [tarih] tarihine kadar normale dönmesini bekliyoruz. Gecikme yaşayan müşterilerimize [telafi adımı] sunuyoruz.",
     sorular: [
       {soru: "Fidye ödeyecek misiniz?", cevap: "Hayır. Emniyet ve ilgili kurumlarla birlikte çalışıyoruz."},
       {soru: "Hangi veriler sızdı?", cevap: "Şu ana kadar doğruladığımız veri türleri [veri türleri]. Etkilenen herkesi tek tek bilgilendiriyoruz."},
@@ -1223,13 +1416,13 @@ const SCENARIOS = [
   }
 },
 {
-  id: "influencer", baslik: "Kampanya yüzü skandalı", ikon: "megafon",
-  kurum: "ŞıkırŞıkır Moda Evreni", sektor: "Hazır giyim markası · 85 mağaza",
+  id: "influencer", uzman: "Marka Direktörü", soz: ["dij", "ilt", "huk", "ik", "gm"], baslik: "Kampanya yüzü skandalı", ikon: "megafon",
+  kurum: "Runway Moda Evi", ilham: "Şeytan Marka Giyer'deki Runway dergisinden: markanın yüzünün her şey olduğu bir dünya.", sektor: "Hazır giyim markası · 85 mağaza",
   ozet: "Yeni sezon kampanyasının yüzü olan ünlü influencer'ın yıllar önceki ayrımcı paylaşımları, kampanyanın yayına girdiği gün yeniden gündeme geldi.",
   kume: "kaza",
   asamalar: [
     { b: "Eski paylaşımlar", d: "Kampanya sabah yayına girdi. Öğlen eski paylaşımların ekran görüntüleri yayılmaya başladı.",
-      g: [["X","Kullanıcı","ŞıkırŞıkır'ın yeni yüzünün eski paylaşımlarına bakın.",130000,-0.8],["TikTok","İçerik üreticisi","Bu markadan bir daha alışveriş yapmıyorum.",260000,-0.8],["Instagram","Sadık müşteri","Marka bunu bilmiyor muydu?",15000,-0.5]],
+      g: [["X","Kullanıcı","Runway'in yeni yüzünün eski paylaşımlarına bakın.",130000,-0.8],["TikTok","İçerik üreticisi","Bu markadan bir daha alışveriş yapmıyorum.",260000,-0.8],["Instagram","Sadık müşteri","Marka bunu bilmiyor muydu?",15000,-0.5]],
       soru: "İlk tepkin ne?",
       ders: "Bilmediğin konuda hızlı ama tedbirli ol: süre tanıyan bir ilk açıklama, aceleyle verilen karardan iyidir.",
       op: [
@@ -1248,7 +1441,7 @@ const SCENARIOS = [
       ]},
     { b: "Yeni gelişme", d: "Ajansın iç yazışması sızdı: paylaşımlar kampanyadan önce fark edilmiş ve \"tepki çeker ama konuşulur\" notuyla devam edilmiş. Marka müdürü de yazışmada.",
       k: "onlenebilir", a: "Riskin önceden bilinmesi (kasıt algısı)",
-      g: [["X","Gazeteci","Sızan yazışma: Marka, paylaşımları biliyordu.",210000,-0.95],["Haber","Ekonomi sitesi","\"Tepki çeker ama konuşulur\" notu ortaya çıktı",150000,-0.8],["#","Kullanıcı","#ŞıkırŞıkırÖzürDile gündemde 2. sırada",300000,-0.8]],
+      g: [["X","Gazeteci","Sızan yazışma: Marka, paylaşımları biliyordu.",210000,-0.95],["Haber","Ekonomi sitesi","\"Tepki çeker ama konuşulur\" notu ortaya çıktı",150000,-0.8],["X","Kullanıcı","#RunwayÖzürDile gündemde 2. sırada",300000,-0.8]],
       soru: "Sızan yazışmaya nasıl yanıt veriyorsun?",
       ders: "Kasıt algısı doğduğunda tek çıkış, kararın sahibi olarak açıkça özür dilemektir.",
       op: [
@@ -1418,9 +1611,25 @@ const chOf = k => CH[k] || {c:"#6b5f84", ab:String(k || "?").slice(0, 2).toUpper
 
 /* ---------------- Durum ---------------- */
 const $ = s => document.querySelector(s);
-const state = {scen: SCENARIOS[0], asama: 0, secimler: [], cevaplandi: false, guven: 55, yayilim: 25, moral: 60, kume: "kaza", bitti: false, lastPlan: null, view: "taslak"};
+const state = {mod: "bireysel", secili: -1, scen: SCENARIOS[0], asama: 0, secimler: [], cevaplandi: false, guven: 55, yayilim: 25, moral: 60, kume: "kaza", bitti: false, lastPlan: null, view: "taslak"};
 let downloads = null;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- Takım ve koltuklar ---------------- */
+const SEATS = {gm: "Genel Müdür", ilt: "Kurumsal İletişim Direktörü", huk: "Hukuk Müşaviri", uzm: "", ik: "İnsan Kaynakları Direktörü", ops: "Operasyon Direktörü", dij: "Dijital Medya Yöneticisi", mus: "Müşteri İlişkileri Yöneticisi"};
+const UST = ["gm", "ilt", "huk", "uzm"], ALT = ["ik", "ops", "dij", "mus"];
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("krizmasasi." + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("krizmasasi." + k, JSON.stringify(v)); } catch {} }
+};
+const takim = Object.assign({ad: "", isim: {}, unvan: {}}, store.get("takim", {}));
+const saveTakim = () => store.set("takim", takim);
+const unvanOf = k => takim.unvan[k] || (k === "uzm" ? state.scen.uzman : SEATS[k]);
+const isimOf = k => (takim.isim[k] || "").trim();
+const basHarf = t => t.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toLocaleUpperCase("tr");
+const sozSahibi = (i = state.asama) => state.scen.soz?.[i] || "gm";
+const kisi = k => isimOf(k) ? `${unvanOf(k)} ${isimOf(k)}` : unvanOf(k);
+const takimMi = () => state.mod === "takim";
 
 /* ---------------- Yardımcılar ---------------- */
 const fmtNum = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(".", ",") + " M" : n >= 1e3 ? Math.round(n/1e3) + " B" : String(n);
@@ -1553,7 +1762,7 @@ function drawRadar(now){
   /* merkez: kurum */
   const ab = state.scen.kurum.split(/\s+/).filter(Boolean).slice(0, 2).map(s => s[0]).join("").toLocaleUpperCase("tr");
   ctx.fillStyle = colors["--violet"]; ctx.beginPath(); ctx.arc(c, c, Math.max(18, w / 18), 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.font = `800 ${Math.max(12, w / 30)}px Unbounded, system-ui, sans-serif`; ctx.fillText(ab, c, c + 1);
+  ctx.fillStyle = "#fff"; ctx.font = `800 ${Math.max(12, w / 30)}px "Plus Jakarta Sans", system-ui, sans-serif`; ctx.fillText(ab, c, c + 1);
 }
 function radarLoop(now){ drawRadar(now); if (!reduceMotion) requestAnimationFrame(radarLoop); }
 
@@ -1572,7 +1781,9 @@ function renderScenList(){
     const [bg, fg] = SCEN_COLOR[s.ikon] || ["var(--blue-t)", "var(--blue)"];
     const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
     const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
-    b.append(ic, el("h3", {text: s.baslik}), el("p", {text: s.kurum + ". " + s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("span", {class: "go", text: "5 aşama · Masayı kur →"}));
+    b.append(ic, el("h3", {text: s.baslik}), el("div", {}, el("div", {class: "kurum-ad", text: s.kurum}), el("div", {class: "meta", text: s.sektor})),
+      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: s.ilham}),
+      el("span", {class: "go", text: takimMi() ? "5 aşama · Masayı kur" : "5 aşama · Krizi başlat"}));
     b.onclick = () => startScen(s.id);
     box.append(b);
   });
@@ -1583,9 +1794,14 @@ let step = "secim", chosen = false;
 function goStep(t){
   if (t !== "secim" && !chosen) t = "secim";
   if (t === "plan" && !state.bitti) t = "yonet";
+  if (t === "masa" && !takimMi()) t = "yonet";
   step = t;
-  ["secim", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
-  const order = ["secim", "yonet", "plan"];
+  ["secim", "masa", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
+  const order = ["secim", "masa", "yonet", "plan"];
+  let no = 0;
+  document.querySelectorAll(".steps button").forEach(b => { if (b.dataset.step !== "masa" || takimMi()) b.querySelector("b").textContent = ++no; });
+  if (t !== "yonet") toastTemizle();
+  if (t === "masa") renderMasa($("#masaKur"), true);
   document.querySelectorAll(".steps button").forEach(b => {
     const k = b.dataset.step;
     if (k === t) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
@@ -1593,7 +1809,7 @@ function goStep(t){
     b.disabled = (k !== "secim" && !chosen) || (k === "plan" && !state.bitti);
   });
   $("#opening").hidden = !(currentTab === "masa" && t === "secim");
-  if (t === "yonet") requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); });
+  if (t === "yonet"){ renderAll(); requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); }); }
   if (t === "plan") preparePlan();
   if (t === "secim" && !$("#opening").hidden) requestAnimationFrame(() => { netBuild(); });
   window.scrollTo({top: 0, behavior: "auto"});
@@ -1603,10 +1819,11 @@ function puan(){
   return clamp(state.guven * 0.45 + (100 - state.yayilim) * 0.3 + state.moral * 0.25 + best * 2);
 }
 function unvan(n){
-  if (n >= 85) return ["Kriz lideri", "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
-  if (n >= 70) return ["Çevik iletişimci", "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
-  if (n >= 50) return ["Gelişmeye açık", "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
-  return ["Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden dene."];
+  const t = takimMi();
+  if (n >= 85) return [t ? "Kriz lideri masa" : "Kriz lideri", t ? "Krizi sahiplendiniz, paydaşları korudunuz ve her aşamada öğrendiniz." : "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
+  if (n >= 70) return [t ? "Çevik masa" : "Çevik iletişimci", t ? "Kararlarınızın çoğu doğruydu; birkaç anda kriz sizden hızlı davrandı." : "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
+  if (n >= 50) return ["Gelişmeye açık", t ? "Bazı kararlar krizi büyüttü. Aşama derslerini masada birlikte konuşun." : "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
+  return [t ? "Kriz masayı yönetti" : "Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden deneyin."];
 }
 function renderKarne(){
   const n = puan(), [u, a] = unvan(n);
@@ -1615,26 +1832,36 @@ function renderKarne(){
   state.secimler.forEach((c, i) => {
     const as = state.scen.asamalar[i], o = as.op[c], bestOp = as.op.find(x => x.best);
     ol.append(el("li", {"data-r": o.best ? "iyi" : "kotu"}, el("em", {text: o.best ? "Doğru yol" : "Gözden geçir"}),
-      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
+      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), takimMi() ? el("small", {text: "Söz: " + kisi(sozSahibi(i))}) : null, o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
   });
   k.append(el("div", {class: "karne-puan"}, el("span", {class: "eyebrow", text: "Kriz karnesi"}), el("b", {text: String(n)}), el("strong", {text: u}), el("p", {style: "margin:0;color:var(--muted)", text: a}),
-    el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`})), ol);
+    el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`}),
+    takimMi() ? el("p", {style: "margin:6px 0 0;font-size:13px;color:var(--muted)", text: masaMetni()}) : null), ol);
 }
 function preparePlan(){
-  $("#planTitle").textContent = `${state.scen.kurum} · karne ${puan()}`;
+  $("#planTitle").textContent = (takimMi() && takim.ad ? takim.ad + " · " : "") + `${state.scen.kurum} · karne ${puan()}`;
   renderKarne();
   const stale = !state.lastPlan || state.lastPlan._scen !== state.scen.id || state.lastPlan._n !== state.secimler.join("");
   if (stale){ state.view = "taslak"; renderPlan(readyPlan()); }
 }
 function startScen(id){
   selectScen(id); chosen = true;
+  if (takimMi()){ goStep("masa"); return; }
+  masaKurulumu();
+}
+function masaMetni(){
+  const dolu = [...UST, ...ALT].filter(isimOf);
+  return "Masadakiler" + (takim.ad ? " · " + takim.ad : "") + ": " + (dolu.length ? dolu.map(k => `${unvanOf(k)} ${isimOf(k)}`).join(", ") : "koltuk isimleri yazılmadı");
+}
+function masaKurulumu(){
   const ov = $("#setup");
   $("#setupEyebrow").textContent = "Kriz masası kuruluyor";
   $("#setupTitle").textContent = state.scen.kurum;
-  $("#setupSub").textContent = state.scen.baslik;
+  const dolu = [...UST, ...ALT].filter(isimOf).length;
+  $("#setupSub").textContent = takimMi() ? `${takim.ad || "Takım"} · ${dolu} kişi masada · ${state.scen.baslik}` : state.scen.baslik;
   ov.hidden = false; ov.classList.remove("done", "go"); void ov.offsetWidth; ov.classList.add("go");
   let finished = false;
-  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); };
+  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); setTimeout(() => haberVer(0), 700); };
   setTimeout(() => { $("#setupEyebrow").textContent = "✓ Kriz masası kuruldu"; }, reduceMotion ? 300 : 1500);
   setTimeout(finish, reduceMotion ? 900 : 2700);
   ov.onclick = finish;
@@ -1698,6 +1925,13 @@ function renderAsama(){
   $("#kSoru").textContent = a.soru;
   const box = $("#kSecenek"); box.textContent = "";
   const secili = state.cevaplandi ? state.secimler[i] : -1;
+  const ks = $("#kSahip");
+  ks.hidden = !takimMi();
+  if (takimMi()){ const k = sozSahibi(); ks.textContent = `Bu aşamada söz ${kisi(k)}${isimOf(k) ? "" : " koltuğunda"}. Masa tartışır, son kararı o verir.`; }
+  $("#kilitRow").hidden = !takimMi() || state.cevaplandi;
+  $("#kilitBtn").disabled = state.secili < 0;
+  $("#kilitNot").textContent = state.secili < 0 ? "Masada tartışın, bir seçenek işaretleyin." : "Seçim değişebilir. Hazır olunca kilitleyin.";
+  $("#kisayol").textContent = state.cevaplandi ? "Klavye: Enter ile devam et" : takimMi() ? "Klavye: A, B, C ile işaretle · Enter ile kilitle" : "Klavye: A, B, C ile seç";
   sira(i).forEach((oi, pos) => {
     const o = a.op[oi];
     const b = el("button", {type: "button", class: "secenek"}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
@@ -1705,7 +1939,11 @@ function renderAsama(){
       b.disabled = true;
       if (o.best) b.dataset.r = "best";
       if (oi === secili && !o.best) b.dataset.r = "secili-kotu";
-    } else b.onclick = () => sec(oi);
+    } else {
+      if (takimMi() && state.secili === oi) b.dataset.r = "secili";
+      b.setAttribute("aria-pressed", String(takimMi() && state.secili === oi));
+      b.onclick = () => takimMi() ? (state.secili = oi, renderAsama()) : sec(oi);
+    }
     box.append(b);
   });
   const sn = $("#kSonuc");
@@ -1728,7 +1966,7 @@ function renderAsama(){
 function sec(oi){
   if (state.cevaplandi || state.bitti) return;
   const a = state.scen.asamalar[state.asama], o = a.op[oi];
-  state.secimler[state.asama] = oi; state.cevaplandi = true;
+  state.secimler[state.asama] = oi; state.cevaplandi = true; state.secili = -1;
   state.guven = clamp(state.guven + o.e[0]); state.yayilim = clamp(state.yayilim + o.e[1]); state.moral = clamp(state.moral + o.e[2]);
   if (a.k) state.kume = a.k;
   renderAll();
@@ -1737,12 +1975,13 @@ function sec(oi){
 function ilerle(){
   if (!state.cevaplandi) return;
   if (state.asama >= state.scen.asamalar.length - 1){ state.bitti = true; goStep("plan"); return; }
-  state.asama++; state.cevaplandi = false;
+  state.asama++; state.cevaplandi = false; state.secili = -1;
   renderAll();
-  $("#karar").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+  (takimMi() ? $("#masaBand") : $("#karar")).scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+  haberVer(state.asama);
 }
 
-function renderAll(){ renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
+function renderAll(){ if (takimMi()) renderMasa($("#masaBand"), false); $("#masaBand").hidden = !takimMi(); renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
 
 function baslangic(){
   const rep = $("#rep").value, hist = $("#hist").checked;
@@ -1750,7 +1989,7 @@ function baslangic(){
   state.yayilim = 25; state.moral = 60;
 }
 function reset(){
-  state.asama = 0; state.secimler = []; state.cevaplandi = false; state.bitti = false; state.kume = state.scen.kume; state.lastPlan = null;
+  state.asama = 0; state.secimler = []; state.cevaplandi = false; state.secili = -1; state.bitti = false; toastTemizle(); state.kume = state.scen.kume; state.lastPlan = null;
   baslangic();
   shown = new Set(); radar.born = new Map();
   $("#planOut").hidden = true; $("#stamp").classList.remove("on");
@@ -1762,6 +2001,7 @@ function selectScen(id){
   state.scen = s;
   $("#kurumAd").textContent = s.kurum; $("#scenEyebrow").textContent = s.baslik + " · " + s.sektor;
   $("#scenSummary").textContent = s.ozet;
+  $("#scenIlham").textContent = "Adın hikâyesi: " + s.ilham;
   reset();
 }
 
@@ -1834,7 +2074,7 @@ function updateApprove(){
 }
 function planText(p){
   const s = state.scen;
-  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} · Karne: ${puan()}`, "",
+  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} · Karne: ${puan()}`, ...(takimMi() ? [masaMetni()] : []), "",
     `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk: ${p.risk} · Strateji: ${p.strateji}`, p.degerlendirme || "", "", "İLK AÇIKLAMA", p.ilk_aciklama, "", "GAZETECİ SORULARI"];
   (p.sorular || []).forEach(q => lines.push("S: " + q.soru, "C: " + q.cevap));
   lines.push("", "KANAL PLANI"); (p.kanal_plani || []).forEach(x => lines.push(`${x.zaman}: ${x.aksiyon}`));
@@ -1904,6 +2144,7 @@ async function makePdf(){
     const s = state.scen, doc = $("#pdfdoc"); doc.textContent = "";
     const sec = (t, ...k) => doc.append(el("h2", {text: t}), ...k);
     doc.append(el("h1", {text: "Kriz İletişim Planı"}), el("p", {class: "muted", text: `${s.kurum} · ${s.baslik} · Karne ${puan()} · İnsan onaylı`}));
+    if (takimMi()) doc.append(el("p", {class: "muted", text: masaMetni()}));
     sec("Durum değerlendirmesi", el("p", {text: `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk puanı: ${p.risk} · Strateji: ${p.strateji}`}), el("p", {text: p.degerlendirme || ""}));
     sec("İlk açıklama", el("div", {class: "box", text: p.ilk_aciklama}));
     const qa = el("div"); (p.sorular || []).forEach(q => qa.append(el("p", {}, el("strong", {text: q.soru})), el("p", {class: "muted", text: q.cevap})));
@@ -1929,6 +2170,79 @@ async function copy(text, btn){
   try { await navigator.clipboard.writeText(text); btn.textContent = "Kopyalandı"; }
   catch { btn.textContent = "Kopyalanamadı, metni seç"; }
   setTimeout(() => btn.textContent = old, 1800);
+}
+
+/* ---------------- Kriz masası görseli ---------------- */
+function renderMasa(box, edit){
+  box.textContent = "";
+  const aktif = !edit && sozSahibi();
+  const koltuk = (k, yer) => {
+    const d = el("div", {class: "koltuk " + yer, "data-k": k, "data-aktif": aktif === k ? "1" : "0"});
+    const av = el("span", {class: "av-k", "aria-hidden": "true", text: basHarf(isimOf(k) || unvanOf(k))});
+    if (edit){
+      const u = el("input", {class: "u", type: "text", maxlength: "40", value: unvanOf(k), "aria-label": "Koltuk unvanı"});
+      const i = el("input", {class: "i", type: "text", maxlength: "40", value: isimOf(k), placeholder: "İsim yaz", "aria-label": unvanOf(k) + " koltuğundaki kişi"});
+      u.oninput = () => { const v = u.value.trim(); if (v && v !== (k === "uzm" ? state.scen.uzman : SEATS[k])) takim.unvan[k] = v; else delete takim.unvan[k]; i.setAttribute("aria-label", unvanOf(k) + " koltuğundaki kişi"); saveTakim(); };
+      i.oninput = () => { takim.isim[k] = i.value; av.textContent = basHarf(i.value.trim() || unvanOf(k)); saveTakim(); };
+      d.append(av, u, i);
+    } else {
+      d.append(av, el("small", {text: unvanOf(k)}), el("b", {class: isimOf(k) ? "" : "bos", text: isimOf(k) || "Boş koltuk"}));
+      if (aktif === k) d.append(el("span", {class: "soz", text: "SÖZ SENDE"}));
+    }
+    return d;
+  };
+  UST.forEach(k => box.append(koltuk(k, "ust")));
+  const y = el("div", {class: "masa-yuzey"});
+  if (edit) y.append(el("div", {}, el("span", {class: "eyebrow", text: state.scen.baslik}), el("strong", {text: state.scen.kurum}), el("small", {text: "Kriz masası · 8 koltuk"})));
+  else y.append(el("div", {}, el("span", {class: "eyebrow", text: (takim.ad || "Kriz masası") + " · Aşama " + (state.asama + 1) + " / " + state.scen.asamalar.length}),
+    el("strong", {text: state.scen.asamalar[state.asama].b}), el("span", {class: "soz-ok"}, el("i"), document.createTextNode("Söz: " + kisi(aktif)))));
+  box.append(y);
+  ALT.forEach(k => box.append(koltuk(k, "alt")));
+}
+
+/* ---------------- Son dakika: bildirimler ve flaş haber ---------------- */
+let toastTimers = [];
+function toastTemizle(){ toastTimers.forEach(clearTimeout); toastTimers = []; const t = $("#toasts"); if (t) t.textContent = ""; }
+function toastGoster(x, gecikme){
+  toastTimers.push(setTimeout(() => {
+    if (step !== "yonet" || currentTab !== "masa") return;
+    const ch = chOf(x.kanal);
+    const t = el("div", {class: "toast", style: `--c:${ch.c}`, role: "status"},
+      el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
+      el("div", {}, el("small", {}, el("b", {text: "YENİ"}), document.createTextNode(`${x.kaynak} · ${x.kanal}`)), el("p", {text: x.metin})));
+    const kapat = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
+    t.onclick = kapat;
+    const box = $("#toasts"); box.prepend(t);
+    while (box.children.length > 3) box.lastChild.remove();
+    toastTimers.push(setTimeout(kapat, 7000));
+  }, gecikme));
+}
+function haberVer(i){
+  const a = state.scen.asamalar[i]; if (!a) return;
+  toastTemizle();
+  const sinyaller = a.g.map(([kanal, kaynak, metin, erisim, duygu]) => ({kanal, kaynak, metin, erisim, duygu}));
+  const sirali = sinyaller.slice().sort((x, y) => (y.erisim || 0) - (x.erisim || 0));
+  const toastlar = list => list.slice(0, 3).forEach((x, j) => toastGoster(x, 400 + j * (reduceMotion ? 300 : 1100)));
+  if (a.k){ flasAc(a, sirali[0], i, () => toastlar(sirali.slice(1))); }
+  else toastlar(sirali);
+}
+let flasKapat = null;
+function flasAc(a, x, i, sonra){
+  const f = $("#flash");
+  $("#flashEyebrow").textContent = `Aşama ${i + 1} · ${state.scen.kurum}`;
+  $("#flashTitle").textContent = a.b === "Yeni gelişme" ? "Masaya yeni bir bilgi düştü" : a.b;
+  $("#flashText").textContent = a.d;
+  const post = $("#flashPost"); post.textContent = "";
+  if (x){
+    const ch = chOf(x.kanal);
+    post.append(el("div", {class: "row"}, el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}), el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal}))),
+      el("p", {text: x.metin}), x.erisim ? el("small", {text: fmtNum(x.erisim) + " kişi gördü"}) : null);
+  }
+  $("#flashBtn").textContent = takimMi() ? "Masayı topla, devam et" : "Masaya dön";
+  f.hidden = false;
+  document.body.classList.remove("alarm"); void document.body.offsetWidth; document.body.classList.add("alarm");
+  setTimeout(() => $("#flashBtn").focus(), 60);
+  flasKapat = () => { f.hidden = true; document.body.classList.remove("alarm"); flasKapat = null; $("#kSecenek button")?.focus({preventScroll: true}); sonra && sonra(); };
 }
 
 /* ---------------- Prompt kütüphanesi ---------------- */
@@ -2071,6 +2385,34 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 document.querySelectorAll(".steps button").forEach(b => b.onclick = () => goStep(b.dataset.step));
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goStep(b.dataset.goto));
 $("#nextBtn").onclick = ilerle;
+$("#kilitBtn").onclick = () => { if (state.secili >= 0) sec(state.secili); };
+$("#flashBtn").onclick = () => flasKapat && flasKapat();
+$("#flash").addEventListener("click", e => { if (e.target.id === "flash" && flasKapat) flasKapat(); });
+$("#masaBasla").onclick = () => { takim.ad = $("#takimAd").value.trim(); saveTakim(); masaKurulumu(); };
+$("#takimAd").oninput = e => { takim.ad = e.target.value.trim(); saveTakim(); };
+function modSec(m){
+  state.mod = m; store.set("mod", m);
+  document.body.classList.toggle("takim", m === "takim");
+  document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === m)));
+  renderScenList();
+  if (chosen && step !== "secim"){ goStep("secim"); }
+}
+document.querySelectorAll(".mod").forEach(b => {
+  b.onclick = () => modSec(b.dataset.mod);
+  b.onkeydown = e => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)){ e.preventDefault(); const o = b.dataset.mod === "takim" ? "bireysel" : "takim"; modSec(o); document.querySelector(`.mod[data-mod="${o}"]`).focus(); } };
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && flasKapat){ flasKapat(); return; }
+  if (currentTab !== "masa" || step !== "yonet" || !$("#flash").hidden || !$("#setup").hidden) return;
+  const tgt = e.target instanceof Element ? e.target : document.body;
+  if (tgt.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLocaleLowerCase("tr");
+  const idx = {a: 0, b: 1, c: 2, "1": 0, "2": 1, "3": 2}[k];
+  if (idx != null && !state.cevaplandi){ document.querySelectorAll("#kSecenek button")[idx]?.click(); e.preventDefault(); }
+  else if (e.key === "Enter" && !tgt.closest("button, a")){
+    if (state.cevaplandi) ilerle(); else if (takimMi() && state.secili >= 0) sec(state.secili);
+  }
+});
 
 /* ---------------- Bağlantılar ---------------- */
 $("#resetBtn").onclick = reset;
@@ -2087,6 +2429,10 @@ new MutationObserver(() => { readColors(); netColors(); drawRadar(performance.no
 
 /* ---------------- Başlangıç ---------------- */
 radar.cv = $("#radar"); radar.ctx = radar.cv.getContext("2d"); readColors();
+state.mod = store.get("mod", "bireysel") === "takim" ? "takim" : "bireysel";
+document.body.classList.toggle("takim", takimMi());
+document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === state.mod)));
+$("#takimAd").value = takim.ad || "";
 renderScenList(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
 sizeRadar();
 if (reduceMotion) drawRadar(performance.now()); else requestAnimationFrame(radarLoop);

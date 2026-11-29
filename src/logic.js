@@ -9,9 +9,25 @@ const chOf = k => CH[k] || {c:"#6b5f84", ab:String(k || "?").slice(0, 2).toUpper
 
 /* ---------------- Durum ---------------- */
 const $ = s => document.querySelector(s);
-const state = {scen: SCENARIOS[0], asama: 0, secimler: [], cevaplandi: false, guven: 55, yayilim: 25, moral: 60, kume: "kaza", bitti: false, lastPlan: null, view: "taslak"};
+const state = {mod: "bireysel", secili: -1, scen: SCENARIOS[0], asama: 0, secimler: [], cevaplandi: false, guven: 55, yayilim: 25, moral: 60, kume: "kaza", bitti: false, lastPlan: null, view: "taslak"};
 let downloads = null;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- Takım ve koltuklar ---------------- */
+const SEATS = {gm: "Genel Müdür", ilt: "Kurumsal İletişim Direktörü", huk: "Hukuk Müşaviri", uzm: "", ik: "İnsan Kaynakları Direktörü", ops: "Operasyon Direktörü", dij: "Dijital Medya Yöneticisi", mus: "Müşteri İlişkileri Yöneticisi"};
+const UST = ["gm", "ilt", "huk", "uzm"], ALT = ["ik", "ops", "dij", "mus"];
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("krizmasasi." + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("krizmasasi." + k, JSON.stringify(v)); } catch {} }
+};
+const takim = Object.assign({ad: "", isim: {}, unvan: {}}, store.get("takim", {}));
+const saveTakim = () => store.set("takim", takim);
+const unvanOf = k => takim.unvan[k] || (k === "uzm" ? state.scen.uzman : SEATS[k]);
+const isimOf = k => (takim.isim[k] || "").trim();
+const basHarf = t => t.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toLocaleUpperCase("tr");
+const sozSahibi = (i = state.asama) => state.scen.soz?.[i] || "gm";
+const kisi = k => isimOf(k) ? `${unvanOf(k)} ${isimOf(k)}` : unvanOf(k);
+const takimMi = () => state.mod === "takim";
 
 /* ---------------- Yardımcılar ---------------- */
 const fmtNum = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(".", ",") + " M" : n >= 1e3 ? Math.round(n/1e3) + " B" : String(n);
@@ -144,7 +160,7 @@ function drawRadar(now){
   /* merkez: kurum */
   const ab = state.scen.kurum.split(/\s+/).filter(Boolean).slice(0, 2).map(s => s[0]).join("").toLocaleUpperCase("tr");
   ctx.fillStyle = colors["--violet"]; ctx.beginPath(); ctx.arc(c, c, Math.max(18, w / 18), 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.font = `800 ${Math.max(12, w / 30)}px Unbounded, system-ui, sans-serif`; ctx.fillText(ab, c, c + 1);
+  ctx.fillStyle = "#fff"; ctx.font = `800 ${Math.max(12, w / 30)}px "Plus Jakarta Sans", system-ui, sans-serif`; ctx.fillText(ab, c, c + 1);
 }
 function radarLoop(now){ drawRadar(now); if (!reduceMotion) requestAnimationFrame(radarLoop); }
 
@@ -163,7 +179,9 @@ function renderScenList(){
     const [bg, fg] = SCEN_COLOR[s.ikon] || ["var(--blue-t)", "var(--blue)"];
     const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
     const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
-    b.append(ic, el("h3", {text: s.baslik}), el("p", {text: s.kurum + ". " + s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("span", {class: "go", text: "5 aşama · Masayı kur →"}));
+    b.append(ic, el("h3", {text: s.baslik}), el("div", {}, el("div", {class: "kurum-ad", text: s.kurum}), el("div", {class: "meta", text: s.sektor})),
+      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: s.ilham}),
+      el("span", {class: "go", text: takimMi() ? "5 aşama · Masayı kur" : "5 aşama · Krizi başlat"}));
     b.onclick = () => startScen(s.id);
     box.append(b);
   });
@@ -174,9 +192,14 @@ let step = "secim", chosen = false;
 function goStep(t){
   if (t !== "secim" && !chosen) t = "secim";
   if (t === "plan" && !state.bitti) t = "yonet";
+  if (t === "masa" && !takimMi()) t = "yonet";
   step = t;
-  ["secim", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
-  const order = ["secim", "yonet", "plan"];
+  ["secim", "masa", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
+  const order = ["secim", "masa", "yonet", "plan"];
+  let no = 0;
+  document.querySelectorAll(".steps button").forEach(b => { if (b.dataset.step !== "masa" || takimMi()) b.querySelector("b").textContent = ++no; });
+  if (t !== "yonet") toastTemizle();
+  if (t === "masa") renderMasa($("#masaKur"), true);
   document.querySelectorAll(".steps button").forEach(b => {
     const k = b.dataset.step;
     if (k === t) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
@@ -184,7 +207,7 @@ function goStep(t){
     b.disabled = (k !== "secim" && !chosen) || (k === "plan" && !state.bitti);
   });
   $("#opening").hidden = !(currentTab === "masa" && t === "secim");
-  if (t === "yonet") requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); });
+  if (t === "yonet"){ renderAll(); requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); }); }
   if (t === "plan") preparePlan();
   if (t === "secim" && !$("#opening").hidden) requestAnimationFrame(() => { netBuild(); });
   window.scrollTo({top: 0, behavior: "auto"});
@@ -194,10 +217,11 @@ function puan(){
   return clamp(state.guven * 0.45 + (100 - state.yayilim) * 0.3 + state.moral * 0.25 + best * 2);
 }
 function unvan(n){
-  if (n >= 85) return ["Kriz lideri", "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
-  if (n >= 70) return ["Çevik iletişimci", "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
-  if (n >= 50) return ["Gelişmeye açık", "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
-  return ["Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden dene."];
+  const t = takimMi();
+  if (n >= 85) return [t ? "Kriz lideri masa" : "Kriz lideri", t ? "Krizi sahiplendiniz, paydaşları korudunuz ve her aşamada öğrendiniz." : "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
+  if (n >= 70) return [t ? "Çevik masa" : "Çevik iletişimci", t ? "Kararlarınızın çoğu doğruydu; birkaç anda kriz sizden hızlı davrandı." : "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
+  if (n >= 50) return ["Gelişmeye açık", t ? "Bazı kararlar krizi büyüttü. Aşama derslerini masada birlikte konuşun." : "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
+  return [t ? "Kriz masayı yönetti" : "Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden deneyin."];
 }
 function renderKarne(){
   const n = puan(), [u, a] = unvan(n);
@@ -206,26 +230,36 @@ function renderKarne(){
   state.secimler.forEach((c, i) => {
     const as = state.scen.asamalar[i], o = as.op[c], bestOp = as.op.find(x => x.best);
     ol.append(el("li", {"data-r": o.best ? "iyi" : "kotu"}, el("em", {text: o.best ? "Doğru yol" : "Gözden geçir"}),
-      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
+      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), takimMi() ? el("small", {text: "Söz: " + kisi(sozSahibi(i))}) : null, o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
   });
   k.append(el("div", {class: "karne-puan"}, el("span", {class: "eyebrow", text: "Kriz karnesi"}), el("b", {text: String(n)}), el("strong", {text: u}), el("p", {style: "margin:0;color:var(--muted)", text: a}),
-    el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`})), ol);
+    el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`}),
+    takimMi() ? el("p", {style: "margin:6px 0 0;font-size:13px;color:var(--muted)", text: masaMetni()}) : null), ol);
 }
 function preparePlan(){
-  $("#planTitle").textContent = `${state.scen.kurum} · karne ${puan()}`;
+  $("#planTitle").textContent = (takimMi() && takim.ad ? takim.ad + " · " : "") + `${state.scen.kurum} · karne ${puan()}`;
   renderKarne();
   const stale = !state.lastPlan || state.lastPlan._scen !== state.scen.id || state.lastPlan._n !== state.secimler.join("");
   if (stale){ state.view = "taslak"; renderPlan(readyPlan()); }
 }
 function startScen(id){
   selectScen(id); chosen = true;
+  if (takimMi()){ goStep("masa"); return; }
+  masaKurulumu();
+}
+function masaMetni(){
+  const dolu = [...UST, ...ALT].filter(isimOf);
+  return "Masadakiler" + (takim.ad ? " · " + takim.ad : "") + ": " + (dolu.length ? dolu.map(k => `${unvanOf(k)} ${isimOf(k)}`).join(", ") : "koltuk isimleri yazılmadı");
+}
+function masaKurulumu(){
   const ov = $("#setup");
   $("#setupEyebrow").textContent = "Kriz masası kuruluyor";
   $("#setupTitle").textContent = state.scen.kurum;
-  $("#setupSub").textContent = state.scen.baslik;
+  const dolu = [...UST, ...ALT].filter(isimOf).length;
+  $("#setupSub").textContent = takimMi() ? `${takim.ad || "Takım"} · ${dolu} kişi masada · ${state.scen.baslik}` : state.scen.baslik;
   ov.hidden = false; ov.classList.remove("done", "go"); void ov.offsetWidth; ov.classList.add("go");
   let finished = false;
-  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); };
+  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); setTimeout(() => haberVer(0), 700); };
   setTimeout(() => { $("#setupEyebrow").textContent = "✓ Kriz masası kuruldu"; }, reduceMotion ? 300 : 1500);
   setTimeout(finish, reduceMotion ? 900 : 2700);
   ov.onclick = finish;
@@ -289,6 +323,13 @@ function renderAsama(){
   $("#kSoru").textContent = a.soru;
   const box = $("#kSecenek"); box.textContent = "";
   const secili = state.cevaplandi ? state.secimler[i] : -1;
+  const ks = $("#kSahip");
+  ks.hidden = !takimMi();
+  if (takimMi()){ const k = sozSahibi(); ks.textContent = `Bu aşamada söz ${kisi(k)}${isimOf(k) ? "" : " koltuğunda"}. Masa tartışır, son kararı o verir.`; }
+  $("#kilitRow").hidden = !takimMi() || state.cevaplandi;
+  $("#kilitBtn").disabled = state.secili < 0;
+  $("#kilitNot").textContent = state.secili < 0 ? "Masada tartışın, bir seçenek işaretleyin." : "Seçim değişebilir. Hazır olunca kilitleyin.";
+  $("#kisayol").textContent = state.cevaplandi ? "Klavye: Enter ile devam et" : takimMi() ? "Klavye: A, B, C ile işaretle · Enter ile kilitle" : "Klavye: A, B, C ile seç";
   sira(i).forEach((oi, pos) => {
     const o = a.op[oi];
     const b = el("button", {type: "button", class: "secenek"}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
@@ -296,7 +337,11 @@ function renderAsama(){
       b.disabled = true;
       if (o.best) b.dataset.r = "best";
       if (oi === secili && !o.best) b.dataset.r = "secili-kotu";
-    } else b.onclick = () => sec(oi);
+    } else {
+      if (takimMi() && state.secili === oi) b.dataset.r = "secili";
+      b.setAttribute("aria-pressed", String(takimMi() && state.secili === oi));
+      b.onclick = () => takimMi() ? (state.secili = oi, renderAsama()) : sec(oi);
+    }
     box.append(b);
   });
   const sn = $("#kSonuc");
@@ -319,7 +364,7 @@ function renderAsama(){
 function sec(oi){
   if (state.cevaplandi || state.bitti) return;
   const a = state.scen.asamalar[state.asama], o = a.op[oi];
-  state.secimler[state.asama] = oi; state.cevaplandi = true;
+  state.secimler[state.asama] = oi; state.cevaplandi = true; state.secili = -1;
   state.guven = clamp(state.guven + o.e[0]); state.yayilim = clamp(state.yayilim + o.e[1]); state.moral = clamp(state.moral + o.e[2]);
   if (a.k) state.kume = a.k;
   renderAll();
@@ -328,12 +373,13 @@ function sec(oi){
 function ilerle(){
   if (!state.cevaplandi) return;
   if (state.asama >= state.scen.asamalar.length - 1){ state.bitti = true; goStep("plan"); return; }
-  state.asama++; state.cevaplandi = false;
+  state.asama++; state.cevaplandi = false; state.secili = -1;
   renderAll();
-  $("#karar").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+  (takimMi() ? $("#masaBand") : $("#karar")).scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+  haberVer(state.asama);
 }
 
-function renderAll(){ renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
+function renderAll(){ if (takimMi()) renderMasa($("#masaBand"), false); $("#masaBand").hidden = !takimMi(); renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
 
 function baslangic(){
   const rep = $("#rep").value, hist = $("#hist").checked;
@@ -341,7 +387,7 @@ function baslangic(){
   state.yayilim = 25; state.moral = 60;
 }
 function reset(){
-  state.asama = 0; state.secimler = []; state.cevaplandi = false; state.bitti = false; state.kume = state.scen.kume; state.lastPlan = null;
+  state.asama = 0; state.secimler = []; state.cevaplandi = false; state.secili = -1; state.bitti = false; toastTemizle(); state.kume = state.scen.kume; state.lastPlan = null;
   baslangic();
   shown = new Set(); radar.born = new Map();
   $("#planOut").hidden = true; $("#stamp").classList.remove("on");
@@ -353,6 +399,7 @@ function selectScen(id){
   state.scen = s;
   $("#kurumAd").textContent = s.kurum; $("#scenEyebrow").textContent = s.baslik + " · " + s.sektor;
   $("#scenSummary").textContent = s.ozet;
+  $("#scenIlham").textContent = "Adın hikâyesi: " + s.ilham;
   reset();
 }
 
@@ -425,7 +472,7 @@ function updateApprove(){
 }
 function planText(p){
   const s = state.scen;
-  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} · Karne: ${puan()}`, "",
+  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} · Karne: ${puan()}`, ...(takimMi() ? [masaMetni()] : []), "",
     `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk: ${p.risk} · Strateji: ${p.strateji}`, p.degerlendirme || "", "", "İLK AÇIKLAMA", p.ilk_aciklama, "", "GAZETECİ SORULARI"];
   (p.sorular || []).forEach(q => lines.push("S: " + q.soru, "C: " + q.cevap));
   lines.push("", "KANAL PLANI"); (p.kanal_plani || []).forEach(x => lines.push(`${x.zaman}: ${x.aksiyon}`));
@@ -495,6 +542,7 @@ async function makePdf(){
     const s = state.scen, doc = $("#pdfdoc"); doc.textContent = "";
     const sec = (t, ...k) => doc.append(el("h2", {text: t}), ...k);
     doc.append(el("h1", {text: "Kriz İletişim Planı"}), el("p", {class: "muted", text: `${s.kurum} · ${s.baslik} · Karne ${puan()} · İnsan onaylı`}));
+    if (takimMi()) doc.append(el("p", {class: "muted", text: masaMetni()}));
     sec("Durum değerlendirmesi", el("p", {text: `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk puanı: ${p.risk} · Strateji: ${p.strateji}`}), el("p", {text: p.degerlendirme || ""}));
     sec("İlk açıklama", el("div", {class: "box", text: p.ilk_aciklama}));
     const qa = el("div"); (p.sorular || []).forEach(q => qa.append(el("p", {}, el("strong", {text: q.soru})), el("p", {class: "muted", text: q.cevap})));
@@ -520,6 +568,79 @@ async function copy(text, btn){
   try { await navigator.clipboard.writeText(text); btn.textContent = "Kopyalandı"; }
   catch { btn.textContent = "Kopyalanamadı, metni seç"; }
   setTimeout(() => btn.textContent = old, 1800);
+}
+
+/* ---------------- Kriz masası görseli ---------------- */
+function renderMasa(box, edit){
+  box.textContent = "";
+  const aktif = !edit && sozSahibi();
+  const koltuk = (k, yer) => {
+    const d = el("div", {class: "koltuk " + yer, "data-k": k, "data-aktif": aktif === k ? "1" : "0"});
+    const av = el("span", {class: "av-k", "aria-hidden": "true", text: basHarf(isimOf(k) || unvanOf(k))});
+    if (edit){
+      const u = el("input", {class: "u", type: "text", maxlength: "40", value: unvanOf(k), "aria-label": "Koltuk unvanı"});
+      const i = el("input", {class: "i", type: "text", maxlength: "40", value: isimOf(k), placeholder: "İsim yaz", "aria-label": unvanOf(k) + " koltuğundaki kişi"});
+      u.oninput = () => { const v = u.value.trim(); if (v && v !== (k === "uzm" ? state.scen.uzman : SEATS[k])) takim.unvan[k] = v; else delete takim.unvan[k]; i.setAttribute("aria-label", unvanOf(k) + " koltuğundaki kişi"); saveTakim(); };
+      i.oninput = () => { takim.isim[k] = i.value; av.textContent = basHarf(i.value.trim() || unvanOf(k)); saveTakim(); };
+      d.append(av, u, i);
+    } else {
+      d.append(av, el("small", {text: unvanOf(k)}), el("b", {class: isimOf(k) ? "" : "bos", text: isimOf(k) || "Boş koltuk"}));
+      if (aktif === k) d.append(el("span", {class: "soz", text: "SÖZ SENDE"}));
+    }
+    return d;
+  };
+  UST.forEach(k => box.append(koltuk(k, "ust")));
+  const y = el("div", {class: "masa-yuzey"});
+  if (edit) y.append(el("div", {}, el("span", {class: "eyebrow", text: state.scen.baslik}), el("strong", {text: state.scen.kurum}), el("small", {text: "Kriz masası · 8 koltuk"})));
+  else y.append(el("div", {}, el("span", {class: "eyebrow", text: (takim.ad || "Kriz masası") + " · Aşama " + (state.asama + 1) + " / " + state.scen.asamalar.length}),
+    el("strong", {text: state.scen.asamalar[state.asama].b}), el("span", {class: "soz-ok"}, el("i"), document.createTextNode("Söz: " + kisi(aktif)))));
+  box.append(y);
+  ALT.forEach(k => box.append(koltuk(k, "alt")));
+}
+
+/* ---------------- Son dakika: bildirimler ve flaş haber ---------------- */
+let toastTimers = [];
+function toastTemizle(){ toastTimers.forEach(clearTimeout); toastTimers = []; const t = $("#toasts"); if (t) t.textContent = ""; }
+function toastGoster(x, gecikme){
+  toastTimers.push(setTimeout(() => {
+    if (step !== "yonet" || currentTab !== "masa") return;
+    const ch = chOf(x.kanal);
+    const t = el("div", {class: "toast", style: `--c:${ch.c}`, role: "status"},
+      el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
+      el("div", {}, el("small", {}, el("b", {text: "YENİ"}), document.createTextNode(`${x.kaynak} · ${x.kanal}`)), el("p", {text: x.metin})));
+    const kapat = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
+    t.onclick = kapat;
+    const box = $("#toasts"); box.prepend(t);
+    while (box.children.length > 3) box.lastChild.remove();
+    toastTimers.push(setTimeout(kapat, 7000));
+  }, gecikme));
+}
+function haberVer(i){
+  const a = state.scen.asamalar[i]; if (!a) return;
+  toastTemizle();
+  const sinyaller = a.g.map(([kanal, kaynak, metin, erisim, duygu]) => ({kanal, kaynak, metin, erisim, duygu}));
+  const sirali = sinyaller.slice().sort((x, y) => (y.erisim || 0) - (x.erisim || 0));
+  const toastlar = list => list.slice(0, 3).forEach((x, j) => toastGoster(x, 400 + j * (reduceMotion ? 300 : 1100)));
+  if (a.k){ flasAc(a, sirali[0], i, () => toastlar(sirali.slice(1))); }
+  else toastlar(sirali);
+}
+let flasKapat = null;
+function flasAc(a, x, i, sonra){
+  const f = $("#flash");
+  $("#flashEyebrow").textContent = `Aşama ${i + 1} · ${state.scen.kurum}`;
+  $("#flashTitle").textContent = a.b === "Yeni gelişme" ? "Masaya yeni bir bilgi düştü" : a.b;
+  $("#flashText").textContent = a.d;
+  const post = $("#flashPost"); post.textContent = "";
+  if (x){
+    const ch = chOf(x.kanal);
+    post.append(el("div", {class: "row"}, el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}), el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal}))),
+      el("p", {text: x.metin}), x.erisim ? el("small", {text: fmtNum(x.erisim) + " kişi gördü"}) : null);
+  }
+  $("#flashBtn").textContent = takimMi() ? "Masayı topla, devam et" : "Masaya dön";
+  f.hidden = false;
+  document.body.classList.remove("alarm"); void document.body.offsetWidth; document.body.classList.add("alarm");
+  setTimeout(() => $("#flashBtn").focus(), 60);
+  flasKapat = () => { f.hidden = true; document.body.classList.remove("alarm"); flasKapat = null; $("#kSecenek button")?.focus({preventScroll: true}); sonra && sonra(); };
 }
 
 /* ---------------- Prompt kütüphanesi ---------------- */
@@ -662,6 +783,34 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 document.querySelectorAll(".steps button").forEach(b => b.onclick = () => goStep(b.dataset.step));
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goStep(b.dataset.goto));
 $("#nextBtn").onclick = ilerle;
+$("#kilitBtn").onclick = () => { if (state.secili >= 0) sec(state.secili); };
+$("#flashBtn").onclick = () => flasKapat && flasKapat();
+$("#flash").addEventListener("click", e => { if (e.target.id === "flash" && flasKapat) flasKapat(); });
+$("#masaBasla").onclick = () => { takim.ad = $("#takimAd").value.trim(); saveTakim(); masaKurulumu(); };
+$("#takimAd").oninput = e => { takim.ad = e.target.value.trim(); saveTakim(); };
+function modSec(m){
+  state.mod = m; store.set("mod", m);
+  document.body.classList.toggle("takim", m === "takim");
+  document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === m)));
+  renderScenList();
+  if (chosen && step !== "secim"){ goStep("secim"); }
+}
+document.querySelectorAll(".mod").forEach(b => {
+  b.onclick = () => modSec(b.dataset.mod);
+  b.onkeydown = e => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)){ e.preventDefault(); const o = b.dataset.mod === "takim" ? "bireysel" : "takim"; modSec(o); document.querySelector(`.mod[data-mod="${o}"]`).focus(); } };
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && flasKapat){ flasKapat(); return; }
+  if (currentTab !== "masa" || step !== "yonet" || !$("#flash").hidden || !$("#setup").hidden) return;
+  const tgt = e.target instanceof Element ? e.target : document.body;
+  if (tgt.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLocaleLowerCase("tr");
+  const idx = {a: 0, b: 1, c: 2, "1": 0, "2": 1, "3": 2}[k];
+  if (idx != null && !state.cevaplandi){ document.querySelectorAll("#kSecenek button")[idx]?.click(); e.preventDefault(); }
+  else if (e.key === "Enter" && !tgt.closest("button, a")){
+    if (state.cevaplandi) ilerle(); else if (takimMi() && state.secili >= 0) sec(state.secili);
+  }
+});
 
 /* ---------------- Bağlantılar ---------------- */
 $("#resetBtn").onclick = reset;
@@ -678,6 +827,10 @@ new MutationObserver(() => { readColors(); netColors(); drawRadar(performance.no
 
 /* ---------------- Başlangıç ---------------- */
 radar.cv = $("#radar"); radar.ctx = radar.cv.getContext("2d"); readColors();
+state.mod = store.get("mod", "bireysel") === "takim" ? "takim" : "bireysel";
+document.body.classList.toggle("takim", takimMi());
+document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === state.mod)));
+$("#takimAd").value = takim.ad || "";
 renderScenList(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
 sizeRadar();
 if (reduceMotion) drawRadar(performance.now()); else requestAnimationFrame(radarLoop);
