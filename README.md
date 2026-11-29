@@ -35,6 +35,7 @@ Canlı demoda internet kesilirse diye araca önceden hazırlanmış senaryolar d
 - `src/kutuphane.js`: SCCT kümeleri, strateji metinleri ve prompt kütüphanesi.
 - `src/head.html`: görünüm ve sayfa iskeleti.
 - `src/logic.js`: aşamalı karar simülasyonu (sayaç yok), kriz karnesi, radar, SCCT puanı, ton kontrolü, gerçek krizler sekmesi, PDF.
+- `brif/`: senaryo başına iki sayfalık hazırlık brifleri. İçerik `brif/icerik.js` dosyasında; `sh brif/pdf.sh` HTML'leri üretip Chrome ile `docs/brifler/` altına PDF olarak yazar. Brifler sonraki aşamaları ve doğru seçenekleri içermez.
 - `assets/`: logolar (derleme sırasında sayfaya gömülür).
 
 Sayfada canlı AI çağrısı yoktur; bütün metinler kütüphaneden gelir.

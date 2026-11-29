@@ -187,6 +187,13 @@ function renderScenList(){
   });
 }
 
+/* Hazırlık brifleri: brif/olustur.js ile aynı dosya adları */
+const brifAdi = (s, i) => `brifler/brif-${String(i + 1).padStart(2, "0")}-${s.baslik.toLocaleLowerCase("tr").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
+function renderBrifler(){
+  const ul = $("#brifList"); if (!ul) return; ul.textContent = "";
+  SCENARIOS.forEach((s, i) => ul.append(el("li", {}, el("a", {href: brifAdi(s, i), target: "_blank", rel: "noopener"}, el("span", {}, document.createTextNode(s.baslik), el("small", {text: s.kurum}))))));
+}
+
 /* ---------------- Adımlar ---------------- */
 let step = "secim", chosen = false;
 function goStep(t){
@@ -830,7 +837,7 @@ state.mod = store.get("mod", "bireysel") === "takim" ? "takim" : "bireysel";
 document.body.classList.toggle("takim", takimMi());
 document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === state.mod)));
 $("#takimAd").value = takim.ad || "";
-renderScenList(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
+renderScenList(); renderBrifler(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
 sizeRadar();
 if (reduceMotion) drawRadar(performance.now()); else requestAnimationFrame(radarLoop);
 document.fonts?.ready.then(() => drawRadar(performance.now()));
