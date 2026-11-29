@@ -447,7 +447,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
 .deltalar span[data-p="1"]{background:var(--teal-t);color:var(--teal)}
 .deltalar span[data-p="0"]{background:var(--red-t);color:var(--violet)}
 .ders{background:var(--sun-t);border-radius:12px;padding:12px 14px;font-size:14.5px!important}
-.ders::before{content:"Ders: ";font-weight:800}
+.ders::before{content:"Çıkarılacak ders: ";font-weight:800}
 .nasil{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .nasil b{color:var(--ink)}
 .radarwrap.mini{max-width:280px;justify-self:center;width:100%;display:block}
@@ -493,7 +493,7 @@ body{font-size:16px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em}
 .opening,.top{background:#fff}
 .opening h2{font-weight:800;letter-spacing:-.04em}
-.btn{border-radius:12px;padding:11px 18px}
+.btn{border-radius:12px;padding:11px 18px;text-decoration:none}
 .btn.big{border-radius:14px;padding:14px 22px}
 .btn.violet{background:var(--ink);color:#fff}
 .btn.violet:hover{filter:none;background:#000}
@@ -648,10 +648,10 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
   <div class="wrap">
     <div class="copy">
       <span class="badge"><b>KRİZ MASASI</b>Canlı ders · Halkla İlişkiler ve Reklamcılık</span>
-      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w">başladı.</span> <span class="w hl">Kararlar</span> <span class="w red">senin.</span></h2>
-      <p class="lead">Bir paylaşım dakikalar içinde binlerce kişiye ulaşır. Her aşamada bir karar ver, etkisini anında gör, sonunda kriz karneni ve aksiyon planını al.</p>
+      <h2 id="openTitle"><span class="w">Bir</span> <span class="w">kriz,</span> <span class="w hl">beş</span> <span class="w red">karar.</span></h2>
+      <p class="lead">Kurgusal bir kurumsal kriz beş aşamada ele alınıyor. Her aşamada gündeme yeni paylaşımlar düşüyor, kriz masası üç seçenekten birini seçiyor ve kararın etkisi paydaş güveni, gündemdeki yayılım ve çalışan morali üzerinden izleniyor. Süreç, bir kriz karnesi ve onaya hazır bir iletişim planıyla tamamlanıyor.</p>
       <div class="ctas">
-        <a class="btn violet big" href="#masa" id="startCta">Simülasyonu başlat</a>
+        <a class="btn violet big" href="#masa" id="startCta">Senaryolar</a>
         <a class="btn ghost big" href="#promptlar">Prompt kütüphanesi</a>
       </div>
       <div class="facts">
@@ -662,12 +662,12 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
       </div>
     </div>
     <aside class="countdown">
-      <span class="eyebrow">Nasıl oynanır?</span>
+      <span class="eyebrow">Simülasyonun işleyişi</span>
       <ol class="nasil">
-        <li><b>Bireysel ya da takım olarak gir.</b> Takımda kriz masası kurulur, her koltuğa bir isim yazılır.</li>
-        <li><b>Krizi seç.</b> Altı senaryodan biri masaya gelir.</li>
-        <li><b>Beş aşamada karar ver.</b> Her seçim güveni, yayılımı ve çalışan moralini değiştirir. Son dakika gelişmeleri ekrana düşer.</li>
-        <li><b>Karneni al.</b> Puanın, doğru yollar ve onaya hazır açıklama planı.</li>
+        <li><b>Oyun biçimi.</b> Simülasyon bireysel ya da takım halinde oynanabiliyor. Takım oyununda kriz masası kuruluyor ve her koltuğa bir katılımcının adı yazılıyor.</li>
+        <li><b>Senaryo.</b> Farklı sektörlerden altı kurgusal kriz arasından biri seçiliyor.</li>
+        <li><b>Karar aşamaları.</b> Her aşamada yeni bir gelişme ve üç seçenek bulunuyor. Beklenmedik gelişmeler son dakika bildirimiyle ekrana geliyor.</li>
+        <li><b>Değerlendirme.</b> Kriz karnesi her kararı en etkili seçenekle karşılaştırıyor; ardından onaya hazır iletişim planı geliyor.</li>
       </ol>
       <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Banu Erkoç · İKÇÜ Halkla İlişkiler ve Reklamcılık konuk dersi</p>
     </aside>
@@ -683,11 +683,11 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 
 <section data-view="masa" id="v-masa">
   <nav class="steps" aria-label="Adımlar">
-    <button type="button" data-step="secim"><b>1</b>Krizi seç</button>
+    <button type="button" data-step="secim"><b>1</b>Senaryo</button>
     <span aria-hidden="true"></span>
-    <button type="button" data-step="masa" class="takim-only"><b>2</b>Masayı kur</button>
+    <button type="button" data-step="masa" class="takim-only"><b>2</b>Kriz masası</button>
     <span aria-hidden="true" class="takim-only"></span>
-    <button type="button" data-step="yonet"><b>2</b>Krizi yönet</button>
+    <button type="button" data-step="yonet"><b>2</b>Kriz yönetimi</button>
     <span aria-hidden="true"></span>
     <button type="button" data-step="plan"><b>3</b>Karne ve plan</button>
   </nav>
@@ -695,16 +695,16 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
   <div class="step" id="st-secim">
     <div class="stephead">
       <h2>Hangi krizi yöneteceğiz?</h2>
-      <p>Önce nasıl oynayacağını, sonra krizi seç. Her aşamada yeni gelişmeler gelir, kararı masa verir.</p>
+      <p>Önce oyun biçimi, ardından senaryo seçiliyor. Her aşamada gündeme yeni gelişmeler düşüyor ve kararı kriz masası veriyor.</p>
     </div>
     <div class="modlar" role="radiogroup" aria-label="Oyun biçimi">
       <button type="button" class="mod" role="radio" data-mod="bireysel" aria-checked="true">
         <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-        <span class="mod-t"><b>Bireysel</b><span>Tek başına ya da projeksiyonda bütün sınıfla. Kararları sen verirsin.</span></span>
+        <span class="mod-t"><b>Bireysel</b><span>Tek kişi ya da projeksiyon başındaki bütün sınıf için. Kararlar tek elden veriliyor.</span></span>
       </button>
       <button type="button" class="mod" role="radio" data-mod="takim" aria-checked="false">
         <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M12.5 15.4c1-.3 2.2-.4 3.5-.4 3 0 5.2 2 6 5"/></svg></span>
-        <span class="mod-t"><b>Takım</b><span>Sınıfta gruplar halinde. Kriz masası kurulur, her koltuğa bir isim yazılır, her aşamada söz bir koltuğa geçer.</span></span>
+        <span class="mod-t"><b>Takım</b><span>Sınıf içi grup çalışması için. Kriz masası kuruluyor, koltuklara ekip üyelerinin adları yazılıyor ve her aşamada karar sahibi değişiyor.</span></span>
       </button>
     </div>
     <div class="choices" id="scenList" role="list"></div>
@@ -713,8 +713,8 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
   <div class="step" id="st-masa" hidden>
     <div class="stephead">
       <span class="eyebrow" id="masaEyebrow" style="color:var(--violet)">Kriz masası</span>
-      <h2>Masayı kur</h2>
-      <p>Takımına bir ad ver ve her koltuğa oturacak kişiyi yaz. Unvanları da değiştirebilirsin. Boş koltuk kalabilir.</p>
+      <h2>Kriz masası</h2>
+      <p>Takımın adı ve her koltukta oturacak kişinin adı bu ekrana yazılıyor. Unvanlar senaryoya göre değiştirilebilir; boş koltuk bırakmak da mümkün.</p>
     </div>
     <div class="takimad">
       <label for="takimAd">Takım adı</label>
@@ -722,8 +722,8 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
     </div>
     <div class="masa" id="masaKur" data-edit="1"></div>
     <div class="masa-alt">
-      <button class="btn ghost" type="button" data-goto="secim">← Krizi değiştir</button>
-      <button class="btn violet big" type="button" id="masaBasla">Masayı kur, krizi başlat →</button>
+      <button class="btn ghost" type="button" data-goto="secim">← Senaryolar</button>
+      <button class="btn violet big" type="button" id="masaBasla">Masa hazır →</button>
     </div>
   </div>
 
@@ -735,7 +735,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
         <p id="scenSummary"></p>
         <p class="ilham" id="scenIlham"></p>
       </div>
-      <button class="btn ghost" type="button" data-goto="secim">Krizi değiştir</button>
+      <button class="btn ghost" type="button" data-goto="secim">Senaryolar</button>
     </div>
 
     <div class="masa oyun" id="masaBand" hidden></div>
@@ -756,10 +756,10 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
           <p class="ksahip" id="kSahip" hidden></p>
           <div class="secenekler" id="kSecenek" role="group" aria-label="Seçenekler"></div>
           <div class="kilit" id="kilitRow" hidden>
-            <button class="btn violet big" type="button" id="kilitBtn" disabled>Kararı kilitle</button>
-            <span id="kilitNot">Masada tartışın, bir seçenek işaretleyin.</span>
+            <button class="btn violet big" type="button" id="kilitBtn" disabled>Kararı kesinleştir</button>
+            <span id="kilitNot">Seçenekler masada tartışıldıktan sonra biri işaretleniyor.</span>
           </div>
-          <p class="kisayol" id="kisayol">Klavye: A, B, C ile seç · Enter ile devam et</p>
+          <p class="kisayol" id="kisayol">Klavye kısayolları: A, B, C seçim</p>
           <div class="sonuc" id="kSonuc" hidden aria-live="polite">
             <p class="snc-baslik" id="sBaslik"></p>
             <p id="sMetin"></p>
@@ -781,7 +781,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
             <circle cx="150" cy="150" r="11" fill="var(--ink)"/><circle cx="150" cy="150" r="4" fill="var(--surface)"/>
           </svg>
           <div class="num" id="riskNum" aria-label="Risk puanı">0</div>
-          <div class="weather" id="weather">Hafif rüzgâr</div>
+          <div class="weather" id="weather">Hafif rüzgar</div>
         </div>
         <div class="metreler">
           <div class="metre"><span>Paydaş güveni</span><b id="mGuven">0</b><i><em id="bGuven"></em></i></div>
@@ -790,19 +790,19 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
         </div>
         <div class="verdict">
           <span class="pill" id="clusterPill" data-c="kaza">Kaza kümesi</span>
-          <span class="eyebrow" style="color:var(--muted)">Önerilen yol</span>
+          <span class="eyebrow" style="color:var(--muted)">Önerilen strateji</span>
           <strong id="stratName">–</strong>
           <details class="more"><summary>Neden?</summary><p id="stratText"></p><ul class="why" id="whyList"></ul></details>
         </div>
         <div class="settings">
-          <label for="rep">Kurumun itibarı (başlangıç)</label>
+          <label for="rep">Kriz öncesi itibar</label>
           <select id="rep">
             <option value="iyi">Güçlü</option>
             <option value="orta" selected>Orta</option>
             <option value="zayif">Zayıf</option>
           </select>
-          <label class="check"><input type="checkbox" id="hist"> Geçmişte benzer kriz var</label>
-          <button class="btn ghost" type="button" id="resetBtn">Baştan başla</button>
+          <label class="check"><input type="checkbox" id="hist"> Kurumun geçmişinde benzer bir kriz var</label>
+          <button class="btn ghost" type="button" id="resetBtn">Senaryoyu yeniden başlat</button>
         </div>
       </div>
     </div>
@@ -815,7 +815,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
         <h2 id="planTitle"></h2>
       </div>
       <div class="btnrow">
-        <button class="btn ghost" type="button" data-goto="yonet">← Masaya dön</button>
+        <button class="btn ghost" type="button" data-goto="yonet">← Kriz masası</button>
       </div>
     </div>
     <div class="karne" id="karne"></div>
@@ -831,28 +831,28 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
         <div class="blk statement-blk">
           <h4>İlk açıklama <span class="src" id="planSource" data-k="hazir">Son hali</span></h4>
           <p class="statement" id="pStatement"></p>
-          <p class="hint" id="pHint">Sarı alanları sen doldurursun: bunlar doğrulanması gereken bilgiler.</p>
+          <p class="hint" id="pHint">Sarı alanlar, yayından önce doğrulanıp doldurulması gereken bilgiler.</p>
           <div class="tone" id="tone" aria-live="polite"></div>
           <div class="btnrow"><button class="btn" type="button" id="copyStatement">Açıklamayı kopyala</button></div>
         </div>
         <div class="blk assess">
-          <h4>Masanın yorumu</h4>
+          <h4>Durum değerlendirmesi</h4>
           <div id="pAssess" style="display:grid;gap:10px"></div>
         </div>
         <div class="blk qa-blk">
-          <h4>Gazeteci sorarsa</h4>
+          <h4>Olası basın soruları</h4>
           <dl class="qa" id="pQA"></dl>
         </div>
         <div class="blk plan-blk">
-          <h4>Saat saat ne yapılır?</h4>
+          <h4>Kanal ve zaman planı</h4>
           <ol class="timeline" id="pPlan"></ol>
         </div>
         <div class="blk lists-blk">
-          <div><h4>Yayından önce doğrula</h4><ul id="pVerify"></ul></div>
-          <div><h4>Sakın yapma</h4><ul id="pAvoid"></ul></div>
+          <div><h4>Yayından önce doğrulanacaklar</h4><ul id="pVerify"></ul></div>
+          <div><h4>Kaçınılması gerekenler</h4><ul id="pAvoid"></ul></div>
         </div>
         <div class="blk approve-blk">
-          <h4>Son söz senin</h4>
+          <h4>Yayın onayı</h4>
           <div class="approve" id="approve">
             <label class="check"><input type="checkbox"> Sarı alanların hepsini gerçek bilgiyle doldurdum ya da kaldırdım.</label>
             <label class="check"><input type="checkbox"> İzin alınmadan isim, sağlık bilgisi ya da kişisel veri paylaşılmıyor (KVKK).</label>
@@ -912,7 +912,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
       <h2 id="flashTitle"></h2>
       <p id="flashText"></p>
       <div class="flash-post" id="flashPost"></div>
-      <button class="btn violet big" type="button" id="flashBtn">Masaya dön</button>
+      <button class="btn violet big" type="button" id="flashBtn">Devam</button>
     </div>
   </div>
 </div>
@@ -931,7 +931,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
   <div class="hero">
     <span class="eyebrow" style="color:var(--violet)">Staj ve ilk iş için</span>
     <h2>Prompt <span class="hl">kütüphanesi</span></h2>
-    <p>Staj ve ilk işte kullanabileceğin hazır istemler. Köşeli parantezli yerleri doldur, kişisel veri yapıştırma.</p>
+    <p>Staj ve ilk iş döneminde kullanılabilecek hazır istemler. Köşeli parantezli alanlar duruma göre dolduruluyor; istemlere kişisel veri eklenmemeli.</p>
   </div>
   <div class="filters" id="pFilters" role="group" aria-label="Kategori"></div>
   <div class="prompts" id="pGrid"></div>
@@ -949,15 +949,15 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
       <ul class="loop">
         <li>Dinle</li><li class="arrow">→</li><li>Taslak çıkar</li><li class="arrow">→</li><li class="human">İnsan kontrol eder</li><li class="arrow">→</li><li>Yayınla</li><li class="arrow">→</li><li>Ölç</li><li class="arrow">→</li><li>Öğren, başa dön</li>
       </ul>
-      <p style="margin:0;color:var(--muted)">AI, kırmızı çerçeveli adım dışındaki her adımı hızlandırır. Çeviklik hızlı yazmaktan çok döngüyü kısa tutup her turda öğrenmekten gelir.</p>
+      <p style="margin:0;color:var(--muted)">Yapay zeka, kırmızı çerçeveli adım dışındaki her adımı hızlandırıyor. Çeviklik, metni hızlı yazmaktan çok döngüyü kısa tutup her turda öğrenmekten geliyor.</p>
     </div>
     <div class="card full">
       <h3>Durumsal Kriz İletişimi Teorisi (SCCT)</h3>
       <p style="margin:0;color:var(--muted)">W. Timothy Coombs'un modeli. Kamuoyu kurumu krizden ne kadar sorumlu tutuyorsa, kurumun cevabı da o kadar çok sorumluluk üstlenmeli.</p>
       <div class="clusters">
-        <div class="cl"><span class="eyebrow">Zayıf sorumluluk</span><h4>Kurban</h4><p>Doğal afet, söylenti, siber saldırı, ürüne dışarıdan müdahale.</p><p><strong>Yol:</strong> Bilgilendir, ilgi göster; gerekirse söylentiyi kanıtla çürüt.</p></div>
-        <div class="cl"><span class="eyebrow">Düşük sorumluluk</span><h4>Kaza</h4><p>Teknik arızadan doğan kaza ya da ürün sorunu, haksız suçlama.</p><p><strong>Yol:</strong> Olayın kontrol dışı yönünü anlat, düzeltici adımı söyle.</p></div>
-        <div class="cl"><span class="eyebrow">Yüksek sorumluluk</span><h4>Önlenebilir</h4><p>İnsan hatası, ihmal, kurallara aykırı ya da kasıtlı davranış.</p><p><strong>Yol:</strong> Özür dile, sorumluluğu üstlen, telafi et.</p></div>
+        <div class="cl"><span class="eyebrow">Zayıf sorumluluk</span><h4>Kurban</h4><p>Doğal afet, söylenti, siber saldırı, ürüne dışarıdan müdahale.</p><p><strong>Yol:</strong> Bilgilendirme ve ilgi; gerekirse söylentinin kanıtla çürütülmesi.</p></div>
+        <div class="cl"><span class="eyebrow">Düşük sorumluluk</span><h4>Kaza</h4><p>Teknik arızadan doğan kaza ya da ürün sorunu, haksız suçlama.</p><p><strong>Yol:</strong> Olayın kontrol dışı yönünün anlatılması ve düzeltici adımın açıklanması.</p></div>
+        <div class="cl"><span class="eyebrow">Yüksek sorumluluk</span><h4>Önlenebilir</h4><p>İnsan hatası, ihmal, kurallara aykırı ya da kasıtlı davranış.</p><p><strong>Yol:</strong> Özür, sorumluluğun üstlenilmesi ve telafi.</p></div>
       </div>
       <p style="margin:0;color:var(--muted)"><strong style="color:var(--ink)">Ağırlaştıran etkenler:</strong> Kurumun geçmişinde benzer bir kriz varsa ya da itibarı zaten zayıfsa, kamuoyu krizi bir üst kümedeymiş gibi algılar. Her durumda ilk iş, insanların kendini korumak için bilmesi gerekenleri söylemek ve mağdurlara ilgi göstermektir.</p>
     </div>
@@ -970,27 +970,27 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 <mark>Şu an attığımız adım</mark>: durdurduk, inceliyoruz, kurumlarla birlikte çalışıyoruz.
 
 <mark>Bir sonraki bilgi</mark> ne zaman, hangi kanaldan gelecek?</p>
-      <p style="margin:0;color:var(--muted)">Bilmediğin şeyi tahmin etme. "İnceliyoruz, saat 14.00'te yeniden bilgi vereceğiz" demek yanlış bir rakam vermekten iyidir.</p>
+      <p style="margin:0;color:var(--muted)">Bilinmeyen bir bilgi tahminle doldurulmamalı. "İnceliyoruz, saat 14.00'te yeniden bilgi vereceğiz" demek, yanlış bir rakam vermekten daha doğru.</p>
     </div>
     <div class="card">
       <h3>İlk saat</h3>
       <ol>
-        <li>Kriz ekibini topla, tek bir sözcü belirle.</li>
-        <li>Doğrulanmış bilgiyi doğrulanmamış bilgiden ayır.</li>
-        <li>Önce mağdurlara ve çalışanlara ulaş; haberi basından öğrenmesinler.</li>
-        <li>İlk açıklamayı yayınla: kısa, insani, bir sonraki bilginin saatiyle.</li>
-        <li>Basın sorularına tek kanaldan cevap ver.</li>
-        <li>İzlemeyi bırakma; yeni bilgi gelince planı güncelle.</li>
+        <li>Kriz ekibi toplanır ve tek bir sözcü belirlenir.</li>
+        <li>Doğrulanmış bilgi, doğrulanmamış bilgiden ayrılır.</li>
+        <li>Mağdurlara ve çalışanlara herkesten önce ulaşılır; haberi basından öğrenmemeleri gerekir.</li>
+        <li>İlk açıklama yayımlanır: kısa, insani ve bir sonraki bilgilendirmenin saatini içeren bir metin.</li>
+        <li>Basın soruları tek kanaldan yanıtlanır.</li>
+        <li>İzleme sürer; yeni bilgi geldikçe plan güncellenir.</li>
       </ol>
     </div>
     <div class="card full">
-      <h3>AI ile çalışırken beş kural</h3>
+      <h3>Yapay zeka ile çalışmanın beş kuralı</h3>
       <ol>
-        <li><strong>Doğrula.</strong> AI rakam, tarih ve alıntı uydurabilir. Yayına giden her bilginin bir kaynağı olmalı.</li>
-        <li><strong>Veriyi koru.</strong> Müşteri, çalışan ve hasta bilgilerini AI araçlarına yapıştırma. KVKK seni de kurumu da bağlar.</li>
-        <li><strong>Sesi koru.</strong> AI'ın ilk taslağı herkesinkine benzer. Kurumun sesini veren düzeltmeleri sen yaparsın.</li>
-        <li><strong>İmza insanda.</strong> Açıklamanın altında bir kişinin adı var. "AI öyle yazdı" bir savunma değildir.</li>
-        <li><strong>Şeffaf ol.</strong> AI ile üretilen görsel ve içerikleri kurumun ve platformların kurallarına göre belirt.</li>
+        <li><strong>Doğrulama.</strong> Yapay zeka rakam, tarih ve alıntı uydurabiliyor. Yayına giden her bilginin bir kaynağı olmalı.</li>
+        <li><strong>Veri koruma.</strong> Müşteri, çalışan ve hasta bilgileri yapay zeka araçlarına aktarılmamalı. KVKK hem çalışanı hem kurumu bağlıyor.</li>
+        <li><strong>Kurumun sesi.</strong> Yapay zekanın ilk taslağı herkesinkine benziyor. Metne kurumun sesini kazandıran düzeltmeler iletişimciden geliyor.</li>
+        <li><strong>İmza insanda.</strong> Açıklamanın altında bir kişinin adı var; "yapay zeka öyle yazdı" bir savunma sayılmaz.</li>
+        <li><strong>Şeffaflık.</strong> Yapay zeka ile üretilen görsel ve içerikler, kurumun ve platformların kurallarına göre belirtilmeli.</li>
       </ol>
     </div>
   </div>

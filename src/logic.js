@@ -2,9 +2,9 @@
 const SCEN_COLOR = {fabrika:["var(--sun-t)","#e0a800"], robot:["var(--blue-t)","var(--blue)"], video:["var(--red-t)","var(--violet)"], sut:["var(--teal-t)","var(--teal)"], kilit:["var(--orange-t)","var(--pink)"], megafon:["var(--red-t)","var(--coral)"]};
 const CH = {
   "X":{c:"#1d1d1f",ab:"X"}, "Instagram":{c:"#e0337a",ab:"IG"}, "TikTok":{c:"#0aa8b0",ab:"TT"}, "LinkedIn":{c:"#1666c5",ab:"in"},
-  "Haber":{c:"#f07c00",ab:"HB"}, "Basın":{c:"#c99700",ab:"BS"}, "İç kanal":{c:"#4a4744",ab:"İÇ"}, "Şikâyet sitesi":{c:"#e5463a",ab:"ŞK"}
+  "Haber":{c:"#f07c00",ab:"HB"}, "Basın":{c:"#c99700",ab:"BS"}, "İç kanal":{c:"#4a4744",ab:"İÇ"}, "Şikayet sitesi":{c:"#e5463a",ab:"ŞK"}
 };
-const CH_ORDER = ["X","Instagram","TikTok","LinkedIn","Haber","Basın","İç kanal","Şikâyet sitesi"];
+const CH_ORDER = ["X","Instagram","TikTok","LinkedIn","Haber","Basın","İç kanal","Şikayet sitesi"];
 const chOf = k => CH[k] || {c:"#6b5f84", ab:String(k || "?").slice(0, 2).toUpperCase()};
 
 /* ---------------- Durum ---------------- */
@@ -81,9 +81,9 @@ function scct(){
   return {kume, eff, score, why, reach, sig};
 }
 function weatherOf(n){
-  if (n < 35) return ["Hafif rüzgâr", "Durum kontrol altında, ama izlemeyi bırakma."];
+  if (n < 35) return ["Hafif rüzgar", "Durum kontrol altında; izleme sürüyor."];
   if (n < 60) return ["Bulutlu, dikkat", "Konu büyüyebilir."];
-  if (n < 80) return ["Fırtına yaklaşıyor", "Kriz ekibi masada olmalı."];
+  if (n < 80) return ["Fırtına yaklaşıyor", "Kriz ekibinin toplanması gerekiyor."];
   return ["Kasırga", "Kurumun itibarı doğrudan risk altında."];
 }
 
@@ -123,7 +123,7 @@ function drawRadar(now){
     ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(a0) * R, c + Math.sin(a0) * R); ctx.stroke();
     const a = -Math.PI / 2 + i * sector;
     ctx.fillStyle = colors["--muted"] || "#6f6862";
-    ctx.fillText(name === "Şikâyet sitesi" ? "Şikâyet" : name, c + Math.cos(a) * (R + 14), c + Math.sin(a) * (R + 14));
+    ctx.fillText(name === "Şikayet sitesi" ? "Şikayet" : name, c + Math.cos(a) * (R + 14), c + Math.sin(a) * (R + 14));
   });
   /* tarama ışını */
   if (!reduceMotion){
@@ -181,7 +181,7 @@ function renderScenList(){
     const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
     b.append(ic, el("h3", {text: s.baslik}), el("div", {}, el("div", {class: "kurum-ad", text: s.kurum}), el("div", {class: "meta", text: s.sektor})),
       el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: s.ilham}),
-      el("span", {class: "go", text: takimMi() ? "5 aşama · Masayı kur" : "5 aşama · Krizi başlat"}));
+      el("span", {class: "go", text: takimMi() ? "5 karar aşaması · Kriz masası" : "5 karar aşaması"}));
     b.onclick = () => startScen(s.id);
     box.append(b);
   });
@@ -217,11 +217,10 @@ function puan(){
   return clamp(state.guven * 0.45 + (100 - state.yayilim) * 0.3 + state.moral * 0.25 + best * 2);
 }
 function unvan(n){
-  const t = takimMi();
-  if (n >= 85) return [t ? "Kriz lideri masa" : "Kriz lideri", t ? "Krizi sahiplendiniz, paydaşları korudunuz ve her aşamada öğrendiniz." : "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
-  if (n >= 70) return [t ? "Çevik masa" : "Çevik iletişimci", t ? "Kararlarınızın çoğu doğruydu; birkaç anda kriz sizden hızlı davrandı." : "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
-  if (n >= 50) return ["Gelişmeye açık", t ? "Bazı kararlar krizi büyüttü. Aşama derslerini masada birlikte konuşun." : "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
-  return [t ? "Kriz masayı yönetti" : "Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden deneyin."];
+  if (n >= 85) return ["Kriz lideri", "Kararlar krizi sahiplenen, paydaşı önceleyen ve her aşamada doğru adımı atan bir çizgide ilerledi."];
+  if (n >= 70) return ["Çevik iletişim", "Kararların çoğu doğru yöndeydi; birkaç aşamada kriz kurumun önüne geçti."];
+  if (n >= 50) return ["Gelişmeye açık", "Bazı kararlar krizi büyüttü. Aşamaların altındaki dersler bu noktaları gösteriyor."];
+  return ["Kriz kurumu yönetti", "Sessizlik, inkar ya da sorumluluğu başkasına yükleme krizi büyüttü. Senaryo yeniden oynanabilir."];
 }
 function renderKarne(){
   const n = puan(), [u, a] = unvan(n);
@@ -229,8 +228,8 @@ function renderKarne(){
   const ol = el("ol");
   state.secimler.forEach((c, i) => {
     const as = state.scen.asamalar[i], o = as.op[c], bestOp = as.op.find(x => x.best);
-    ol.append(el("li", {"data-r": o.best ? "iyi" : "kotu"}, el("em", {text: o.best ? "Doğru yol" : "Gözden geçir"}),
-      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), takimMi() ? el("small", {text: "Söz: " + kisi(sozSahibi(i))}) : null, o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
+    ol.append(el("li", {"data-r": o.best ? "iyi" : "kotu"}, el("em", {text: o.best ? "Doğru karar" : "Gözden geçirilmeli"}),
+      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), takimMi() ? el("small", {text: "Karar sahibi: " + kisi(sozSahibi(i))}) : null, o.best ? null : el("small", {text: "Daha etkili seçenek: " + bestOp.m}))));
   });
   k.append(el("div", {class: "karne-puan"}, el("span", {class: "eyebrow", text: "Kriz karnesi"}), el("b", {text: String(n)}), el("strong", {text: u}), el("p", {style: "margin:0;color:var(--muted)", text: a}),
     el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`}),
@@ -249,7 +248,7 @@ function startScen(id){
 }
 function masaMetni(){
   const dolu = [...UST, ...ALT].filter(isimOf);
-  return "Masadakiler" + (takim.ad ? " · " + takim.ad : "") + ": " + (dolu.length ? dolu.map(k => `${unvanOf(k)} ${isimOf(k)}`).join(", ") : "koltuk isimleri yazılmadı");
+  return "Masadakiler" + (takim.ad ? " · " + takim.ad : "") + ": " + (dolu.length ? dolu.map(k => `${unvanOf(k)} ${isimOf(k)}`).join(", ") : "koltuklara isim yazılmadı");
 }
 function masaKurulumu(){
   const ov = $("#setup");
@@ -290,7 +289,7 @@ function renderFeed(){
 function renderTicker(){
   const sig = visibleSignals().slice().reverse().slice(0, 6);
   const run = $("#tickerRun"); run.textContent = "";
-  const items = sig.length ? sig : [{asama: 0, kanal: "Kriz Masası", metin: "Bir senaryo seç. Gündem burada akacak."}];
+  const items = sig.length ? sig : [{asama: 0, kanal: "Kriz Masası", metin: "Senaryo seçildiğinde gündem burada akmaya başlayacak."}];
   items.forEach(x => run.append(el("span", {}, el("b", {text: "Aşama " + (x.asama + 1) + " · " + x.kanal}), document.createTextNode(x.metin))));
 }
 
@@ -325,11 +324,11 @@ function renderAsama(){
   const secili = state.cevaplandi ? state.secimler[i] : -1;
   const ks = $("#kSahip");
   ks.hidden = !takimMi();
-  if (takimMi()){ const k = sozSahibi(); ks.textContent = `Bu aşamada söz ${kisi(k)}${isimOf(k) ? "" : " koltuğunda"}. Masa tartışır, son kararı o verir.`; }
+  if (takimMi()){ const k = sozSahibi(); ks.textContent = `Bu aşamanın karar sahibi: ${kisi(k)}. Seçenekler masada tartışıldıktan sonra son söz bu koltukta.`; }
   $("#kilitRow").hidden = !takimMi() || state.cevaplandi;
   $("#kilitBtn").disabled = state.secili < 0;
-  $("#kilitNot").textContent = state.secili < 0 ? "Masada tartışın, bir seçenek işaretleyin." : "Seçim değişebilir. Hazır olunca kilitleyin.";
-  $("#kisayol").textContent = state.cevaplandi ? "Klavye: Enter ile devam et" : takimMi() ? "Klavye: A, B, C ile işaretle · Enter ile kilitle" : "Klavye: A, B, C ile seç";
+  $("#kilitNot").textContent = state.secili < 0 ? "Seçenekler masada tartışıldıktan sonra biri işaretleniyor." : "Karar kesinleşene kadar seçim değiştirilebilir.";
+  $("#kisayol").textContent = state.cevaplandi ? "Klavye kısayolu: Enter, sonraki adım" : takimMi() ? "Klavye kısayolları: A, B, C seçim · Enter karar" : "Klavye kısayolları: A, B, C seçim";
   sira(i).forEach((oi, pos) => {
     const o = a.op[oi];
     const b = el("button", {type: "button", class: "secenek"}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
@@ -349,7 +348,7 @@ function renderAsama(){
   if (state.cevaplandi){
     const o = a.op[secili];
     const sb = $("#sBaslik"); sb.dataset.r = o.best ? "iyi" : "kotu";
-    sb.textContent = o.best ? "İyi karar." : "Bu karar krizi büyüttü.";
+    sb.textContent = o.best ? "Etkili bir karar." : "Bu karar krizi büyüttü.";
     $("#sMetin").textContent = o.s;
     const dl = $("#sDelta"); dl.textContent = "";
     [["Güven", o.e[0], 1], ["Yayılım", o.e[1], -1], ["Moral", o.e[2], 1]].forEach(([ad, v, yon]) => {
@@ -358,7 +357,7 @@ function renderAsama(){
     });
     if (a.k) dl.append(el("span", {"data-p": "0", text: "Kriz türü: " + CLUSTERS[a.k].ad}));
     $("#sDers").textContent = a.ders;
-    $("#nextBtn").textContent = i === s.asamalar.length - 1 ? "Karneyi ve planı gör →" : "Sonraki aşama →";
+    $("#nextBtn").textContent = i === s.asamalar.length - 1 ? "Kriz karnesi ve plan →" : "Sonraki aşama →";
   }
 }
 function sec(oi){
@@ -399,7 +398,7 @@ function selectScen(id){
   state.scen = s;
   $("#kurumAd").textContent = s.kurum; $("#scenEyebrow").textContent = s.baslik + " · " + s.sektor;
   $("#scenSummary").textContent = s.ozet;
-  $("#scenIlham").textContent = "Adın hikâyesi: " + s.ilham;
+  $("#scenIlham").textContent = "Kurum adının kaynağı: " + s.ilham;
   reset();
 }
 
@@ -446,10 +445,10 @@ function renderStatement(){
   const hits = toneCheck(text);
   withMarksTone($("#pStatement"), text, hits.map(h => h[0]));
   renderTone(draft ? text : text + "\n" + (p.sorular || []).map(q => q.cevap).join("\n"));
-  $("#pHint").textContent = draft ? "Dalgalı çizgili ifadeler kurumu olaydan uzaklaştırıyor. Neyin yanlış olduğunu konuşup düzeltmeye geç." : "Sarı alanları sen doldurursun: bunlar doğrulanması gereken bilgiler.";
+  $("#pHint").textContent = draft ? "Dalgalı çizgili ifadeler kurumu olaydan uzaklaştırıyor. Bu ifadelerin neden sorunlu olduğu, düzeltilmiş metinle karşılaştırılarak görülebilir." : "Sarı alanlar, yayından önce doğrulanıp doldurulması gereken bilgiler.";
   $("#copyStatement").hidden = !!draft;
   document.querySelectorAll("#draftToggle button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (draft ? "taslak" : "son"))));
-  setStatus(draft ? "Bu taslak, AI'a kural vermeden yazdırıldığında sık çıkan hataları gösteriyor." : "Kurumsal iletişimci aynı metni olayın sahibi olarak, somut adımlarla yeniden yazdı.");
+  setStatus(draft ? "Bu taslak, yapay zekaya kural verilmeden yazdırılan metinlerde sık görülen hataları içeriyor." : "Kurumsal iletişimci aynı metni olayın sahibi olarak, somut adımlarla yeniden yazdı.");
 }
 function withMarksTone(target, text, bad){
   target.textContent = "";
@@ -468,7 +467,7 @@ function updateApprove(){
   $("#pdfBtn").disabled = !all || !canPdf; $("#copyPlan").disabled = !all;
   $("#stamp").classList.toggle("on", all);
   const st = $("#pdfStatus"); st.classList.remove("err");
-  st.textContent = all ? (canPdf ? "Mühür basıldı. PDF'i indirip portföyüne ekleyebilirsin." : "Mühür basıldı. Planı kopyalayıp kendi belgene yapıştırabilirsin.") : "Dört kutu da işaretlenince plan indirilebilir.";
+  st.textContent = all ? (canPdf ? "Plan onaylandı ve PDF olarak indirilebilir." : "Plan onaylandı; metin kopyalanıp başka bir belgeye aktarılabilir.") : "Dört kutu da işaretlenince plan indirilebilir.";
 }
 function planText(p){
   const s = state.scen;
@@ -486,23 +485,23 @@ function planText(p){
 /* ---------------- Ton kontrolü ---------------- */
 const W = body => new RegExp(`(?<!\\p{L})(?:${body})(?!\\p{L})`, "giu");
 const TONE_RULES = [
-  [W("(?:dikkatle )?(?:izliyoruz|takip ediyoruz)"), "Kurum olayın sahibi, seyircisi değil. Ne yaptığını söyle."],
-  [W("haberdar(?:ız|iz)"), "Haberdar olmak yetmez. Ne yaptığını söyle."],
+  [W("(?:dikkatle )?(?:izliyoruz|takip ediyoruz)"), "Kurumu olayın sahibi yerine seyircisi gibi gösteriyor; atılan adım açıkça yazılmalı."],
+  [W("haberdar(?:ız|iz)"), "Haberdar olmak yeterli değil; atılan adım açıkça yazılmalı."],
   [W("görüyoruz|fark ettik|anlaşılmaktadır|anlaşılıyor"), "Sorumluluğu sonradan keşfetmiş gibi duruyor."],
-  [W("(?:çok )?ciddiye alıyoruz"), "Klişe. Yerine somut bir adım yaz."],
-  [W("talihsiz|üzücü|yaşanan"), "Olayı kurumdan uzaklaştırır."],
-  [W("(?:olası|muhtemel) mağduriyet\\p{L}*"), "Mağduriyeti küçültür."],
-  [W("hassasiyet\\p{L}*"), "Klişe; ne yaptığını açıkça söyle."],
-  [W("yanlış anlaş\\p{L}*"), "Suçu okura yükler."],
-  [W("yeterince"), "Sorumluluğu hafifletir."],
+  [W("(?:çok )?ciddiye alıyoruz"), "Kalıp bir ifade; yerine somut bir adım yazılmalı."],
+  [W("talihsiz|üzücü|yaşanan"), "Olayı kurumdan uzaklaştırıyor."],
+  [W("(?:olası|muhtemel) mağduriyet\\p{L}*"), "Mağduriyeti küçültüyor."],
+  [W("hassasiyet\\p{L}*"), "Kalıp bir ifade; atılan adım açıkça yazılmalı."],
+  [W("yanlış anlaş\\p{L}*"), "Suçu okura yüklüyor."],
+  [W("yeterince"), "Sorumluluğu hafifletiyor."],
   [W("\\p{L}*(?:alınma|verilme|yapılma)d\\p{L}*|\\p{L}+(?:ılmaktadır|ilmektedir|ulmaktadır|ülmektedir|ılmıştır|ilmiştir|ulmuştur|ülmüştür|ılacaktır|ilecektir|ulacaktır|ülecektir|ınmaktadır|inmektedir|ınmıştır|inmiştir|unmuştur|ünmüştür|ınacaktır|inecektir)|\\p{L}*ediliyor"), "Edilgen çatı: kimin ne yaptığı belli değil."],
-  [W("kamuoyunun bilgisine sunarız|kamuoyunu bilgilendiririz"), "Bürokratik kapanış. İnsanlara doğrudan konuş."],
-  [W("mümkün değil\\p{L}*"), "İnceleme bitmeden inkâr etme."],
+  [W("kamuoyunun bilgisine sunarız|kamuoyunu bilgilendiririz"), "Bürokratik bir kapanış; insanlara doğrudan seslenilmeli."],
+  [W("mümkün değil\\p{L}*"), "İnceleme bitmeden yapılan bir inkar."],
   [W("güvenlidir"), "Doğrulanmadan verilen güvence."],
-  [W("(?:herhangi bir )?sorumluluğu(?:muz)? (?:yok\\p{L}*|olmadığını|bulunmamaktadır)"), "Önce sorumluluğu reddetmek, mağdura ilgiyi unutturur."],
-  [W("bağlamından koparıl\\p{L}*"), "Kanıtı küçümsemek öfkeyi büyütür."],
-  [W("\\p{L}+(?:mışız|mişiz|muşuz|müşüz)"), "Duyulan geçmiş zaman sorumluluğu uzaklaştırır; \"-dık\" ile yaz."],
-  [W("\\p{L}+(?:dıysa|diyse|duysa|düyse|tıysa|tiyse|tuysa|tüyse)"), "Koşullu sorumluluk: \"eğer öyleyse\" diye üstlenilmez."]
+  [W("(?:herhangi bir )?sorumluluğu(?:muz)? (?:yok\\p{L}*|olmadığını|bulunmamaktadır)"), "Sorumluluğu reddederek başlamak, mağdura gösterilen ilgiyi gölgeliyor."],
+  [W("bağlamından koparıl\\p{L}*"), "Kanıtı küçümsemek öfkeyi büyütüyor."],
+  [W("\\p{L}+(?:mışız|mişiz|muşuz|müşüz)"), "Duyulan geçmiş zaman sorumluluğu uzaklaştırıyor; \"-dık\" ile yazılmalı."],
+  [W("\\p{L}+(?:dıysa|diyse|duysa|düyse|tıysa|tiyse|tuysa|tüyse)"), "Koşullu sorumluluk: sorumluluk \"eğer öyleyse\" diye üstlenilmez."]
 ];
 function toneCheck(text){
   const clean = String(text).replace(/\[[^\]]*\]/g, " ");
@@ -560,13 +559,13 @@ async function makePdf(){
     st.textContent = "PDF kaydedildi.";
   } catch (e) {
     st.classList.add("err");
-    st.textContent = e?.code === "declined" ? "İndirme iptal edildi." : "PDF oluşturulamadı. 'Planın tamamını kopyala' ile metni alabilirsin.";
+    st.textContent = e?.code === "declined" ? "İndirme iptal edildi." : "PDF oluşturulamadı. Planın metni 'Planın tamamını kopyala' düğmesiyle alınabilir.";
   } finally { $("#pdfBtn").disabled = ![...document.querySelectorAll("#approve input")].every(c => c.checked); }
 }
 async function copy(text, btn){
   const old = btn.textContent;
   try { await navigator.clipboard.writeText(text); btn.textContent = "Kopyalandı"; }
-  catch { btn.textContent = "Kopyalanamadı, metni seç"; }
+  catch { btn.textContent = "Kopyalanamadı"; }
   setTimeout(() => btn.textContent = old, 1800);
 }
 
@@ -579,7 +578,7 @@ function renderMasa(box, edit){
     const av = el("span", {class: "av-k", "aria-hidden": "true", text: basHarf(isimOf(k) || unvanOf(k))});
     if (edit){
       const u = el("input", {class: "u", type: "text", maxlength: "40", value: unvanOf(k), "aria-label": "Koltuk unvanı"});
-      const i = el("input", {class: "i", type: "text", maxlength: "40", value: isimOf(k), placeholder: "İsim yaz", "aria-label": unvanOf(k) + " koltuğundaki kişi"});
+      const i = el("input", {class: "i", type: "text", maxlength: "40", value: isimOf(k), placeholder: "Ad soyad", "aria-label": unvanOf(k) + " koltuğundaki kişi"});
       u.oninput = () => { const v = u.value.trim(); if (v && v !== (k === "uzm" ? state.scen.uzman : SEATS[k])) takim.unvan[k] = v; else delete takim.unvan[k]; i.setAttribute("aria-label", unvanOf(k) + " koltuğundaki kişi"); saveTakim(); };
       i.oninput = () => { takim.isim[k] = i.value; av.textContent = basHarf(i.value.trim() || unvanOf(k)); saveTakim(); };
       d.append(av, u, i);
@@ -628,7 +627,7 @@ let flasKapat = null;
 function flasAc(a, x, i, sonra){
   const f = $("#flash");
   $("#flashEyebrow").textContent = `Aşama ${i + 1} · ${state.scen.kurum}`;
-  $("#flashTitle").textContent = a.b === "Yeni gelişme" ? "Masaya yeni bir bilgi düştü" : a.b;
+  $("#flashTitle").textContent = a.b === "Yeni gelişme" ? "Yeni gelişme" : a.b;
   $("#flashText").textContent = a.d;
   const post = $("#flashPost"); post.textContent = "";
   if (x){
@@ -636,7 +635,7 @@ function flasAc(a, x, i, sonra){
     post.append(el("div", {class: "row"}, el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}), el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal}))),
       el("p", {text: x.metin}), x.erisim ? el("small", {text: fmtNum(x.erisim) + " kişi gördü"}) : null);
   }
-  $("#flashBtn").textContent = takimMi() ? "Masayı topla, devam et" : "Masaya dön";
+  $("#flashBtn").textContent = "Devam";
   f.hidden = false;
   document.body.classList.remove("alarm"); void document.body.offsetWidth; document.body.classList.add("alarm");
   setTimeout(() => $("#flashBtn").focus(), 60);

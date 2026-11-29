@@ -18,7 +18,7 @@ const GERCEK = [
     ozet: "Kripto para borsası Coinbase, saldırganların yurt dışındaki bazı müşteri destek çalışanlarına rüşvet vererek müşteri verilerini ele geçirdiğini açıkladı. Saldırganlar olayı gizli tutmak karşılığında 20 milyon dolarlık bitcoin istedi. Resmi bildirime göre 69.461 müşteri etkilendi.",
     iletisim: "Şirket olayı kendisi kamuoyuna duyurdu ve ABD Sermaye Piyasası Kurulu'na (SEC) bildirdi. CEO Brian Armstrong fidyeyi ödemeyeceklerini, bunun yerine saldırganların yakalanmasını sağlayacak bilgiye 20 milyon dolar ödül koyduklarını açıkladı. Kandırılarak para gönderen müşterilerin zararını karşılayacağını da duyurdu.",
     sonuc: "Şirket olayın maliyetini 180–400 milyon dolar arasında öngördü. Fidye yerine ödül koyma kararı, şantaja karşı kararlı bir kurumsal duruş örneği olarak geniş yer buldu.",
-    ders: "Şantaj karşısında önce davranıp olayı kendiniz açıklamak, hikâyenin kontrolünü saldırgandan geri alır.",
+    ders: "Şantaj karşısında saldırgandan önce davranıp olayı kendisi açıklayan kurum, anlatının kontrolünü geri alıyor.",
     scct: "kurban",
     kaynaklar: [
       {ad: "Fortune", url: "https://fortune.com/crypto/2025/05/15/coinbase-puts-20-million-bounty-on-crooks-who-tried-to-extort-firm-over-stolen-customer-data/"},
@@ -45,11 +45,11 @@ const GERCEK = [
       {ad: "TechCrunch", url: "https://techcrunch.com/2025/07/26/astronomer-winks-at-viral-notoriety-with-temporary-spokesperson-gwyneth-paltrow"},
       {ad: "Rolling Stone", url: "https://www.rollingstone.com/music/music-news/couple-caught-coldplay-ceo-resigns-1235389572/"}
     ]},
-  { id: "deloitte-yapayzeka-2025", marka: "Deloitte Avustralya", ulke: "Dünya", yer: "Avustralya", tarih: "Ekim 2025", kategori: "Yapay zekâ kaynaklı hata",
-    ozet: "Deloitte'nin Avustralya Çalışma Bakanlığı için yaklaşık 440 bin Avustralya doları karşılığında hazırladığı raporda var olmayan akademik kaynaklar ve bir federal hâkime ait uydurma bir alıntı bulundu. Hataları bir akademisyen ortaya çıkardı. Düzeltilmiş rapora, yazımında üretken yapay zekâ kullanıldığını belirten bir not eklendi.",
-    iletisim: "Deloitte, sözleşmenin son taksitini iade edeceğini doğruladı ve konunun doğrudan müşteriyle çözüldüğünü söyledi. Hataların yapay zekâdan kaynaklanıp kaynaklanmadığı sorusunu yanıtsız bıraktı.",
-    sonuc: "Bakanlık düzeltilmiş raporu yayımladı, Deloitte ücretin bir kısmını iade etti. Vaka, danışmanlık sektöründe yapay zekâ kullanımının açıklanması tartışmasını büyüttü.",
-    ders: "Yapay zekâ kullanımı baştan açıklanmazsa, ortaya çıkan hata teknik bir sorundan güven sorununa dönüşür.",
+  { id: "deloitte-yapayzeka-2025", marka: "Deloitte Avustralya", ulke: "Dünya", yer: "Avustralya", tarih: "Ekim 2025", kategori: "Yapay zeka kaynaklı hata",
+    ozet: "Deloitte'nin Avustralya Çalışma Bakanlığı için yaklaşık 440 bin Avustralya doları karşılığında hazırladığı raporda var olmayan akademik kaynaklar ve bir federal hakime ait uydurma bir alıntı bulundu. Hataları bir akademisyen ortaya çıkardı. Düzeltilmiş rapora, yazımında üretken yapay zeka kullanıldığını belirten bir not eklendi.",
+    iletisim: "Deloitte, sözleşmenin son taksitini iade edeceğini doğruladı ve konunun doğrudan müşteriyle çözüldüğünü söyledi. Hataların yapay zekadan kaynaklanıp kaynaklanmadığı sorusunu yanıtsız bıraktı.",
+    sonuc: "Bakanlık düzeltilmiş raporu yayımladı, Deloitte ücretin bir kısmını iade etti. Vaka, danışmanlık sektöründe yapay zeka kullanımının açıklanması tartışmasını büyüttü.",
+    ders: "Yapay zeka kullanımı baştan açıklanmazsa, ortaya çıkan hata teknik bir sorundan güven sorununa dönüşür.",
     scct: "onlenebilir",
     kaynaklar: [
       {ad: "AP / BNN Bloomberg", url: "https://www.bnnbloomberg.ca/business/artificial-intelligence/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/"},
@@ -57,10 +57,10 @@ const GERCEK = [
       {ad: "The Register", url: "https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/"}
     ]},
   { id: "turknet-veri-2025", marka: "TurkNet", ulke: "Türkiye", yer: "Türkiye", tarih: "Mart 2025", kategori: "Veri ihlali",
-    ozet: "İnternet servis sağlayıcısı TurkNet'in KVKK'ya yaptığı bildirime göre Şubat 2025'te başlayan bir siber saldırıyla abone verilerine erişildi. İhlal, herkese açık bir şikâyet kaydı sayesinde fark edildi. İlk incelemede 244.396 kişinin ad-soyad, telefon, T.C. kimlik numarası, adres ve abonelik bilgilerinin etkilendiği belirlendi.",
+    ozet: "İnternet servis sağlayıcısı TurkNet'in KVKK'ya yaptığı bildirime göre Şubat 2025'te başlayan bir siber saldırıyla abone verilerine erişildi. İhlal, herkese açık bir şikayet kaydı sayesinde fark edildi. İlk incelemede 244.396 kişinin ad-soyad, telefon, T.C. kimlik numarası, adres ve abonelik bilgilerinin etkilendiği belirlendi.",
     iletisim: "TurkNet 13 Mart 2025'teki kamuoyu açıklamasında siber saldırıyı ve veri tabanının etkilendiğini kabul etti. Hizmette kesinti olmadığını, finansal bilgilerin ve parolaların etkilenmediğini, KVKK ve BTK'ya bilgi verildiğini açıkladı.",
     sonuc: "Kişisel Verileri Koruma Kurulu ihlal bildiriminin internet sitesinde ilan edilmesine karar verdi; şirket incelemenin sürdüğünü bildirdi.",
-    ders: "İhlalin kurum içinden değil bir dış şikâyetle fark edilmesi, erken uyarı sistemlerinin de itibar yönetiminin bir parçası olduğunu gösterir.",
+    ders: "İhlalin kurum içinden değil bir dış şikayetle fark edilmesi, erken uyarı sistemlerinin de itibar yönetiminin bir parçası olduğunu gösterir.",
     scct: "kurban",
     kaynaklar: [
       {ad: "LOG", url: "https://www.log.com.tr/kvkk-buyuk-turknet-veri-sizintisi-hakkinda-resmi-aciklama-yapti/"},
@@ -88,7 +88,7 @@ const GERCEK = [
       {ad: "bianet", url: "https://bianet.org/haber/yeni-safak-hedef-gosterdi-bosch-turkiyenin-kopek-annesi-reklami-yayindan-kaldirildi-319283"}
     ]},
   { id: "tahsildaroglu-peynir-2026", marka: "Tahsildaroğlu", ulke: "Türkiye", yer: "Türkiye", tarih: "Temmuz 2026", kategori: "Gıda güvenliği ve toplatma",
-    ozet: "Alo 174 Gıda Hattı'na gelen bir şikâyet üzerine bir zincir marketten Tahsildaroğlu marka beyaz peynir numunesi alındı. Laboratuvar analizinde 290625 parti numaralı ürün mikrobiyolojik açıdan uygunsuz bulundu; basında Listeria tespit edildiği yer aldı. Tarım ve Orman Bakanlığı bu partinin toplatılmasına karar verdi.",
+    ozet: "Alo 174 Gıda Hattı'na gelen bir şikayet üzerine bir zincir marketten Tahsildaroğlu marka beyaz peynir numunesi alındı. Laboratuvar analizinde 290625 parti numaralı ürün mikrobiyolojik açıdan uygunsuz bulundu; basında Listeria tespit edildiği yer aldı. Tarım ve Orman Bakanlığı bu partinin toplatılmasına karar verdi.",
     iletisim: "Şirket, ilgili partinin önlem olarak piyasadan çekildiğini ve tesisinin denetlendiğini duyurdu. Kendi yaptırdığı testlerde Listeria bulgusuna rastlanmadığını, ürünün ayrı bir hatta üretildiğini ve diğer ürünlerinde uygunsuzluk bulunmadığını belirtti.",
     sonuc: "Söz konusu partideki ürünler toplatılıp imha edildi; Bakanlık diğer numunelerin incelendiğini açıkladı. Bazı haberlerde, aynı tesiste üretilen başka partilerin toplatma kapsamına alınmamasının tartışıldığı aktarıldı.",
     ders: "Gıda krizinde resmi bulguya itiraz etmek ancak şeffaf test sonuçları ve tüketiciye net talimatlarla birlikte verilirse güven yaratır.",
