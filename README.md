@@ -30,9 +30,11 @@ Canlı demoda internet kesilirse diye araca önceden hazırlanmış senaryolar d
 ## Dosyalar
 
 - `kriz-masasi.html`: yayınlanan tek sayfa. Elle düzenlenmez, `./build.sh` ile üretilir.
-- `src/kutuphane.js`: kriz kütüphanesi. Senaryolar, gündem sinyalleri, AI'ın sorunlu ilk taslakları, düzeltilmiş açıklamalar, gazeteci soruları ve prompt kütüphanesi burada. İçerik değişikliği için yalnızca bu dosyayı düzenle.
+- `src/senaryolar.js`: altı kurgusal kriz senaryosu. Her senaryoda beş karar aşaması, gündem sinyalleri, seçeneklerin etkisi (güven, yayılım, moral), aşama dersleri, AI'ın sorunlu ilk taslağı, düzeltilmiş açıklama, gazeteci soruları ve kanal planı var.
+- `src/gercek.js`: son iki yılda Türkiye'de ve dünyada yaşanan gerçek iletişim krizleri. Her vaka kaynak bağlantılarıyla birlikte.
+- `src/kutuphane.js`: SCCT kümeleri, strateji metinleri ve prompt kütüphanesi.
 - `src/head.html`: görünüm ve sayfa iskeleti.
-- `src/logic.js`: simülasyon, radar, SCCT puanı, ton kontrolü, PDF.
+- `src/logic.js`: aşamalı karar simülasyonu (sayaç yok), kriz karnesi, radar, SCCT puanı, ton kontrolü, gerçek krizler sekmesi, PDF.
 - `assets/`: logolar (derleme sırasında sayfaya gömülür).
 
 Sayfada canlı AI çağrısı yoktur; bütün metinler kütüphaneden gelir.

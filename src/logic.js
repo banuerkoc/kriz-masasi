@@ -1,5 +1,5 @@
 /* ---------------- Görsel ayarlar ---------------- */
-const SCEN_COLOR = {"is-kazasi":["var(--sun-t)","#e0a800"], urun:["var(--teal-t)","var(--teal)"], veri:["var(--red-t)","var(--violet)"], reklam:["var(--orange-t)","var(--pink)"]};
+const SCEN_COLOR = {fabrika:["var(--sun-t)","#e0a800"], robot:["var(--blue-t)","var(--blue)"], video:["var(--red-t)","var(--violet)"], sut:["var(--teal-t)","var(--teal)"], kilit:["var(--orange-t)","var(--pink)"], megafon:["var(--red-t)","var(--coral)"]};
 const CH = {
   "X":{c:"#1d1d1f",ab:"X"}, "Instagram":{c:"#e0337a",ab:"IG"}, "TikTok":{c:"#0aa8b0",ab:"TT"}, "LinkedIn":{c:"#1666c5",ab:"in"},
   "Haber":{c:"#f07c00",ab:"HB"}, "Basın":{c:"#c99700",ab:"BS"}, "İç kanal":{c:"#4a4744",ab:"İÇ"}, "Şikâyet sitesi":{c:"#e5463a",ab:"ŞK"}
@@ -9,13 +9,14 @@ const chOf = k => CH[k] || {c:"#6b5f84", ab:String(k || "?").slice(0, 2).toUpper
 
 /* ---------------- Durum ---------------- */
 const $ = s => document.querySelector(s);
-const state = {scen: SCENARIOS[0], minute: 0, timer: null, speed: 1, twist: false, twistAt: null, lastPlan: null, view: "taslak"};
+const state = {scen: SCENARIOS[0], asama: 0, secimler: [], cevaplandi: false, guven: 55, yayilim: 25, moral: 60, kume: "kaza", bitti: false, lastPlan: null, view: "taslak"};
 let downloads = null;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------- Yardımcılar ---------------- */
 const fmtNum = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(".", ",") + " M" : n >= 1e3 ? Math.round(n/1e3) + " B" : String(n);
 const pad = n => String(n).padStart(2, "0");
+const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
 const sentiment = d => d <= -0.35 ? "neg" : d >= 0.3 ? "pos" : "mid";
 const MOOD = {neg:"Olumsuz", mid:"Kararsız", pos:"Olumlu"};
 function el(tag, attrs = {}, ...kids){
@@ -31,40 +32,42 @@ function withMarks(target, text){
     else if (part) target.append(document.createTextNode(part));
   });
 }
+/* Ulaşılan aşamalara kadar gelen bütün gündem sinyalleri */
 function visibleSignals(){
-  const s = state.scen;
-  const list = s.sinyaller.filter(x => x.t <= state.minute);
-  if (state.twist && s.gelisme) list.push({...s.gelisme, t: state.twistAt, twist: true});
-  return list.sort((a, b) => a.t - b.t);
+  const list = [];
+  state.scen.asamalar.forEach((a, i) => {
+    if (i > state.asama) return;
+    a.g.forEach(([kanal, kaynak, metin, erisim, duygu], j) => list.push({kanal, kaynak, metin, erisim, duygu, asama: i, t: i * 10 + j, twist: !!a.k}));
+  });
+  return list;
 }
 
 /* ---------------- SCCT modeli ---------------- */
 function scct(){
   const s = state.scen, sig = visibleSignals();
   const rep = $("#rep").value, hist = $("#hist").checked;
-  const kume = state.twist && s.gelisme?.kume ? s.gelisme.kume : s.kume;
+  const kume = state.kume;
   const order = ["kurban", "kaza", "onlenebilir"];
   const why = [`Olay türü: ${CLUSTERS[kume].ad.toLowerCase()} (${CLUSTERS[kume].sor}).`];
   let score = CLUSTERS[kume].base, eff = kume;
-  if (hist){ score += 12; why.push("Geçmişte benzer kriz var: kamuoyu krizi bir üst kümeden algılar."); }
-  if (rep === "zayif"){ score += 10; why.push("İtibar zayıf: kurumun söylediklerine güven düşük."); }
-  else if (rep === "orta"){ score += 4; }
-  else { score -= 4; why.push("İtibar güçlü: güven var, ama sınırsız değil."); }
+  if (hist){ score += 10; why.push("Geçmişte benzer kriz var: kamuoyu krizi bir üst kümeden algılar."); }
+  if (rep === "zayif"){ score += 8; why.push("İtibar zayıf: kurumun söylediklerine güven düşük."); }
+  else if (rep === "iyi"){ score -= 4; why.push("İtibar güçlü: güven var, ama sınırsız değil."); }
   if ((hist || rep === "zayif") && kume !== "onlenebilir") eff = order[order.indexOf(kume) + 1];
-  if (state.twist && s.gelisme?.agirlastiran){ score += 8; why.push(s.gelisme.agirlastiran + "."); }
-  const reach = sig.reduce((a, x) => a + (x.erisim || 0), 0);
-  const negRatio = sig.length ? sig.filter(x => x.duygu <= -0.35).length / sig.length : 0;
-  score += negRatio * 12 + Math.min(12, reach / 60000);
-  if (reach > 300000) why.push(`Yayılım yüksek: tahmini ${fmtNum(reach)} kişiye ulaştı.`);
-  if (state.twist) why.push("Yeni gelişme kriz türünü yeniden değerlendirmeyi gerektiriyor.");
+  const ag = s.asamalar.slice(0, state.asama + 1).find(a => a.a);
+  if (ag && kume === ag.k){ score += 6; why.push(ag.a + "."); }
+  score += (state.yayilim - 25) * 0.35 + (55 - state.guven) * 0.3;
+  if (state.yayilim > 60) why.push("Konu gündemde hızla yayılıyor.");
+  if (state.guven < 40) why.push("Paydaş güveni düşük: her yeni açıklama daha sıkı sorgulanacak.");
   if (eff !== kume) why.push(`Bu yüzden strateji "${CLUSTERS[eff].ad.toLowerCase()}" düzeyinde seçilmeli.`);
   score = Math.max(5, Math.min(98, Math.round(score)));
-  return {kume, eff, score, why, reach, negRatio, sig};
+  const reach = sig.reduce((a, x) => a + (x.erisim || 0), 0);
+  return {kume, eff, score, why, reach, sig};
 }
 function weatherOf(n){
   if (n < 35) return ["Hafif rüzgâr", "Durum kontrol altında, ama izlemeyi bırakma."];
-  if (n < 60) return ["Bulutlu, dikkat", "Konu büyüyebilir; ilk açıklama gecikmemeli."];
-  if (n < 80) return ["Fırtına yaklaşıyor", "Kriz ekibi masada olmalı, saatler değil dakikalar önemli."];
+  if (n < 60) return ["Bulutlu, dikkat", "Konu büyüyebilir."];
+  if (n < 80) return ["Fırtına yaklaşıyor", "Kriz ekibi masada olmalı."];
   return ["Kasırga", "Kurumun itibarı doğrudan risk altında."];
 }
 
@@ -93,7 +96,7 @@ function drawRadar(now){
   const {ctx, w, dpr, colors} = radar; if (!ctx || !w) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, w);
-  const c = w / 2, R = w / 2 - 26;
+  const c = w / 2, R = w / 2 - 26; if (R < 12) return;
   const text = colors["--stage-text"] || "#fff";
   ctx.strokeStyle = colors["--line"] || "#ebe6e0"; ctx.lineWidth = 1;
   for (let i = 1; i <= 4; i++){ ctx.beginPath(); ctx.arc(c, c, R * i / 4, 0, Math.PI * 2); ctx.stroke(); }
@@ -119,7 +122,7 @@ function drawRadar(now){
   }
   /* noktalar */
   visibleSignals().forEach(x => {
-    const key = x.twist ? "twist" : x.t + x.kaynak;
+    const key = x.t + x.kaynak;
     if (!radar.born.has(key)) radar.born.set(key, now);
     const age = now - radar.born.get(key);
     const [a, rr] = blipPos(x);
@@ -146,24 +149,21 @@ function drawRadar(now){
 function radarLoop(now){ drawRadar(now); if (!reduceMotion) requestAnimationFrame(radarLoop); }
 
 /* ---------------- Çizim ---------------- */
-const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
-const AGAIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
-
 const ICONS = {
-  "is-kazasi":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2"/></svg>',
-  urun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9z"/><path d="M5 5h14v3H5z"/></svg>',
-  veri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-  reklam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>',
-  ozel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
+  fabrika:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2"/></svg>',
+  robot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+  sut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9z"/><path d="M5 5h14v3H5z"/></svg>',
+  kilit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  megafon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'
 };
 function renderScenList(){
   const box = $("#scenList"); box.textContent = "";
   SCENARIOS.forEach(s => {
-    const [bg, fg] = SCEN_COLOR[s.id] || ["var(--blue-t)", "var(--blue)"];
+    const [bg, fg] = SCEN_COLOR[s.ikon] || ["var(--blue-t)", "var(--blue)"];
     const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
-    const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.id] || ICONS.ozel;
-    b.append(ic, el("h3", {text: s.baslik}), el("p", {text: s.kurum + ". " + s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("span", {class: "go", text: "Masayı kur →"}));
+    const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
+    b.append(ic, el("h3", {text: s.baslik}), el("p", {text: s.kurum + ". " + s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("span", {class: "go", text: "5 aşama · Masayı kur →"}));
     b.onclick = () => startScen(s.id);
     box.append(b);
   });
@@ -173,6 +173,7 @@ function renderScenList(){
 let step = "secim", chosen = false;
 function goStep(t){
   if (t !== "secim" && !chosen) t = "secim";
+  if (t === "plan" && !state.bitti) t = "yonet";
   step = t;
   ["secim", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
   const order = ["secim", "yonet", "plan"];
@@ -180,7 +181,7 @@ function goStep(t){
     const k = b.dataset.step;
     if (k === t) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     b.dataset.done = order.indexOf(k) < order.indexOf(t) ? "1" : "0";
-    b.disabled = k !== "secim" && !chosen;
+    b.disabled = (k !== "secim" && !chosen) || (k === "plan" && !state.bitti);
   });
   $("#opening").hidden = !(currentTab === "masa" && t === "secim");
   if (t === "yonet") requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); });
@@ -188,9 +189,32 @@ function goStep(t){
   if (t === "secim" && !$("#opening").hidden) requestAnimationFrame(() => { netBuild(); });
   window.scrollTo({top: 0, behavior: "auto"});
 }
+function puan(){
+  const best = state.secimler.filter((c, i) => state.scen.asamalar[i].op[c]?.best).length;
+  return clamp(state.guven * 0.45 + (100 - state.yayilim) * 0.3 + state.moral * 0.25 + best * 2);
+}
+function unvan(n){
+  if (n >= 85) return ["Kriz lideri", "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
+  if (n >= 70) return ["Çevik iletişimci", "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
+  if (n >= 50) return ["Gelişmeye açık", "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
+  return ["Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden dene."];
+}
+function renderKarne(){
+  const n = puan(), [u, a] = unvan(n);
+  const k = $("#karne"); k.textContent = "";
+  const ol = el("ol");
+  state.secimler.forEach((c, i) => {
+    const as = state.scen.asamalar[i], o = as.op[c], bestOp = as.op.find(x => x.best);
+    ol.append(el("li", {"data-r": o.best ? "iyi" : "kotu"}, el("em", {text: o.best ? "Doğru yol" : "Gözden geçir"}),
+      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
+  });
+  k.append(el("div", {class: "karne-puan"}, el("span", {class: "eyebrow", text: "Kriz karnesi"}), el("b", {text: String(n)}), el("strong", {text: u}), el("p", {style: "margin:0;color:var(--muted)", text: a}),
+    el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`})), ol);
+}
 function preparePlan(){
-  $("#planTitle").textContent = `${state.scen.kurum} · T+${pad(state.minute)} dk`;
-  const stale = !state.lastPlan || state.lastPlan._twist !== state.twist || state.lastPlan._scen !== state.scen.id;
+  $("#planTitle").textContent = `${state.scen.kurum} · karne ${puan()}`;
+  renderKarne();
+  const stale = !state.lastPlan || state.lastPlan._scen !== state.scen.id || state.lastPlan._n !== state.secimler.join("");
   if (stale){ state.view = "taslak"; renderPlan(readyPlan()); }
 }
 function startScen(id){
@@ -201,7 +225,7 @@ function startScen(id){
   $("#setupSub").textContent = state.scen.baslik;
   ov.hidden = false; ov.classList.remove("done", "go"); void ov.offsetWidth; ov.classList.add("go");
   let finished = false;
-  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); play(); };
+  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); };
   setTimeout(() => { $("#setupEyebrow").textContent = "✓ Kriz masası kuruldu"; }, reduceMotion ? 300 : 1500);
   setTimeout(finish, reduceMotion ? 900 : 2700);
   ov.onclick = finish;
@@ -211,19 +235,19 @@ let shown = new Set();
 function renderFeed(){
   const sig = visibleSignals().slice().reverse();
   const feed = $("#feed"); feed.textContent = "";
-  if (!sig.length){ feed.append(el("li", {class: "empty", text: "Saati başlattığında paylaşımlar burada belirecek."})); return; }
   sig.forEach(x => {
-    const key = x.twist ? "twist" : x.t + x.kaynak;
+    const key = x.t + x.kaynak;
     const ch = chOf(x.kanal), s = sentiment(x.duygu);
+    const yeni = x.asama === state.asama;
     const li = el("li", {class: "post"},
-      x.twist ? el("span", {class: "flag", text: "SON DAKİKA"}) : null,
+      x.twist && yeni ? el("span", {class: "flag", text: "SON DAKİKA"}) : null,
       el("div", {class: "row"},
         el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
         el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal})),
-        el("time", {text: "T+" + pad(x.t)})),
+        el("time", {text: "Aşama " + (x.asama + 1)})),
       el("p", {text: x.metin}),
       el("div", {class: "foot"}, el("span", {class: "mood", "data-s": s, text: MOOD[s]}), x.erisim ? el("span", {class: "mono", text: fmtNum(x.erisim) + " kişi gördü"}) : el("span", {text: "Doğrudan mesaj"})));
-    if (x.twist) li.classList.add("twist");
+    if (x.twist && yeni) li.classList.add("twist");
     if (!shown.has(key)){ li.classList.add("fresh"); shown.add(key); }
     feed.append(li);
   });
@@ -232,47 +256,93 @@ function renderFeed(){
 function renderTicker(){
   const sig = visibleSignals().slice().reverse().slice(0, 6);
   const run = $("#tickerRun"); run.textContent = "";
-  const items = sig.length ? sig : [{t: 0, kanal: "Kriz Masası", metin: "Bir senaryo seç ve saati başlat. Gündem burada akacak."}];
-  items.forEach(x => run.append(el("span", {}, el("b", {text: "T+" + pad(x.t) + " · " + x.kanal}), document.createTextNode(x.metin))));
+  const items = sig.length ? sig : [{asama: 0, kanal: "Kriz Masası", metin: "Bir senaryo seç. Gündem burada akacak."}];
+  items.forEach(x => run.append(el("span", {}, el("b", {text: "Aşama " + (x.asama + 1) + " · " + x.kanal}), document.createTextNode(x.metin))));
 }
 
 function renderGauges(){
   const r = scct();
-  $("#kSig").textContent = r.sig.length;
-  $("#kReach").textContent = fmtNum(r.reach);
-  $("#kNeg").textContent = "%" + Math.round(r.negRatio * 100);
   $("#riskNum").textContent = r.score;
   $("#needle").style.transform = `rotate(${-90 + r.score * 1.8}deg)`;
-  const [w, ws] = weatherOf(r.score);
-  $("#weather").textContent = w;
+  $("#weather").textContent = weatherOf(r.score)[0];
+  [["Guven", state.guven], ["Yayilim", state.yayilim], ["Moral", state.moral]].forEach(([k, v]) => { $("#m" + k).textContent = v; $("#b" + k).style.width = v + "%"; });
   const pill = $("#clusterPill"); pill.dataset.c = r.kume; pill.textContent = CLUSTERS[r.kume].ad;
   const wl = $("#whyList"); wl.textContent = ""; r.why.forEach(t => wl.append(el("li", {text: t})));
   $("#stratName").textContent = STRATS[r.eff].ad;
   $("#stratText").textContent = STRATS[r.eff].metin;
 }
 
-function renderClock(){
-  $("#clock").firstChild.nodeValue = "T+" + pad(state.minute);
-  $("#prog").style.width = (state.minute / 60 * 100) + "%";
-  const pb = $("#playBtn");
-  if (state.timer){ pb.innerHTML = PAUSE_SVG; pb.setAttribute("aria-label", "Duraklat"); }
-  else if (state.minute >= 60){ pb.innerHTML = AGAIN_SVG; pb.setAttribute("aria-label", "Baştan oynat"); }
-  else { pb.innerHTML = PLAY_SVG; pb.setAttribute("aria-label", state.minute ? "Devam et" : "Başlat"); }
-  $("#twistBtn").disabled = state.twist || !state.scen.gelisme;
+/* Seçeneklerin sırası her aşamada sabit ama karışık olsun (doğru yol hep ilk sırada olmasın) */
+function sira(i){ const n = state.scen.asamalar[i].op.length; const k = (hash(state.scen.id + i) * n) | 0; return [...Array(n).keys()].map(j => (j + k) % n); }
+
+function renderAsama(){
+  const s = state.scen, i = state.asama, a = s.asamalar[i];
+  const ol = $("#asamaList"); ol.textContent = "";
+  s.asamalar.forEach((x, j) => {
+    let d = j === i && !state.bitti ? "aktif" : "";
+    if (j < state.secimler.length) d = x.op[state.secimler[j]].best ? "iyi" : (x.op[state.secimler[j]].e[0] < -10 ? "kotu" : "orta");
+    ol.append(el("li", {"data-s": d}, el("b", {text: String(j + 1).padStart(2, "0")}), el("span", {text: x.b})));
+  });
+  $("#kEyebrow").textContent = `Aşama ${i + 1} / ${s.asamalar.length} · ${a.b}`;
+  $("#kBaslik").textContent = a.b;
+  $("#kDurum").textContent = a.d;
+  $("#kSoru").textContent = a.soru;
+  const box = $("#kSecenek"); box.textContent = "";
+  const secili = state.cevaplandi ? state.secimler[i] : -1;
+  sira(i).forEach((oi, pos) => {
+    const o = a.op[oi];
+    const b = el("button", {type: "button", class: "secenek"}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
+    if (state.cevaplandi){
+      b.disabled = true;
+      if (o.best) b.dataset.r = "best";
+      if (oi === secili && !o.best) b.dataset.r = "secili-kotu";
+    } else b.onclick = () => sec(oi);
+    box.append(b);
+  });
+  const sn = $("#kSonuc");
+  sn.hidden = !state.cevaplandi;
+  if (state.cevaplandi){
+    const o = a.op[secili];
+    const sb = $("#sBaslik"); sb.dataset.r = o.best ? "iyi" : "kotu";
+    sb.textContent = o.best ? "İyi karar." : "Bu karar krizi büyüttü.";
+    $("#sMetin").textContent = o.s;
+    const dl = $("#sDelta"); dl.textContent = "";
+    [["Güven", o.e[0], 1], ["Yayılım", o.e[1], -1], ["Moral", o.e[2], 1]].forEach(([ad, v, yon]) => {
+      if (!v) return;
+      dl.append(el("span", {"data-p": String(v * yon > 0 ? 1 : 0), text: `${ad} ${v > 0 ? "+" : ""}${v}`}));
+    });
+    if (a.k) dl.append(el("span", {"data-p": "0", text: "Kriz türü: " + CLUSTERS[a.k].ad}));
+    $("#sDers").textContent = a.ders;
+    $("#nextBtn").textContent = i === s.asamalar.length - 1 ? "Karneyi ve planı gör →" : "Sonraki aşama →";
+  }
+}
+function sec(oi){
+  if (state.cevaplandi || state.bitti) return;
+  const a = state.scen.asamalar[state.asama], o = a.op[oi];
+  state.secimler[state.asama] = oi; state.cevaplandi = true;
+  state.guven = clamp(state.guven + o.e[0]); state.yayilim = clamp(state.yayilim + o.e[1]); state.moral = clamp(state.moral + o.e[2]);
+  if (a.k) state.kume = a.k;
+  renderAll();
+  $("#kSonuc").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "nearest"});
+}
+function ilerle(){
+  if (!state.cevaplandi) return;
+  if (state.asama >= state.scen.asamalar.length - 1){ state.bitti = true; goStep("plan"); return; }
+  state.asama++; state.cevaplandi = false;
+  renderAll();
+  $("#karar").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
 }
 
-function renderAll(){ renderClock(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
+function renderAll(){ renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
 
-/* ---------------- Saat ---------------- */
-function tick(){ state.minute = Math.min(60, state.minute + 1); if (state.minute >= 60) stop(); renderAll(); }
-function play(){
-  if (state.timer) return;
-  if (state.minute >= 60){ reset(); }
-  state.timer = setInterval(tick, 2000 / state.speed); renderClock();
+function baslangic(){
+  const rep = $("#rep").value, hist = $("#hist").checked;
+  state.guven = 55 + (rep === "iyi" ? 10 : rep === "zayif" ? -10 : 0) - (hist ? 5 : 0);
+  state.yayilim = 25; state.moral = 60;
 }
-function stop(){ clearInterval(state.timer); state.timer = null; renderClock(); }
 function reset(){
-  stop(); state.minute = 0; state.twist = false; state.twistAt = null; state.lastPlan = null;
+  state.asama = 0; state.secimler = []; state.cevaplandi = false; state.bitti = false; state.kume = state.scen.kume; state.lastPlan = null;
+  baslangic();
   shown = new Set(); radar.born = new Map();
   $("#planOut").hidden = true; $("#stamp").classList.remove("on");
   setStatus("");
@@ -298,15 +368,12 @@ function readyPlan(){
   return {
     kume: r.kume, risk: r.score, strateji: STRATS[r.eff].ad,
     degerlendirme: `${CLUSTERS[r.kume].ad}: ${CLUSTERS[r.kume].sor}. ${STRATS[r.eff].metin}`,
-    ilk_aciklama: state.twist ? h.aciklamaG : h.aciklama,
-    taslak: state.twist ? h.taslakG : h.taslak,
-    sorular: h.sorular,
-    kanal_plani: state.twist ? [...h.plan, {zaman: "Gelişmeden sonra", aksiyon: "Yeni bilgiyi ilk açıklamanın yayınlandığı kanallardan, aynı sözcüyle paylaş. Önceki açıklamada geçersiz kalan cümleleri açıkça düzelt."}] : h.plan,
+    ilk_aciklama: h.aciklama, taslak: h.taslak, sorular: h.sorular, kanal_plani: h.plan,
     dogrulanacaklar: h.dogrula, kacinilacaklar: h.kacin
   };
 }
 function renderPlan(p){
-  p._twist = state.twist; p._scen = state.scen.id;
+  p._scen = state.scen.id; p._n = state.secimler.join("");
   state.lastPlan = p;
   $("#planOut").hidden = false;
   renderStatement();
@@ -358,7 +425,7 @@ function updateApprove(){
 }
 function planText(p){
   const s = state.scen;
-  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} (T+${pad(state.minute)} dk)`, "",
+  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} · Karne: ${puan()}`, "",
     `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk: ${p.risk} · Strateji: ${p.strateji}`, p.degerlendirme || "", "", "İLK AÇIKLAMA", p.ilk_aciklama, "", "GAZETECİ SORULARI"];
   (p.sorular || []).forEach(q => lines.push("S: " + q.soru, "C: " + q.cevap));
   lines.push("", "KANAL PLANI"); (p.kanal_plani || []).forEach(x => lines.push(`${x.zaman}: ${x.aksiyon}`));
@@ -427,7 +494,7 @@ async function makePdf(){
     const h2p = await loadPdfLib();
     const s = state.scen, doc = $("#pdfdoc"); doc.textContent = "";
     const sec = (t, ...k) => doc.append(el("h2", {text: t}), ...k);
-    doc.append(el("h1", {text: "Kriz İletişim Planı"}), el("p", {class: "muted", text: `${s.kurum} · ${s.baslik} · T+${pad(state.minute)} dk · İnsan onaylı`}));
+    doc.append(el("h1", {text: "Kriz İletişim Planı"}), el("p", {class: "muted", text: `${s.kurum} · ${s.baslik} · Karne ${puan()} · İnsan onaylı`}));
     sec("Durum değerlendirmesi", el("p", {text: `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk puanı: ${p.risk} · Strateji: ${p.strateji}`}), el("p", {text: p.degerlendirme || ""}));
     sec("İlk açıklama", el("div", {class: "box", text: p.ilk_aciklama}));
     const qa = el("div"); (p.sorular || []).forEach(q => qa.append(el("p", {}, el("strong", {text: q.soru})), el("p", {class: "muted", text: q.cevap})));
@@ -437,7 +504,7 @@ async function makePdf(){
     const v = el("ul"); (p.dogrulanacaklar || []).forEach(x => v.append(el("li", {text: x})));
     const a = el("ul"); (p.kacinilacaklar || []).forEach(x => a.append(el("li", {text: x})));
     sec("Yayından önce doğrulanacaklar", v); sec("Kaçınılacaklar", a);
-    doc.append(el("p", {class: "muted", style: "margin-top:20px;font-size:11px", text: "Kriz Masası · İzmir Katip Çelebi Üniversitesi Halkla İlişkiler ve Reklamcılık · 19 Ekim 2026. Senaryo ve kurum kurgusaldır."}));
+    doc.append(el("p", {class: "muted", style: "margin-top:20px;font-size:11px", text: "Kriz Masası · Kurumsal iletişimde çevik yaklaşım. Senaryo ve kurum kurgusaldır."}));
     const blob = await h2p().set({margin: 10, image: {type: "jpeg", quality: 0.95}, html2canvas: {scale: 2, backgroundColor: "#ffffff"}, jsPDF: {unit: "mm", format: "a4"}, pagebreak: {mode: ["css", "legacy"]}}).from(doc).outputPdf("blob");
     const name = "kriz-plani-" + s.kurum.toLocaleLowerCase("tr").replace(/[^a-z0-9çğıöşü]+/gi, "-").replace(/^-|-$/g, "") + ".pdf";
     if (downloads) await downloads.save({filename: name, data: blob});
@@ -468,6 +535,25 @@ function renderPrompts(){
     g.append(el("article", {class: "pcard", style: `--c:${CAT_COLOR[p.kat] || "var(--violet)"}`},
       el("header", {}, el("div", {}, el("span", {class: "eyebrow", text: p.kat}), el("h3", {text: p.baslik})), btn),
       el("p", {text: p.ne}), el("pre", {text: p.metin})));
+  });
+}
+
+
+/* ---------------- Gerçek krizler ---------------- */
+let gFiltre = "Tümü";
+function renderGercek(){
+  const f = $("#gFilters"); f.textContent = "";
+  ["Tümü", "Türkiye", "Dünya"].forEach(c => { const b = el("button", {type: "button", "aria-pressed": String(c === gFiltre), text: c}); b.onclick = () => { gFiltre = c; renderGercek(); }; f.append(b); });
+  const g = $("#gGrid"); g.textContent = "";
+  GERCEK.filter(v => gFiltre === "Tümü" || v.ulke === gFiltre).forEach(v => {
+    const kay = el("p", {class: "kaynak"}, el("span", {text: "Kaynaklar:"}));
+    v.kaynaklar.forEach(k => kay.append(el("a", {href: k.url, target: "_blank", rel: "noopener noreferrer", text: k.ad})));
+    const dl = el("dl");
+    [["Ne oldu?", v.ozet], ["Kurum nasıl konuştu?", v.iletisim], ["Nasıl kapandı?", v.sonuc]].forEach(([t, d]) => dl.append(el("div", {}, el("dt", {text: t}), el("dd", {text: d}))));
+    g.append(el("article", {class: "vaka"},
+      el("header", {}, el("div", {}, el("span", {class: "eyebrow", style: "color:var(--muted)", text: v.tarih + " · " + v.kategori}), el("h3", {text: v.marka})),
+        el("div", {class: "meta"}, el("span", {class: v.ulke === "Türkiye" ? "tr" : "dunya", text: v.ulke === "Türkiye" ? "Türkiye" : v.yer}), el("span", {class: "pill", "data-c": v.scct, text: CLUSTERS[v.scct].ad}))),
+      dl, el("p", {class: "ders-v"}, el("b", {text: "Ders: "}), document.createTextNode(v.ders)), kay));
   });
 }
 
@@ -555,20 +641,10 @@ function netDraw(now){
 }
 function netLoop(now){ if (net.visible && !$("#opening").hidden) netDraw(now); requestAnimationFrame(netLoop); }
 
-/* ---------------- Geri sayım ---------------- */
-const LESSON = new Date("2026-10-19T10:00:00+03:00").getTime(), LESSON_END = LESSON + 90 * 60000;
-function countdown(){
-  const now = Date.now(); let d = Math.max(0, LESSON - now);
-  if (now >= LESSON && now < LESSON_END) $("#cdLabel").textContent = "Ders şu an sürüyor";
-  else if (now >= LESSON_END) $("#cdLabel").textContent = "Ders tamamlandı, katıldığın için teşekkürler";
-  const D = Math.floor(d / 864e5); d -= D * 864e5; const H = Math.floor(d / 36e5); d -= H * 36e5; const M = Math.floor(d / 6e4); d -= M * 6e4; const S = Math.floor(d / 1e3);
-  $("#cdD").textContent = pad(D); $("#cdH").textContent = pad(H); $("#cdM").textContent = pad(M); $("#cdS").textContent = pad(S);
-}
-
 /* ---------------- Sekmeler ---------------- */
 let currentTab = "masa";
 function setTab(t, scroll){
-  if (!["masa", "promptlar", "rehber"].includes(t)) t = "masa";
+  if (!["masa", "gercek", "promptlar", "rehber"].includes(t)) t = "masa";
   currentTab = t;
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== t);
   document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -579,30 +655,17 @@ function setTab(t, scroll){
 function showTab(){ setTab(location.hash.slice(1)); }
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   const t = a.getAttribute("href").slice(1);
-  if (!["masa", "promptlar", "rehber"].includes(t) || a.id === "startCta") return;
+  if (!["masa", "gercek", "promptlar", "rehber"].includes(t) || a.id === "startCta") return;
   a.addEventListener("click", e => { e.preventDefault(); setTab(t, true); try { history.replaceState(null, "", "#" + t); } catch {} });
 });
 
 document.querySelectorAll(".steps button").forEach(b => b.onclick = () => goStep(b.dataset.step));
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goStep(b.dataset.goto));
-$("#toPlan").onclick = () => goStep("plan");
+$("#nextBtn").onclick = ilerle;
 
 /* ---------------- Bağlantılar ---------------- */
-$("#playBtn").onclick = () => state.timer ? stop() : play();
-$("#speedBtn").onclick = () => {
-  state.speed = state.speed === 1 ? 2 : state.speed === 2 ? 4 : 1;
-  $("#speedBtn").textContent = "Hız " + state.speed + "×"; $("#speedBtn").setAttribute("aria-pressed", String(state.speed > 1));
-  if (state.timer){ stop(); play(); }
-};
-$("#skipBtn").onclick = () => { stop(); state.minute = 60; renderAll(); };
 $("#resetBtn").onclick = reset;
-$("#twistBtn").onclick = () => {
-  if (state.twist || !state.scen.gelisme) return;
-  state.twist = true; state.twistAt = Math.max(1, state.minute);
-  renderAll();
-
-};
-$("#rep").onchange = renderGauges; $("#hist").onchange = renderGauges;
+$("#rep").onchange = () => { if (!state.secimler.length) baslangic(); renderGauges(); }; $("#hist").onchange = () => { if (!state.secimler.length) baslangic(); renderGauges(); };
 document.querySelectorAll("#draftToggle button").forEach(b => b.onclick = () => { state.view = b.dataset.v; renderStatement(); });
 $("#approve").addEventListener("change", updateApprove);
 $("#copyStatement").onclick = e => state.lastPlan && copy(state.lastPlan.ilk_aciklama, e.currentTarget);
@@ -615,14 +678,14 @@ new MutationObserver(() => { readColors(); netColors(); drawRadar(performance.no
 
 /* ---------------- Başlangıç ---------------- */
 radar.cv = $("#radar"); radar.ctx = radar.cv.getContext("2d"); readColors();
-renderScenList(); renderPrompts(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
+renderScenList(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
 sizeRadar();
 if (reduceMotion) drawRadar(performance.now()); else requestAnimationFrame(radarLoop);
 document.fonts?.ready.then(() => drawRadar(performance.now()));
 net.cv = $("#net"); net.ctx = net.cv.getContext("2d"); netColors(); netBuild();
 new IntersectionObserver(es => { net.visible = es[0].isIntersecting; }).observe($("#opening"));
 if (reduceMotion){ netIgnite(performance.now() - 1200); netDraw(performance.now()); } else { netIgnite(performance.now()); requestAnimationFrame(netLoop); }
-countdown(); setInterval(countdown, 1000);
+
 
 (async () => {
   try { if (window.claude?.use) downloads = await claude.use("downloads"); } catch { downloads = null; }

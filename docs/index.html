@@ -417,6 +417,82 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
 .statement .bad{color:var(--ink);background:none;text-decoration:underline wavy var(--coral);text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 .src[data-k="taslak"]{background:var(--coral);color:#fff}
 @media (max-width:560px){.tabs{width:100%;justify-content:space-between}.tabs a{padding:8px 10px;font-size:13px}}
+
+/* ---------- Karar tabanlı simülasyon ---------- */
+.desk{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px)}
+@media (max-width:1180px){.desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.desk .karar-col{grid-column:1/-1;order:-1}}
+@media (max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.desk .col-gauge{order:0}.desk .col-feed{order:1}}
+.karar-col{display:grid;gap:18px;align-content:start;min-width:0}
+.asamalar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.asamalar li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.25}
+.asamalar li b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em}
+.asamalar li[data-s="aktif"]{background:var(--violet);color:#fff}
+.asamalar li[data-s="iyi"]{background:var(--teal-t);color:var(--teal)}
+.asamalar li[data-s="orta"]{background:var(--sun-t);color:#8a6400}
+.asamalar li[data-s="kotu"]{background:var(--red-t);color:var(--violet)}
+@media (max-width:640px){.asamalar{grid-template-columns:repeat(5,minmax(0,1fr))}.asamalar li span{display:none}}
+.karar{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:16px;box-shadow:0 18px 44px rgba(124,92,255,.08)}
+.karar h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.02em}
+.kdurum{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
+.ksoru{margin:0;font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--violet)}
+.secenekler{display:grid;gap:10px}
+.secenek{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-size:15.5px;line-height:1.45;font-weight:600;transition:border-color .15s, transform .15s}
+.secenek:hover:not([disabled]){border-color:var(--violet);transform:translateY(-1px)}
+.secenek:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.secenek b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-family:var(--f-mono);font-size:14px}
+.secenek[data-r="best"]{border-color:var(--teal);background:var(--teal-t)}
+.secenek[data-r="secili"]{border-color:var(--violet)}
+.secenek[data-r="secili-kotu"]{border-color:var(--coral);background:var(--red-t)}
+.secenek[disabled]{cursor:default}
+.secenek[disabled]:not([data-r]){opacity:.55}
+.sonuc{display:grid;gap:12px;border-top:1px dashed var(--line);padding-top:16px}
+.sonuc p{margin:0;font-size:15.5px;line-height:1.55}
+.snc-baslik{font-family:var(--f-display);font-weight:900;font-size:18px}
+.snc-baslik[data-r="iyi"]{color:var(--teal)}
+.snc-baslik[data-r="kotu"]{color:var(--coral)}
+.deltalar{display:flex;gap:8px;flex-wrap:wrap}
+.deltalar span{font-family:var(--f-mono);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.deltalar span[data-p="1"]{background:var(--teal-t);color:var(--teal)}
+.deltalar span[data-p="0"]{background:var(--red-t);color:var(--violet)}
+.ders{background:var(--sun-t);border-radius:12px;padding:12px 14px;font-size:14.5px!important}
+.ders::before{content:"Ders: ";font-weight:800}
+.nasil{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.nasil b{color:var(--ink)}
+.radarwrap.mini{max-width:280px;justify-self:center;width:100%;display:block}
+.radarwrap.mini #radar{width:100%;height:auto;aspect-ratio:1/1}
+.metreler{display:grid;gap:10px}
+.metre{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.metre b{font-family:var(--f-mono);color:var(--ink)}
+.metre i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.metre em{display:block;height:100%;width:0;border-radius:99px;background:var(--teal);transition:width .6s ease}
+.metre.ters em{background:var(--coral)}
+@media (prefers-reduced-motion:reduce){.metre em{transition:none}}
+.karne{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:22px}
+@media (max-width:760px){.karne{grid-template-columns:minmax(0,1fr)}}
+.karne-puan{display:grid;gap:6px;justify-items:start}
+.karne-puan b{font-family:var(--f-display);font-size:64px;font-weight:900;line-height:1}
+.karne-puan strong{font-family:var(--f-display);font-size:20px}
+.karne ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.karne li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.karne li em{font-style:normal;font-family:var(--f-mono);font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;align-self:start}
+.karne li[data-r="iyi"] em{background:var(--teal);color:#fff}
+.karne li[data-r="kotu"] em{background:var(--coral);color:#fff}
+.karne li small{display:block;color:var(--muted)}
+/* ---------- Gerçek krizler ---------- */
+.vakalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.vaka{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0;box-shadow:0 14px 36px rgba(124,92,255,.07)}
+.vaka header{display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}
+.vaka h3{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.vaka .meta{display:flex;gap:6px;flex-wrap:wrap}
+.vaka .meta span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.vaka .meta span.tr{background:var(--red-t);color:var(--violet)}
+.vaka .meta span.dunya{background:var(--blue-t);color:var(--blue)}
+.vaka dl{margin:0;display:grid;gap:10px}
+.vaka dt{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vaka dd{margin:2px 0 0;font-size:15px;line-height:1.55}
+.vaka .ders-v{background:var(--sun-t);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin:0}
+.vaka .kaynak{font-size:13px;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap;margin:0}
+.vaka .kaynak a{color:var(--violet);font-weight:600}
 </style>
 
 <header class="top">
@@ -428,6 +504,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
     </a>
     <nav class="tabs" aria-label="Bölümler" style="margin-left:auto">
       <a href="#masa" data-tab="masa">Kriz Masası</a>
+      <a href="#gercek" data-tab="gercek">Gerçek Krizler</a>
       <a href="#promptlar" data-tab="promptlar">Prompt Kütüphanesi</a>
       <a href="#rehber" data-tab="rehber">Rehber</a>
     </nav>
@@ -439,29 +516,27 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
   <div class="wrap">
     <div class="copy">
       <span class="badge"><b>KRİZ MASASI</b>Canlı ders · Halkla İlişkiler ve Reklamcılık</span>
-      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w">başladı.</span> <span class="w hl">İlk</span> <span class="w hl">60</span> <span class="w hl">dakika</span> <span class="w red">senin.</span></h2>
-      <p class="lead">Bir paylaşım dakikalar içinde binlerce kişiye ulaşır. Bugün bir krizi birlikte, dakika dakika yöneteceğiz.</p>
+      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w">başladı.</span> <span class="w hl">Kararlar</span> <span class="w red">senin.</span></h2>
+      <p class="lead">Bir paylaşım dakikalar içinde binlerce kişiye ulaşır. Her aşamada bir karar ver, etkisini anında gör, sonunda kriz karneni ve aksiyon planını al.</p>
       <div class="ctas">
         <a class="btn violet big" href="#masa" id="startCta">Simülasyonu başlat</a>
         <a class="btn ghost big" href="#promptlar">Prompt kütüphanesi</a>
       </div>
       <div class="facts">
-        <div><b>4</b><span>kriz senaryosu</span></div>
+        <div><b>6</b><span>kriz senaryosu</span></div>
         <div><b>12</b><span>hazır prompt</span></div>
-        <div><b>60</b><span>dakikalık simülasyon</span></div>
-        <div><b>1</b><span>son söz: senin</span></div>
+        <div><b>30</b><span>karar anı</span></div>
+        <div><b>10</b><span>gerçek kriz vakası</span></div>
       </div>
     </div>
-    <aside class="countdown" aria-live="off">
-      <span class="eyebrow" id="cdLabel">Derse kalan süre</span>
-      <div class="cd" id="cd">
-        <div><b id="cdD">00</b><span>gün</span></div>
-        <div><b id="cdH">00</b><span>saat</span></div>
-        <div><b id="cdM">00</b><span>dakika</span></div>
-        <div><b id="cdS">00</b><span>saniye</span></div>
-      </div>
-      <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Konuk: Banu Erkoç, DEOSGB</p>
-      <div class="where"><span>19 Ekim 2026 · 10.00</span><span>İKÇÜ, Çiğli</span></div>
+    <aside class="countdown">
+      <span class="eyebrow">Nasıl oynanır?</span>
+      <ol class="nasil">
+        <li><b>Krizi seç.</b> Altı senaryodan biri masaya gelir.</li>
+        <li><b>Beş aşamada karar ver.</b> Her seçim güveni, yayılımı ve çalışan moralini değiştirir. Üçüncü aşamada beklenmedik bir gelişme seni bekliyor.</li>
+        <li><b>Karneni al.</b> Puanın, doğru yollar ve onaya hazır açıklama planı.</li>
+      </ol>
+      <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Banu Erkoç · İKÇÜ Halkla İlişkiler ve Reklamcılık konuk dersi</p>
     </aside>
   </div>
 </section>
@@ -479,13 +554,13 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
     <span aria-hidden="true"></span>
     <button type="button" data-step="yonet"><b>2</b>Krizi yönet</button>
     <span aria-hidden="true"></span>
-    <button type="button" data-step="plan"><b>3</b>Planı onayla</button>
+    <button type="button" data-step="plan"><b>3</b>Karne ve plan</button>
   </nav>
 
   <div class="step" id="st-secim">
     <div class="stephead">
       <h2>Hangi krizi yöneteceğiz?</h2>
-      <p>Bir senaryo seç. Kriz masası kurulur ve saat işlemeye başlar.</p>
+      <p>Bir senaryo seç. Kriz masası kurulur; her aşamada yeni gelişmeler gelir ve kararı sen verirsin.</p>
     </div>
     <div class="choices" id="scenList" role="list"></div>
   </div>
@@ -506,25 +581,26 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
         <ul class="feed" id="feed" aria-live="polite"></ul>
       </div>
 
-      <div class="radarbox">
-        <div class="clockrow"><div class="clock" id="clock">T+00<small>dk</small></div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div>
-        <div class="radarwrap"><canvas id="radar" role="img" aria-label="Kriz radarı: her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz."></canvas></div>
-        <div class="controls">
-          <button class="btn" id="resetBtn" type="button">Sıfırla</button>
-          <button class="btn" id="speedBtn" type="button" aria-pressed="false">Hız 1×</button>
-          <button class="play" id="playBtn" type="button" aria-label="Başlat"></button>
-          <button class="btn" id="skipBtn" type="button">Sona atla</button>
-          <button class="btn twist" id="twistBtn" type="button">Yeni gelişme!</button>
-        </div>
-        <div class="legend">
-          <span><i style="background:var(--coral)"></i>Olumsuz</span>
-          <span><i style="background:var(--tang)"></i>Kararsız</span>
-          <span><i style="background:var(--teal)"></i>Olumlu</span>
+      <div class="karar-col">
+        <ol class="asamalar" id="asamaList" aria-label="Aşamalar"></ol>
+        <div class="karar" id="karar">
+          <span class="eyebrow" id="kEyebrow">Aşama 1 / 5</span>
+          <h3 id="kBaslik"></h3>
+          <p class="kdurum" id="kDurum"></p>
+          <p class="ksoru" id="kSoru"></p>
+          <div class="secenekler" id="kSecenek" role="group" aria-label="Seçenekler"></div>
+          <div class="sonuc" id="kSonuc" hidden aria-live="polite">
+            <p class="snc-baslik" id="sBaslik"></p>
+            <p id="sMetin"></p>
+            <div class="deltalar" id="sDelta"></div>
+            <p class="ders" id="sDers"></p>
+            <div class="btnrow"><button class="btn violet big" type="button" id="nextBtn">Sonraki aşama →</button></div>
+          </div>
         </div>
       </div>
 
       <div class="col-gauge">
-        <h3>Kriz ibresi</h3>
+        <div class="radarwrap mini"><canvas id="radar" role="img" aria-label="Kriz radarı: her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz."></canvas></div>
         <div class="gauge">
           <svg viewBox="0 0 300 170" aria-hidden="true">
             <path d="M30 150 A120 120 0 0 1 90 46" fill="none" stroke="var(--teal)" stroke-width="22" stroke-linecap="round"/>
@@ -536,45 +612,42 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
           <div class="num" id="riskNum" aria-label="Risk puanı">0</div>
           <div class="weather" id="weather">Hafif rüzgâr</div>
         </div>
+        <div class="metreler">
+          <div class="metre"><span>Paydaş güveni</span><b id="mGuven">0</b><i><em id="bGuven"></em></i></div>
+          <div class="metre ters"><span>Gündemde yayılım</span><b id="mYayilim">0</b><i><em id="bYayilim"></em></i></div>
+          <div class="metre"><span>Çalışan morali</span><b id="mMoral">0</b><i><em id="bMoral"></em></i></div>
+        </div>
         <div class="verdict">
           <span class="pill" id="clusterPill" data-c="kaza">Kaza kümesi</span>
           <span class="eyebrow" style="color:var(--muted)">Önerilen yol</span>
           <strong id="stratName">–</strong>
           <details class="more"><summary>Neden?</summary><p id="stratText"></p><ul class="why" id="whyList"></ul></details>
         </div>
-        <dl class="mini">
-          <div><dt>Paylaşım</dt><dd id="kSig">0</dd></div>
-          <div><dt>Erişim</dt><dd id="kReach">0</dd></div>
-          <div><dt>Olumsuz</dt><dd id="kNeg">%0</dd></div>
-        </dl>
         <div class="settings">
-          <label for="rep">Kurumun itibarı</label>
+          <label for="rep">Kurumun itibarı (başlangıç)</label>
           <select id="rep">
             <option value="iyi">Güçlü</option>
             <option value="orta" selected>Orta</option>
             <option value="zayif">Zayıf</option>
           </select>
           <label class="check"><input type="checkbox" id="hist"> Geçmişte benzer kriz var</label>
+          <button class="btn ghost" type="button" id="resetBtn">Baştan başla</button>
         </div>
       </div>
-    </div>
-
-    <div class="nextbar">
-      <p>Masa hazır olduğunda ilk açıklamayı ve planı çıkar.</p>
-      <button class="btn violet big" type="button" id="toPlan">Aksiyon planını hazırla →</button>
     </div>
   </div>
 
   <div class="step" id="st-plan" hidden>
     <div class="bar">
       <div class="bar-t">
-        <span class="eyebrow">Aksiyon planı</span>
+        <span class="eyebrow">Karne ve aksiyon planı</span>
         <h2 id="planTitle"></h2>
       </div>
       <div class="btnrow">
         <button class="btn ghost" type="button" data-goto="yonet">← Masaya dön</button>
       </div>
     </div>
+    <div class="karne" id="karne"></div>
     <div class="planbar">
       <div class="toggle draftsw" role="group" aria-label="Metin sürümü" id="draftToggle">
         <button type="button" data-v="taslak" aria-pressed="true">1 · AI'ın ilk taslağı</button>
@@ -659,6 +732,16 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
   </div>
 </div>
 
+<section data-view="gercek" id="v-gercek" hidden>
+  <div class="hero">
+    <span class="eyebrow" style="color:var(--violet)">Kasım 2024 – Kasım 2026</span>
+    <h2>Gerçek <span class="hl">krizler</span></h2>
+    <p>Son iki yılda Türkiye'de ve dünyada yaşanmış kurumsal iletişim krizleri: ne oldu, kurum nasıl konuştu, kriz nasıl kapandı. Her vakanın kaynakları kartın altında.</p>
+  </div>
+  <div class="filters" id="gFilters" role="group" aria-label="Bölge"></div>
+  <div class="vakalar" id="gGrid"></div>
+</section>
+
 <section data-view="promptlar" id="v-promptlar" hidden>
   <div class="hero">
     <span class="eyebrow" style="color:var(--violet)">Staj ve ilk iş için</span>
@@ -705,7 +788,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
       <p style="margin:0;color:var(--muted)">Bilmediğin şeyi tahmin etme. "İnceliyoruz, saat 14.00'te yeniden bilgi vereceğiz" demek yanlış bir rakam vermekten iyidir.</p>
     </div>
     <div class="card">
-      <h3>İlk 60 dakika</h3>
+      <h3>İlk saat</h3>
       <ol>
         <li>Kriz ekibini topla, tek bir sözcü belirle.</li>
         <li>Doğrulanmış bilgiyi doğrulanmamış bilgiden ayır.</li>
@@ -756,188 +839,6 @@ const STRATS = {
   onlenebilir:{ad:"Yeniden inşa et", metin:"Sorumluluğu üstlen, açıkça özür dile, telafiyi ve kalıcı düzeltmeyi takvimiyle açıkla. Bu kümede savunma ya da mazeret krizi büyütür."}
 };
 
-const SCENARIOS = [
-{
-  id:"is-kazasi", baslik:"Fabrikada iş kazası videosu",
-  kurum:"ÇelikPelik Galaktik Döküm A.Ş.", sektor:"Metal döküm, Kemalpaşa OSB, 640 çalışan",
-  ozet:"Sabah vardiyasında pres hattında bir çalışan elinden yaralandı. Olay anının videosu WhatsApp gruplarından X'e düştü.",
-  kume:"kaza",
-  sinyaller:[
-    {t:0,kaynak:"Anonim hesap",kanal:"X",metin:"Kemalpaşa'da fabrikada iş kazası, işçi kanlar içinde! Kimse bir şey söylemiyor. [video]",erisim:12000,duygu:-0.8},
-    {t:4,kaynak:"Yerel haber sitesi",kanal:"Haber",metin:"Kemalpaşa OSB'de iş kazası: 1 yaralı. Fabrika yönetiminden henüz açıklama yapılmadı.",erisim:35000,duygu:-0.4},
-    {t:9,kaynak:"Çalışanın yakını",kanal:"Instagram",metin:"Abim hastanede. Şirketten bizi arayan bile olmadı.",erisim:8000,duygu:-0.9},
-    {t:15,kaynak:"Ulusal gazete muhabiri",kanal:"Basın",metin:"Yaralının durumu ve kazanın nedeni hakkında açıklamanız var mı? 30 dakika içinde haberi yayınlıyoruz.",erisim:0,duygu:-0.2},
-    {t:22,kaynak:"Bölge sendikası",kanal:"X",metin:"İş kazası kader değildir! ÇelikPelik yönetimi hesap vermeli.",erisim:60000,duygu:-0.9},
-    {t:31,kaynak:"İSG uzmanı",kanal:"LinkedIn",metin:"Videoya bakınca preste ışık bariyeri görünmüyor. Bu bir ekipman sorunu olabilir.",erisim:15000,duygu:-0.6},
-    {t:40,kaynak:"Çalışan WhatsApp grubu",kanal:"İç kanal",metin:"Yarın o hatta çalışacak mıyız? Güvende miyiz, kimse bir şey demiyor.",erisim:640,duygu:-0.5},
-    {t:52,kaynak:"Ulusal TV",kanal:"Haber",metin:"Muhabirimiz fabrikanın önünde. Yönetimden kameraya konuşan olmadı.",erisim:250000,duygu:-0.5},
-    {"t": 2, "kaynak": "Yerel kullanıcı", "kanal": "X", "metin": "Kemalpaşa OSB'de ambulans sesleri, fabrikanın önü kalabalık.", "erisim": 4000, "duygu": -0.4},
-    {"t": 6, "kaynak": "Vardiya çalışanı", "kanal": "İç kanal", "metin": "Telefonları bırakın dediler, içeride ne oluyor? Kimse açıklama yapmıyor.", "erisim": 640, "duygu": -0.6},
-    {"t": 11, "kaynak": "Canlı yayıncı", "kanal": "TikTok", "metin": "Fabrikanın önünden canlıdayım: İçeride ne olduğunu kimse söylemiyor.", "erisim": 45000, "duygu": -0.7},
-    {"t": 17, "kaynak": "Bölgesel gazete", "kanal": "Haber", "metin": "İzmir'de iş kazası: Pres hattında çalışan işçi elinden yaralandı.", "erisim": 70000, "duygu": -0.4},
-    {"t": 26, "kaynak": "Bölge milletvekili", "kanal": "X", "metin": "Bu kazayı Meclis'e taşıyacağım. Soru önergesi hazırlıyorum.", "erisim": 80000, "duygu": -0.7},
-    {"t": 35, "kaynak": "Haber ajansı", "kanal": "Basın", "metin": "Tesiste daha önce iş kazası yaşandı mı? Kayıtları paylaşır mısınız?", "erisim": 0, "duygu": -0.3},
-    {"t": 44, "kaynak": "Çalışanın kızı", "kanal": "Instagram", "metin": "Babam iyi, dua eden herkese teşekkür ederiz.", "erisim": 20000, "duygu": 0.4},
-    {"t": 47, "kaynak": "OSB yönetimi", "kanal": "LinkedIn", "metin": "Üye firmamızla görüşüyoruz, süreci yakından takip ediyoruz.", "erisim": 9000, "duygu": 0.1},
-    {"t": 56, "kaynak": "Kullanıcı", "kanal": "X", "metin": "ÇelikPelik'in geçen yılki İSG ödülü haberi yeniden dolaşıyor: Ödül aldınız, peki ya işçi?", "erisim": 50000, "duygu": -0.7},
-    {"t": 58, "kaynak": "Çalışan grubu", "kanal": "İç kanal", "metin": "Arkadaşlar yarın vardiyaya gelmemeyi konuşuyor.", "erisim": 640, "duygu": -0.8}
-  ],
-  gelisme:{kaynak:"Eski çalışan",kanal:"X",metin:"O presin emniyet sensörü 3 aydır arızalıydı. Defalarca tutanak tuttuk, kimse dinlemedi.",erisim:90000,duygu:-0.95,kume:"onlenebilir"},
-  hazir:{
-    taslak:"Kemalpaşa tesisimizde yaşanan talihsiz iş kazasından haberdarız. Çalışanımızın sağlık durumu yakından takip ediliyor. Konuyu çok ciddiye alıyoruz ve gerekli incelemeler yapılmaktadır. Kamuoyunun bilgisine sunarız.",
-    taslakG:"Sosyal medyada paylaşılan iddiaları görüyoruz. Ekipmanla ilgili bir sorun olduysa gerekli adımlar atılacaktır. Olası mağduriyetlerin giderilmesi için hassasiyetle çalışıyoruz.",
-    aciklama:"Bugün saat [08.40] sularında Kemalpaşa tesisimizde, pres hattında çalışan bir arkadaşımız elinden yaralandı. Arkadaşımızı hemen hastaneye ulaştırdık. Tedavisi sürüyor ve [hayati tehlikesi bulunmuyor].\n\nAilesiyle sürekli görüşüyoruz; tedavi sürecindeki bütün ihtiyaçlarını karşılayacağız.\n\nKazanın yaşandığı hattı durdurduk. Kazanın nedenini resmi makamlarla birlikte inceliyoruz ve inceleme bitene kadar bu hatta üretim yapmayacağız.\n\nBugün saat [16.00]'da kurumsal hesaplarımızdan yeniden bilgi vereceğiz.",
-    aciklamaG:"Bu sabah Kemalpaşa tesisimizde pres hattında yaralanan arkadaşımızın tedavisi sürüyor. Ailesiyle her gün görüşüyor, bütün tedavi ve destek ihtiyaçlarını karşılıyoruz.\n\nÇalışanlarımız bu presin emniyet sensörüyle ilgili bize daha önce uyarıda bulunmuş. [Bakım kayıtlarımız] bu uyarıları doğruluyor. Uyarılara zamanında karşılık vermedik. Bu kazanın sorumluluğu bizimdir. Arkadaşımızdan, ailesinden ve bütün çalışanlarımızdan özür dileriz.\n\nTesisteki bütün pres hatlarını durdurduk. Hatlar, [bağımsız bir İSG kuruluşu] denetleyip onay verene kadar çalışmayacak. Bu süre boyunca çalışanlarımızın ücretlerini tam olarak ödeyeceğiz.\n\nİnceleme sonucunu ve aldığımız önlemleri [tarih] tarihinde kamuoyuyla paylaşacağız.",
-    sorular:[
-      {soru:"Yaralı çalışanın durumu nedir?",cevap:"Tedavisi sürüyor ve [doktorların paylaştığı bilgi]. Sağlık durumuyla ilgili ayrıntıları ailesinin izni olmadan paylaşmıyoruz."},
-      {soru:"Ekipman arızalı mıydı, uyarılar neden dikkate alınmadı?",cevap:"Bakım kayıtlarını resmi makamlara teslim ettik. İnceleme bitmeden tahmin yürütmeyeceğiz; sonuç ne olursa olsun kamuoyuyla paylaşacağız."},
-      {soru:"Bu tesiste daha önce kaza oldu mu?",cevap:"Son [3] yılda tesisimizde [sayı] iş kazası kaydı var. Bu kayıtları resmi inceleme kapsamında paylaşacağız."}
-    ],
-    plan:[
-      {zaman:"0–15 dk",aksiyon:"Kriz ekibini topla. Aileyi ara. Hattı durdur. Çalışanlara iç duyuru gönder."},
-      {zaman:"15–60 dk",aksiyon:"İlk açıklamayı X, LinkedIn ve web sitesinde yayınla. Muhabire aynı metinle yazılı cevap ver."},
-      {zaman:"1–6 saat",aksiyon:"Sendika ve OSB yönetimiyle görüş. Vardiya amirleriyle yüz yüze bilgilendirme yap. Sözcüyü TV için hazırla."},
-      {zaman:"İlk 24 saat",aksiyon:"İnceleme takvimini açıkla. Söz verdiğin saatte ikinci açıklamayı yap. Yorumları izle, soruları yanıtla."}
-    ],
-    dogrula:["Yaralının sağlık durumu (hastaneden ve aileden)","Kazanın saati ve hattın adı","Pres bakım kayıtları ve arıza bildirimleri","Aile, isim ve fotoğraf paylaşımına izin veriyor mu?"],
-    kacin:["Videoyu çekeni ya da paylaşanı suçlamak","İnceleme bitmeden 'kural ihlali' ya da 'dikkatsizlik' demek","Yaralının adını ve sağlık bilgisini izinsiz paylaşmak"]
-  }
-},
-{
-  id:"urun", baslik:"Üründe cam parçası iddiası",
-  kurum:"ÖzhakikiKörfezKuantum Süt Ürünleri", sektor:"Süt ve yoğurt üreticisi, İzmir merkezli",
-  ozet:"Bir kullanıcı TikTok'ta yoğurt kabından cam parçası çıktığını gösteren bir video paylaştı. Video bir saatte yüz binlerce kez izlendi.",
-  kume:"kaza",
-  sinyaller:[
-    {t:0,kaynak:"TikTok kullanıcısı",kanal:"TikTok",metin:"Çocuğuma yedirecektim, kaptan cam çıktı! ÖzhakikiKörfezKuantum bunu açıklasın.",erisim:180000,duygu:-0.9},
-    {t:6,kaynak:"Annelik grubu",kanal:"Instagram",metin:"Arkadaşlar evdeki ÖzhakikiKörfezKuantum yoğurtlarını kontrol edin, paylaşın.",erisim:45000,duygu:-0.7},
-    {t:12,kaynak:"Tüketici sitesi",kanal:"Şikâyet sitesi",metin:"ÖzhakikiKörfezKuantum yoğurdundan cam çıktı başlıklı şikâyet 2 bin kez görüntülendi.",erisim:2000,duygu:-0.6},
-    {t:19,kaynak:"Zincir market",kanal:"Basın",metin:"Satın alma müdürü: Ürünü raftan çekmemiz gerekiyor mu? Bugün karar vermeliyiz.",erisim:0,duygu:-0.3},
-    {t:27,kaynak:"Gıda mühendisi",kanal:"X",metin:"Üretim hattında cam kullanılmıyorsa parça sonradan girmiş olabilir. Parti numarası önemli.",erisim:20000,duygu:0.1},
-    {t:38,kaynak:"Haber sitesi",kanal:"Haber",metin:"Ünlü yoğurt markasında cam iddiası! Tarım ve Orman Bakanlığı'na başvuru yapıldı.",erisim:120000,duygu:-0.6},
-    {t:50,kaynak:"Sadık müşteri",kanal:"X",metin:"20 yıldır ÖzhakikiKörfezKuantum yiyorum, böyle bir şey görmedim. Önce açıklamalarını bekleyelim.",erisim:6000,duygu:0.5},
-    {"t": 3, "kaynak": "Kullanıcı", "kanal": "X", "metin": "Videoyu izledim, midem bulandı. ÖzhakikiKörfezKuantum'u hemen bıraktım.", "erisim": 9000, "duygu": -0.8},
-    {"t": 9, "kaynak": "Gıda mühendisi", "kanal": "TikTok", "metin": "Bir yoğurt kabına cam nasıl girer? Üç ihtimali anlatıyorum.", "erisim": 90000, "duygu": -0.1},
-    {"t": 15, "kaynak": "Bir anne", "kanal": "Instagram", "metin": "Çocuğum her gün bu yoğurdu yiyor. Korkudan uyuyamayacağım.", "erisim": 30000, "duygu": -0.8},
-    {"t": 23, "kaynak": "Market zinciri", "kanal": "Haber", "metin": "ÖzhakikiKörfezKuantum yoğurtlarını incelemeye aldık, müşterilerimizi bilgilendireceğiz.", "erisim": 60000, "duygu": -0.4},
-    {"t": 31, "kaynak": "Eski şikâyet", "kanal": "Şikâyet sitesi", "metin": "Aynı markadan 2024 tarihli 'yoğurtta sert parça' şikâyeti yeniden gündemde.", "erisim": 3000, "duygu": -0.6},
-    {"t": 34, "kaynak": "TV haber müdürü", "kanal": "Basın", "metin": "Akşam bülteninde sizden bir konuk alabilir miyiz?", "erisim": 0, "duygu": -0.2},
-    {"t": 43, "kaynak": "Satış ekibi", "kanal": "İç kanal", "metin": "Bayiler siparişleri iptal ediyor. Onlara ne söyleyelim?", "erisim": 120, "duygu": -0.6},
-    {"t": 46, "kaynak": "Gıda güvenliği uzmanı", "kanal": "LinkedIn", "metin": "Önlem amaçlı geri çağırma doğru bir karar olur.", "erisim": 14000, "duygu": 0.2},
-    {"t": 55, "kaynak": "Kullanıcı", "kanal": "X", "metin": "Rakip bir markanın göndermeli paylaşımı tepki çekti: Krizden fırsat çıkarılmaz.", "erisim": 75000, "duygu": -0.3}
-  ],
-  gelisme:{kaynak:"Market kamera kaydı",kanal:"Haber",metin:"Bir market zincirinin güvenlik kamerasında, bir kişinin raftaki yoğurt kaplarının kapağını açıp kapattığı görüldü. Polis inceleme başlattı.",erisim:150000,duygu:0.2,kume:"kurban"},
-  hazir:{
-    taslak:"Bir tüketicimizin paylaştığı videodan haberdarız. Ürünlerimiz en yüksek kalite standartlarında üretilmektedir ve böyle bir durumun yaşanması mümkün değildir. Konuyu çok ciddiye alıyoruz.",
-    taslakG:"Kamera kayıtları, ürünlerimizin dışarıdan müdahaleye uğradığını ve şirketimizin herhangi bir sorumluluğu olmadığını göstermiştir. Yaşanan yanlış anlaşılma konusunda kamuoyunu bilgilendiririz.",
-    aciklama:"[Parti numarası] olan ÖzhakikiKörfezKuantum yoğurtlarını, inceleme tamamlanana kadar tüketmemenizi rica ediyoruz. Bu partideki ürünleri bugün raflardan çekiyoruz.\n\nVideoyu paylaşan aileyle görüştük. Ürünü birlikte inceleyeceğiz ve yaşadıkları için her türlü desteği vereceğiz.\n\nÜretim kayıtlarımızı [bağımsız bir laboratuvarla] birlikte inceliyoruz.\n\nİncelemenin sonucunu [saat/tarih] itibarıyla web sitemizden ve sosyal medya hesaplarımızdan paylaşacağız. Sorularınız için: [tüketici hattı].",
-    aciklamaG:"Emniyet, bir marketin kamera kaydında raftaki ürünlerimizin kapaklarının bir kişi tarafından açılıp kapatıldığını tespit etti ve soruşturma başlattı. Soruşturmada emniyetle tam iş birliği yapıyoruz.\n\nİlgili partiyi raflardan çekmeye devam ediyoruz. Kapağı ya da mührü açılmış görünen hiçbir ürünü tüketmeyin.\n\nVideoyu paylaşan ailenin yaşadığı korkuyu anlıyoruz. Ürünlerimizin raftaki güvenliği de bizim sorumluluğumuzda; aileyle görüşmeye ve destek olmaya devam ediyoruz.\n\nAmbalaj güvenliğimizi artırmak için aldığımız önlemleri [tarih] tarihinde paylaşacağız.",
-    sorular:[
-      {soru:"Ürünleri raftan çekiyor musunuz?",cevap:"Evet. [Parti numarası] olan ürünleri bugün raftan çekiyoruz. Tüketicilerimizin güvenliğini inceleme sonucunu beklemeden korumak istiyoruz."},
-      {soru:"Üretim hattınızda cam var mı?",cevap:"Üretim alanımızda [cam ekipman kullanılmıyor / şu kontroller uygulanıyor]. Laboratuvar incelemesi bitince sonucu açıklayacağız."},
-      {soru:"Videodaki aileye ne diyorsunuz?",cevap:"Yaşadıkları korkuyu anlıyoruz. Kendileriyle görüştük; ürünü birlikte inceleyeceğiz ve sonucu önce onlarla paylaşacağız."}
-    ],
-    plan:[
-      {zaman:"0–15 dk",aksiyon:"Kalite ve hukuk ekibiyle parti numarasını bul. Paylaşımı yapan kişiye özel mesajla ulaş."},
-      {zaman:"15–60 dk",aksiyon:"İlk açıklamayı TikTok, Instagram ve web sitesinde yayınla. Marketlere yazılı bilgi notu gönder."},
-      {zaman:"1–6 saat",aksiyon:"Bakanlığı bilgilendir. Tüketici hattına hazır cevaplar ver. Annelik gruplarındaki soruları yanıtla."},
-      {zaman:"İlk 24 saat",aksiyon:"Laboratuvar sonucunu paylaş. Geri çağırma kapsamını netleştir. Üretim hattından kısa bir video hazırla."}
-    ],
-    dogrula:["Parti numarası ve dağıtım bölgeleri","Üretim hattında cam ekipman bulunup bulunmadığı","Laboratuvar inceleme süresi","Yasal geri çağırma yükümlülükleri"],
-    kacin:["Videoyu paylaşan aileyi yalan söylemekle suçlamak","Kamera kaydı ortaya çıkınca 'biz suçsuzuz' diyerek konuyu kapatmak","Cam parçası ya da çocukla ilgili görüntüleri yeniden paylaşmak"]
-  }
-},
-{
-  id:"veri", baslik:"Müşteri verisi sızıntısı",
-  kurum:"IşınlaGelsin Hiperkargo", sektor:"Kargo ve lojistik, 2,1 milyon bireysel müşteri",
-  ozet:"Bir hacker forumunda 1,2 milyon müşteriye ait ad, telefon ve adres bilgisi satışa çıkarıldı. Müşteriler sahte SMS almaya başladı.",
-  kume:"kurban",
-  sinyaller:[
-    {t:0,kaynak:"Siber güvenlik hesabı",kanal:"X",metin:"IşınlaGelsin Hiperkargo'ya ait olduğu iddia edilen 1,2 milyon kayıt forumda satışta. Örnek veriler gerçek görünüyor.",erisim:40000,duygu:-0.7},
-    {t:7,kaynak:"Müşteri",kanal:"X",metin:"Az önce 'kargonuz bekliyor, ödeme yapın' diye SMS geldi, içinde adresim yazıyor. IşınlaGelsin, verilerimiz nerede?",erisim:15000,duygu:-0.9},
-    {t:14,kaynak:"Teknoloji haber sitesi",kanal:"Haber",metin:"IşınlaGelsin Hiperkargo'da büyük veri sızıntısı iddiası. Şirketten açıklama bekleniyor.",erisim:90000,duygu:-0.6},
-    {t:21,kaynak:"Avukat",kanal:"LinkedIn",metin:"Hatırlatma: Veri sorumlusu, ihlali öğrendiği andan itibaren 72 saat içinde KVKK Kurulu'na bildirmek zorunda.",erisim:12000,duygu:-0.2},
-    {t:29,kaynak:"Ekonomi muhabiri",kanal:"Basın",metin:"Kaç müşteri etkilendi, kart bilgileri de var mı? Akşam bülteni için yarım saatte cevap lazım.",erisim:0,duygu:-0.3},
-    {t:41,kaynak:"Kurumsal müşteri",kanal:"İç kanal",metin:"E-ticaret firmasından müşteri temsilcisine mesaj: Sözleşmemizi gözden geçireceğiz.",erisim:0,duygu:-0.7},
-    {t:55,kaynak:"Kullanıcı",kanal:"X",metin:"#IşınlaGelsinVerilerimNerede etiketi Türkiye gündeminde 3. sırada.",erisim:300000,duygu:-0.8},
-    {"t": 3, "kaynak": "Forum kullanıcısı", "kanal": "X", "metin": "Örnek dosya paylaşıldı: isim, telefon, adres eksiksiz.", "erisim": 22000, "duygu": -0.8},
-    {"t": 10, "kaynak": "Kargo bekleyen müşteri", "kanal": "Instagram", "metin": "Kapıma tanımadığım biri geldi, adımı biliyordu.", "erisim": 35000, "duygu": -0.9},
-    {"t": 17, "kaynak": "İçerik üreticisi", "kanal": "TikTok", "metin": "SMS dolandırıcılığı nasıl anlaşılır? IşınlaGelsin örneğiyle anlatıyorum.", "erisim": 150000, "duygu": -0.4},
-    {"t": 24, "kaynak": "Tüketici sitesi", "kanal": "Şikâyet sitesi", "metin": "'Verilerim çalındı, kimse dönmüyor' başlığıyla 412 yeni şikâyet.", "erisim": 12000, "duygu": -0.8},
-    {"t": 33, "kaynak": "Siber güvenlik uzmanı", "kanal": "Haber", "metin": "Sızıntının boyutu 1,2 milyon kaydı aşabilir.", "erisim": 80000, "duygu": -0.6},
-    {"t": 37, "kaynak": "Çağrı merkezi", "kanal": "İç kanal", "metin": "Bekleme süresi 40 dakikaya çıktı, ekip yetişemiyor.", "erisim": 300, "duygu": -0.6},
-    {"t": 45, "kaynak": "KVKK uzmanı", "kanal": "LinkedIn", "metin": "Kurumların ilk 72 saatte şeffaf olması güveni korur.", "erisim": 16000, "duygu": -0.1},
-    {"t": 49, "kaynak": "Teknoloji podcast'i", "kanal": "Basın", "metin": "Yarın canlı yayına sözcünüzü bekliyoruz.", "erisim": 0, "duygu": -0.1},
-    {"t": 58, "kaynak": "Kullanıcı", "kanal": "X", "metin": "Rakip bir kargo firması 'verilerin bizde güvende' reklamına başladı.", "erisim": 65000, "duygu": -0.3}
-  ],
-  gelisme:{kaynak:"Güvenlik araştırmacısı",kanal:"X",metin:"Veriler bir saldırıyla alınmamış: IşınlaGelsin'in test sunucusundaki veritabanı aylardır şifresiz ve herkese açıktı.",erisim:110000,duygu:-0.9,kume:"onlenebilir"},
-  hazir:{
-    taslak:"Bazı müşteri verilerinin yetkisiz erişime maruz kalmış olabileceğine dair bilgiler değerlendirilmektedir. Sistemlerimiz güvenlidir. Olası mağduriyetlerin önlenmesi için gerekli çalışmalar yapılmaktadır.",
-    taslakG:"Teknik bir hata sonucunda bazı verilerin erişime açık kaldığı anlaşılmaktadır. Konuyla ilgili gerekli önlemler alınmıştır. Müşterilerimizin hassasiyetini anlıyoruz.",
-    aciklama:"Müşterilerimize ait [ad, telefon ve adres] bilgilerinin yetkisiz kişilerin eline geçtiğini [tarih ve saat] tespit ettik. [Kart ve şifre bilgileri] bu sistemde tutulmuyor.\n\nIşınlaGelsin Hiperkargo sizden SMS ile hiçbir zaman ödeme ya da şifre istemez. Bu tür mesajlardaki bağlantılara tıklamayın.\n\nOlayı siber güvenlik uzmanlarıyla birlikte inceliyoruz ve KVKK Kurulu'na yasal süre içinde bildirim yapıyoruz.\n\nBilgileri etkilenen her müşterimizi [tarih] tarihine kadar SMS ve e-posta ile tek tek bilgilendireceğiz. Sorularınız için: [destek hattı].",
-    aciklamaG:"İncelememiz, müşteri bilgilerinin bir saldırıyla değil, bizim hatamız yüzünden açığa çıktığını gösterdi. Bir test sunucumuzdaki veritabanını gerektiği gibi korumadık. Müşterilerimizden özür dileriz.\n\nSunucuyu kapattık. Bütün sistemlerimizi [bağımsız bir güvenlik firmasına] denetletiyoruz.\n\nBilgileri etkilenen her müşterimizi tek tek bilgilendiriyoruz ve dolandırıcılık riskine karşı [ücretsiz destek / telafi adımı] sunuyoruz. IşınlaGelsin Hiperkargo sizden SMS ile hiçbir zaman ödeme istemez.\n\nKVKK Kurulu'na bildirimimizi yaptık. Aldığımız önlemleri [tarih] tarihinde ayrıntılı olarak paylaşacağız.",
-    sorular:[
-      {soru:"Kaç müşteri etkilendi?",cevap:"Şu ana kadar doğruladığımız sayı [sayı]. İnceleme sürüyor; sayı kesinleştiğinde açıklayacağız."},
-      {soru:"Kart bilgileri de çalındı mı?",cevap:"Hayır. [Kart bilgileri sistemlerimizde tutulmuyor / ödeme altyapımız ayrı bir sistemde]. Bunu teknik ekibimiz doğruladı."},
-      {soru:"KVKK'ya bildirim yaptınız mı?",cevap:"Bildirimi [tarih/saat] yasal süre içinde yaptık. Kurul'un bütün taleplerini karşılayacağız."}
-    ],
-    plan:[
-      {zaman:"0–15 dk",aksiyon:"Bilgi işlem, hukuk ve KVKK sorumlusunu topla. Sızıntının gerçek olup olmadığını doğrula."},
-      {zaman:"15–60 dk",aksiyon:"Sahte SMS uyarısını hemen yayınla; müşterilerin korunması açıklamanın tamamlanmasını beklemez. Basına aynı metinle cevap ver."},
-      {zaman:"1–6 saat",aksiyon:"Kurumsal müşterileri tek tek ara. Çağrı merkezine hazır cevaplar ver. KVKK bildirimini hazırla."},
-      {zaman:"İlk 24 saat",aksiyon:"Etkilenen müşterilere SMS ve e-posta ile bilgi ver. Güvenlik önlemlerini açıkla. Gündem etiketindeki sorulara cevap ver."}
-    ],
-    dogrula:["Sızan verinin gerçekten şirkete ait olup olmadığı","Hangi veri türlerinin etkilendiği","KVKK bildirim süresinin başladığı an","Kart verilerinin ayrı sistemde tutulduğu"],
-    kacin:["'Sistemlerimiz güvenlidir' gibi henüz doğrulanmamış bir iddia","Kesinleşmemiş müşteri sayısı vermek","Suçu yalnızca hacker'lara yüklemek"]
-  }
-},
-{
-  id:"reklam", baslik:"Reklam kampanyasına tepki",
-  kurum:"ŞıkırŞıkır Moda Evreni", sektor:"Hazır giyim markası, 85 mağaza",
-  ozet:"Yeni sezon reklam filminde 'Annelik kolay, şık olmak zor' sloganı kullanıldı. Film yayına girdikten sonra sosyal medyada tepki büyüdü.",
-  kume:"onlenebilir",
-  sinyaller:[
-    {t:0,kaynak:"Kullanıcı",kanal:"X",metin:"'Annelik kolay' mı? Bu cümleyi kim onayladı? ŞıkırŞıkır'dan bir daha alışveriş yok.",erisim:25000,duygu:-0.8},
-    {t:5,kaynak:"Ünlü bir influencer",kanal:"Instagram",metin:"3 çocuk annesi olarak bu reklamı izleyince çok kırıldım. İş birliğimizi sonlandırıyorum.",erisim:400000,duygu:-0.9},
-    {t:13,kaynak:"Reklam eleştirmeni",kanal:"LinkedIn",metin:"Brief'te 'esprili' denmiş belli, ama kimse annelere test ettirmemiş. Klasik bir onay zinciri hatası.",erisim:18000,duygu:-0.5},
-    {t:20,kaynak:"Pazarlama dergisi",kanal:"Basın",metin:"Kampanyayı geri çekecek misiniz? Ajansınızın görüşünü de almak istiyoruz.",erisim:0,duygu:-0.3},
-    {t:28,kaynak:"Kullanıcı",kanal:"TikTok",metin:"Reklamın parodisi: 'Annelik kolay' diyen anne, 4 dakikada 12 iş yapıyor.",erisim:600000,duygu:-0.4},
-    {t:39,kaynak:"Mağaza çalışanı",kanal:"İç kanal",metin:"Müşteriler kasada reklamı soruyor. Ne diyeceğiz?",erisim:85,duygu:-0.4},
-    {t:49,kaynak:"Kadın hakları derneği",kanal:"X",metin:"Annelerin emeğini görünmez kılan reklamlar masum değildir. ŞıkırŞıkır özür dilemeli.",erisim:70000,duygu:-0.8},
-    {"t": 2, "kaynak": "Kullanıcı", "kanal": "X", "metin": "Reklamın 6 saniyelik kesiti 'Annelik kolay' sesiyle dolaşıyor.", "erisim": 50000, "duygu": -0.7},
-    {"t": 8, "kaynak": "Anneler", "kanal": "TikTok", "metin": "'Annelik kolay mı?' akımı başladı: Anneler bir günlerini anlatıyor.", "erisim": 350000, "duygu": -0.5},
-    {"t": 16, "kaynak": "Stilist", "kanal": "Instagram", "metin": "Kampanyanın görselleri güzel, ama mesaj felaket.", "erisim": 120000, "duygu": -0.5},
-    {"t": 24, "kaynak": "Haber sitesi", "kanal": "Haber", "metin": "'Annelik kolay' sloganına sosyal medyada yoğun tepki.", "erisim": 90000, "duygu": -0.6},
-    {"t": 33, "kaynak": "Müşteri", "kanal": "Şikâyet sitesi", "metin": "Reklamınız yüzünden sadakat üyeliğimi iptal ettim.", "erisim": 4000, "duygu": -0.7},
-    {"t": 36, "kaynak": "Kadın dergisi editörü", "kanal": "Basın", "metin": "Annelerden özür dileyecek misiniz? Bugün yayına hazırlanıyoruz.", "erisim": 0, "duygu": -0.3},
-    {"t": 44, "kaynak": "Kreatif ekipten bir çalışan", "kanal": "İç kanal", "metin": "Bu cümleye toplantıda itiraz etmiştik, kimse dinlemedi.", "erisim": 40, "duygu": -0.4},
-    {"t": 46, "kaynak": "Marka uzmanı", "kanal": "LinkedIn", "metin": "Hızlı ve samimi bir özür markayı hâlâ kurtarabilir.", "erisim": 22000, "duygu": 0.3},
-    {"t": 53, "kaynak": "Sadık müşteri", "kanal": "Instagram", "metin": "Özür dilerlerse alışverişe devam ederim.", "erisim": 7000, "duygu": 0.4},
-    {"t": 57, "kaynak": "Kullanıcı", "kanal": "X", "metin": "#ŞıkırŞıkırÖzürDile etiketi gündemde 5. sırada.", "erisim": 280000, "duygu": -0.8}
-  ],
-  gelisme:{kaynak:"Sızan ajans yazışması",kanal:"X",metin:"Ajansın iç yazışmasından ekran görüntüsü: 'Tepki çeker ama konuşulur, iyi olur.' Marka müdürü de yazışmada.",erisim:220000,duygu:-0.95,kume:"onlenebilir",agirlastiran:"Tepkinin önceden bilindiği ortaya çıktı (kasıt algısı)"},
-  hazir:{
-    taslak:"ŞıkırŞıkır Moda Evreni olarak reklam filmimize yönelik tepkileri dikkatle izliyoruz. Filmdeki 'Annelik kolay, şık olmak zor' ifadesi birçok anneyi incitti ve bunun için özür dileriz. Bu mesajın nasıl hazırlandığını ve yayına nasıl girdiğini inceliyoruz; ön değerlendirme sürecimizde annelerin görüşünün yeterince alınmadığını görüyoruz.",
-    taslakG:"Sosyal medyada paylaşılan yazışmanın bağlamından koparıldığını düşünüyoruz. Markamız her zaman kadınların yanında olmuştur. Yaşanan yanlış anlaşılmadan dolayı üzgünüz.",
-    aciklama:"Yeni reklam filmimizde kullandığımız 'Annelik kolay, şık olmak zor' cümlesiyle annelerin emeğini küçümsedik. Bu cümleyi biz yazdık, biz onayladık. Annelerden ve bize güvenen herkesten özür dileriz.\n\nFilmi bugün bütün kanallardan kaldırdık.\n\nBundan sonra her kampanyamızı yayına almadan önce [farklı deneyimlerden annelerin yer aldığı bir danışma grubuna] göstereceğiz.\n\nKampanya bütçesinin [bir bölümünü], [anneleri destekleyen bir kuruluşla] birlikte belirleyeceğimiz bir projeye aktaracağız. Ayrıntıları [tarih] tarihinde paylaşacağız.",
-    aciklamaG:"Ortaya çıkan yazışma doğru. Bu filmin tepki çekebileceğini yayından önce biliyorduk ve yine de yayına aldık. Yanlış bir karar verdik. Annelerden ve bize güvenen herkesten özür dileriz.\n\nFilmi kaldırdık. Kararı veren süreci baştan sona inceliyor, [sorumluluklarla ilgili adımı] atıyoruz.\n\nKampanya kararlarımızda annelerin sesini duyacak bir danışma kurulu kuruyoruz. Kurul ilk toplantısını [tarih] tarihinde yapacak ve sonuçlarını sizinle paylaşacağız.",
-    sorular:[
-      {soru:"Bu slogan nasıl onaylandı?",cevap:"Onay sürecimizde bu cümleyi annelerin gözünden okumadık. Hata bizim; süreci değiştiriyoruz ve yeni süreci [tarih] tarihinde açıklayacağız."},
-      {soru:"Ajansla çalışmaya devam edecek misiniz?",cevap:"Filmi onaylayan bizdik; sorumluluk markamızındır. Ajansla çalışma kararımızı [tarih] tarihinde açıklayacağız."},
-      {soru:"Bu bir PR taktiği miydi?",cevap:"Hayır. Tepki çekmeyi bir iletişim aracı olarak görmüyoruz. [Sızan yazışma ortaya çıktıysa: Yazışmadaki yaklaşım değerlerimize aykırı ve bununla ilgili adımı atıyoruz.]"}
-    ],
-    plan:[
-      {zaman:"0–15 dk",aksiyon:"Marka müdürü, ajans ve hukukla görüş. Reklamı tüm ücretli kanallarda durdur."},
-      {zaman:"15–60 dk",aksiyon:"Özrü Instagram, X ve TikTok'ta yayınla. Influencer'a özel mesajla ulaş. Mağaza çalışanlarına ne söyleyeceklerini anlatan kısa bir not gönder."},
-      {zaman:"1–6 saat",aksiyon:"Pazarlama dergisine yazılı cevap ver. Planlanmış tüm gönderileri durdur. Dernekle görüşme talep et."},
-      {zaman:"İlk 24 saat",aksiyon:"Onay sürecindeki değişikliği açıkla. Parodilere savunmayla değil, kabul eden bir tonla karşılık ver ya da hiç cevap verme."}
-    ],
-    dogrula:["Reklamın yayından kalktığı tüm kanallar","Influencer sözleşmesinin durumu","Telafi projesi için bütçe onayı","Sızan yazışmanın gerçek olup olmadığı"],
-    kacin:["'Yanlış anlaşıldık' ya da 'espriydi' demek","Tepki gösterenlere esprili cevaplar yazmak","Özrü ajansın üzerine yıkmak"]
-  }
-}
-];
-
 const PROMPTS = [
   {kat:"Kriz",baslik:"İlk açıklama taslağı",ne:"Kriz anında ilk 30 dakika içinde yayınlanacak kısa açıklamayı hızlıca hazırlamak için.",
    metin:"Bir kurumun kurumsal iletişim uzmanısın. Aşağıdaki kriz için ilk açıklamayı (holding statement) Türkçe yaz.\n\nKurum: [kurum ve sektör]\nOlay: [doğrulanmış bilgiler]\nBilinmeyenler: [henüz bilmediğimiz şeyler]\n\nKurallar:\n- En fazla 120 kelime.\n- Sırası: ne oldu, insanlar güvende mi, mağdurlara ilgi, attığımız adım, bir sonraki bilgi ne zaman verilecek.\n- Bilmediğin hiçbir bilgiyi uydurma; onların yerine [köşeli parantez] bırak.\n- Savunmacı, suçlayan ya da teknik bir dil kullanma."},
@@ -965,9 +866,557 @@ const PROMPTS = [
    metin:"[Ajans / şirket türü] için kurumsal iletişim stajyeri arayan bir İK uzmanısın. Benimle 6 soruluk bir mülakat yap. Biri vaka sorusu olsun (örneğin 'markamız sosyal medyada eleştirildi, ilk ne yaparsın?'). Her seferinde bir soru sor, cevabımı bekle. Mülakat bitince güçlü yönlerimi, zayıf yönlerimi ve daha iyi cevaplar için önerilerini yaz."}
 ];
 
+/* ================= SENARYOLAR =================
+   Zamansız, aşama ve karar tabanlı simülasyon.
+   Her senaryo 5 aşama. Her aşamada: yeni gelişmeler (g), soru, 3 seçenek.
+   Sinyal: [kanal, kaynak, metin, erişim, duygu(-1..1)]
+   Seçenek: {m: metin, e: [güven, yayılım, moral] değişimi, s: sonuç, best: en iyi yol}
+   k: bu aşamadan sonra kriz kümesi (SCCT) değişir; a: ağırlaştıran etken.
+   Kurumlar ve kişiler kurgusaldır.
+   ============================================== */
+const SCENARIOS = [
+{
+  id: "is-kazasi", baslik: "Fabrikada patlama", ikon: "fabrika",
+  kurum: "ÇelikPelik Galaktik Döküm A.Ş.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
+  ozet: "Gece vardiyasında ergitme ocağında küçük bir patlama oldu; iki çalışan yaralandı. Olay anının videosu WhatsApp gruplarından sosyal medyaya düştü.",
+  kume: "kaza",
+  asamalar: [
+    { b: "İlk sinyal", d: "Saat 06.10. Patlama videosu yayılıyor, yaralıların durumu henüz net değil. Basından kimse aramadı ama aramak üzere.",
+      g: [["X","Anonim hesap","Kemalpaşa'da fabrikada patlama! İşçiler yaralı, kimse bir şey söylemiyor.",38000,-0.8],["İç kanal","Vardiya çalışanı","Telefonları bırakın dediler. İçeride ne oluyor?",640,-0.6],["Haber","Yerel haber sitesi","Kemalpaşa OSB'de patlama: 2 yaralı. Fabrikadan açıklama yok.",52000,-0.5]],
+      soru: "İlk 30 dakikada ne yapıyorsun?",
+      ders: "İlk açıklama mükemmel olmak zorunda değil; doğrulanmış bilgiyle erken konuşan kurum hikâyenin sahibi olur.",
+      op: [
+        {m: "Doğrulanmış bilgilerle kısa bir ilk açıklama yayınla, yaralıların aileleriyle iletişime geç", e: [12,-8,8], s: "Açıklama haberlere senin cümlelerinle girdi. Aileler haberi sizden duydu.", best: true},
+        {m: "Bütün bilgiler netleşene kadar sessiz kal", e: [-10,14,-6], s: "Boşluğu söylentiler doldurdu: yaralı sayısı sosyal medyada 2'den 7'ye çıktı."},
+        {m: "\"Küçük bir arıza, üretim devam ediyor\" diye açıklama yap", e: [-16,18,-12], s: "Çalışanlar ambulans görüntülerini paylaştı. Açıklama küçümseyici bulundu ve tepki çekti."}
+      ]},
+    { b: "Basın kapıda", d: "Ulusal bir kanalın ekibi fabrika kapısında. Bir muhabir 30 dakika içinde yayına gireceğini söylüyor. Aileler hastane önünde.",
+      g: [["Basın","TV muhabiri","Kameraya konuşacak bir yetkili var mı? Yarım saat sonra canlı yayındayız.",0,-0.3],["Instagram","Çalışanın kızı","Babam yoğun bakımda değil, ama şirketten hâlâ kimse aramadı.",21000,-0.7],["X","Bölge sendikası","Ocak bakımları aksatıldı mı? Yönetim hesap vermeli.",64000,-0.9]],
+      soru: "Basına nasıl yaklaşıyorsun?",
+      ders: "Krizde tek sözcü ve sabit bir güncelleme saati, plansız röportajdan daha güven verir.",
+      op: [
+        {m: "Tek sözcü belirle, yazılı açıklama ver ve saat 16.00 için güncelleme sözü ver", e: [10,-6,6], s: "Haber bültenleri açıklamanı okudu. \"16.00'da bilgi verilecek\" cümlesi gerilimi düşürdü.", best: true},
+        {m: "Genel müdür kapıda kameraya plansız konuşsun", e: [-8,10,-2], s: "Genel müdür yorgun ve savunmacı göründü. \"Biz de şaşırdık\" cümlesi akşam haberlerinde döndü."},
+        {m: "Güvenlik, basını kapıdan uzaklaştırsın", e: [-15,16,-8], s: "\"Basın kapıdan kovuldu\" görüntüsü olayın kendisinden daha çok konuşuldu."}
+      ]},
+    { b: "Yeni gelişme", d: "Eski bir çalışan, ocağın sıcaklık sensörünün üç aydır arızalı olduğunu ve bunu tutanakla bildirdiklerini yazdı. Tutanağın fotoğrafı yayılıyor.",
+      k: "onlenebilir", a: "Arızanın önceden bildirildiği iddiası (ihmal algısı)",
+      g: [["X","Eski çalışan","Sensör üç aydır arızalıydı, tutanak tuttuk, kimse dinlemedi. [tutanak fotoğrafı]",120000,-0.95],["LinkedIn","İSG uzmanı","Tutanak gerçekse bu bir kaza değil, önlenebilir bir olaydır.",22000,-0.6],["Haber","Ulusal gazete","Patlamadan önce uyarı yapılmış: Tutanak ortaya çıktı",180000,-0.7]],
+      soru: "Tutanak iddiasına nasıl yanıt veriyorsun?",
+      ders: "Kriz türü değiştiğinde strateji de değişir: önlenebilir krizde savunma değil, sorumluluk ve telafi gerekir.",
+      op: [
+        {m: "Kayıtları hemen incele; doğrulanırsa sorumluluğu üstlen ve bütün ocakları denetim bitene kadar durdur", e: [14,-10,10], s: "Kayıtlar tutanağı doğruladı. Açık özür ve üretimi durdurma kararı, tepkinin yönünü değiştirdi.", best: true},
+        {m: "\"Eski çalışanın iftirası\" diyerek iddiayı reddet", e: [-20,22,-14], s: "İki çalışan daha aynı tutanağı paylaştı. İnkâr, krizi ikinci kez büyüttü."},
+        {m: "Paylaşımı şikâyet edip kaldırtmaya çalış", e: [-14,18,-8], s: "\"Şirket tutanağı sildirmeye çalışıyor\" haberi çıktı; görüntü daha da yayıldı."}
+      ]},
+    { b: "Paydaş baskısı", d: "Sendika iş bırakma çağrısı yaptı. Bazı çalışanlar vardiyaya gelmek istemiyor. Bakanlık müfettişleri tesiste.",
+      g: [["İç kanal","Çalışan grubu","Yarın o hatta çalışmayacağız. Güvende değiliz.",640,-0.8],["Basın","Haber ajansı","Bakanlık müfettişleri tesiste. Kayıtları paylaşacak mısınız?",0,-0.3],["X","Bölge sendikası","Yarın 08.00'de fabrika önünde basın açıklaması yapacağız.",48000,-0.7]],
+      soru: "Çalışanlar ve denetim için ne yapıyorsun?",
+      ders: "İç iletişim dış iletişimden önce gelir; çalışanlarınız şirketin en inandırıcı sözcüleridir.",
+      op: [
+        {m: "Çalışanlarla yüz yüze toplantı yap; bağımsız İSG denetimini ve ücretlerin tam ödeneceğini açıkla", e: [10,-8,16], s: "Toplantıdan sonra sendika iş bırakma çağrısını erteledi; çalışanlar süreci kendi hesaplarından anlattı.", best: true},
+        {m: "\"Her şey kontrol altında\" başlıklı bir iç e-posta gönder", e: [-6,6,-12], s: "E-postanın ekran görüntüsü sızdı ve \"gerçeklikten kopuk\" yorumlarıyla paylaşıldı."},
+        {m: "Vardiyaya gelmeyenler için tutanak tutulmasını iste", e: [-16,14,-22], s: "Tutanak haberi sendikanın basın açıklamasının ana konusu oldu."}
+      ]},
+    { b: "Kapanış ve öğrenme", d: "Yaralılar taburcu oldu. Gündem sönüyor ama denetim raporu bir hafta sonra çıkacak.",
+      g: [["Instagram","Yaralı çalışan","Taburcu oldum. Arkadaşlarıma teşekkür ederim.",18000,0.5],["LinkedIn","OSB yönetimi","Üye firmamızla birlikte bölgesel bir İSG eğitimi planlıyoruz.",9000,0.3],["X","Kullanıcı","Rapor çıkınca ne olacak, yine unutulacak mı?",15000,-0.4]],
+      soru: "Kriz kapanırken ne yapıyorsun?",
+      ders: "Çevik döngünün son adımı öğrenmektir: krizin dersi paylaşılmadan kriz bitmez.",
+      op: [
+        {m: "Denetim sonucunu ve aksiyon planını kamuoyuyla paylaş, ekiple kriz sonrası değerlendirme yap", e: [12,-8,10], s: "Rapor ve aksiyon planı, olayı bir \"güvenlik dönüşümü\" hikâyesine çevirdi.", best: true},
+        {m: "Gündem kapandı, konuyu bir daha açma", e: [-6,4,-4], s: "Rapor çıkınca konu yeniden gündeme geldi ve kurumun hazırlıksız olduğu görüldü."},
+        {m: "\"İSG ödüllü şirketiz\" temalı bir imaj kampanyası başlat", e: [-14,14,-8], s: "Kampanya, eski ödül haberleriyle yan yana konarak alay konusu oldu."}
+      ]}
+  ],
+  hazir: {
+    taslak: "Tesisimizde yaşanan talihsiz olaydan haberdarız. Çalışanlarımızın sağlık durumu yakından takip ediliyor. Konuyu çok ciddiye alıyoruz ve gerekli incelemeler yapılmaktadır. Kamuoyunun bilgisine sunarız.",
+    aciklama: "Bu sabah Kemalpaşa tesisimizdeki ergitme ocağında patlama oldu; iki arkadaşımız yaralandı. İkisinin de tedavisi sürüyor ve ailelerinin bütün ihtiyaçlarını karşılıyoruz.\n\nÇalışanlarımız ocağın sıcaklık sensörüyle ilgili bize daha önce uyarıda bulunmuş. [Bakım kayıtlarımız] bu uyarıları doğruluyor. Uyarılara zamanında karşılık vermedik; sorumluluk bizimdir. Arkadaşlarımızdan, ailelerinden ve bütün çalışanlarımızdan özür dileriz.\n\nBütün ocakları durdurduk. [Bağımsız bir İSG kuruluşu] denetleyip onay verene kadar çalıştırmayacağız; bu sürede ücretleri tam ödüyoruz.\n\nDenetim sonucunu ve aksiyon planımızı [tarih] tarihinde paylaşacağız.",
+    sorular: [
+      {soru: "Yaralıların durumu nedir?", cevap: "Tedavileri sürüyor ve [doktorların paylaştığı bilgi]. Ayrıntıları ailelerin izni olmadan paylaşmıyoruz."},
+      {soru: "Uyarılar neden dikkate alınmadı?", cevap: "Bu soruyu biz de soruyoruz. Kayıtları müfettişlere teslim ettik; sonucu ne olursa olsun paylaşacağız."},
+      {soru: "Üretim ne zaman başlayacak?", cevap: "Bağımsız denetim onay vermeden başlamayacak. Takvimi [tarih] tarihinde açıklayacağız."}
+    ],
+    plan: [
+      {zaman: "İlk 30 dk", aksiyon: "Aileleri ara, hattı durdur, doğrulanmış bilgiyle kısa ilk açıklamayı yayınla."},
+      {zaman: "İlk saatler", aksiyon: "Tek sözcü belirle, basına yazılı açıklama ver, güncelleme saatini duyur."},
+      {zaman: "Yeni gelişmede", aksiyon: "Kayıtları incele, doğrulanırsa sorumluluğu üstlen, bütün ocakları durdur."},
+      {zaman: "İlk hafta", aksiyon: "Çalışanlarla yüz yüze toplantı, bağımsız denetim, sonuçların paylaşılması."}
+    ],
+    dogrula: ["Yaralıların sağlık durumu (hastaneden ve aileden)", "Bakım kayıtları ve tutanak tarihleri", "Ailelerin isim paylaşımına izni"],
+    kacin: ["Video çekenleri ya da eski çalışanı suçlamak", "İnceleme bitmeden \"dikkatsizlik\" demek", "Basını kapıdan uzaklaştırmak"]
+  }
+},
+{
+  id: "ai-asistan", baslik: "Yapay zekâ asistanı yanlış konuştu", ikon: "robot",
+  kurum: "ParaPırıl Kuantum Bank", sektor: "Dijital banka · 1,8 milyon müşteri",
+  ozet: "Bankanın yapay zekâ asistanı bazı müşterilere \"yüzde sıfır faizli kredi\" sözü verdi ve birine alaycı bir yanıt yazdı. Ekran görüntüleri yayılıyor.",
+  kume: "kaza",
+  asamalar: [
+    { b: "Ekran görüntüleri", d: "Asistanın \"Size özel %0 faiz\" ve \"Bu kadar basit bir soruyu sormanız ilginç\" yanıtları paylaşılıyor.",
+      g: [["X","Müşteri","Bankanın botu bana %0 faizli kredi sözü verdi, hadi bakalım!",95000,-0.2],["TikTok","İçerik üreticisi","Bankanın botu müşteriyle dalga geçiyor, izleyin.",310000,-0.7],["X","Teknoloji yazarı","Kontrolsüz yapay zekâ müşteriyle konuşursa olacağı bu.",42000,-0.6]],
+      soru: "İlk adımın ne?",
+      ders: "Yapay zekâ hatasının sahibi kurumdur; \"bot yaptı\" bir savunma değildir.",
+      op: [
+        {m: "Asistanı kredi ve faiz konularında hemen durdur, hatayı üstlenen kısa bir açıklama yap", e: [12,-8,6], s: "Hızlı ve sade açıklama, olayı \"sorumluluk alan banka\" haberine çevirdi.", best: true},
+        {m: "\"Ekran görüntüleri sahte olabilir\" açıklaması yap", e: [-16,18,-6], s: "Onlarca müşteri aynı yanıtların videosunu paylaştı. Güvenilirlik sorgulanmaya başladı."},
+        {m: "Mizahla yanıt ver: \"Botumuz biraz heyecanlandı\"", e: [-6,10,-2], s: "Bazıları güldü ama alaycı yanıtı alan müşteri ciddiye alınmadığını yazdı."}
+      ]},
+    { b: "Söz verilen faiz", d: "Bin iki yüz müşteri %0 faizle başvurdu. Düzenleyici kurum bilgi istedi.",
+      g: [["Basın","Ekonomi muhabiri","Bot sözleri bağlayıcı mı? Başvuruları kabul edecek misiniz?",0,-0.3],["Şikâyet sitesi","Müşteri","Başvurum reddedildi, bot bana söz vermişti.",8000,-0.7],["LinkedIn","Hukukçu","Tüketici hukuku açısından ilginç bir dava olacak.",12000,-0.2]],
+      soru: "Başvurular ve düzenleyici için ne yapıyorsun?",
+      ders: "Telafi, savunmadan ucuzdur: güven kaybının bedeli verilen sözün maliyetinden yüksektir.",
+      op: [
+        {m: "Bu müşterilere makul bir telafi sun, düzenleyiciyi şeffaf biçimde bilgilendir", e: [12,-10,6], s: "Telafi haberi olumlu yorumlandı, düzenleyici ek önlem istemedi.", best: true},
+        {m: "\"Asistanın yanıtları bağlayıcı değildir\" diyerek başvuruları reddet", e: [-14,16,-4], s: "Tüketici dernekleri konuyu sahiplendi; ilk şikâyet dilekçeleri verildi."},
+        {m: "Başvuruları sessizce iptal et", e: [-18,20,-8], s: "İptal e-postaları paylaşıldı: \"Önce söz verdiler, sonra sildiler.\""}
+      ]},
+    { b: "Yeni gelişme", d: "Asistanın bazı müşterilere başka müşterilerin hesap hareketlerini gösterdiği ortaya çıktı.",
+      k: "onlenebilir", a: "Kişisel veri ihlali ve yetersiz test iddiası",
+      g: [["X","Müşteri","Bot bana başka birinin kart harcamalarını gösterdi!",150000,-0.95],["Haber","Teknoloji haber sitesi","Banka asistanı müşteri verilerini sızdırdı mı?",140000,-0.7],["Basın","Haber ajansı","KVKK'ya bildirim yaptınız mı?",0,-0.3]],
+      soru: "Veri ihlali iddiasına nasıl yanıt veriyorsun?",
+      ders: "Veri ihlalinde saatler değil dakikalar önemlidir; etkilenen kişiler haberi önce sizden duymalıdır.",
+      op: [
+        {m: "Asistanı tamamen kapat, etkilenen müşterileri tek tek bilgilendir, KVKK bildirimini yap", e: [12,-8,6], s: "Etkilenen müşteriler haberi bankadan öğrendi. Kapanış kararı sorumlu bir adım olarak görüldü.", best: true},
+        {m: "Yalnızca etkilenen müşterilere sessizce e-posta gönder", e: [-12,14,-4], s: "E-postalar sosyal medyaya düştü: \"Gizlice mi halletmek istediniz?\""},
+        {m: "\"Tedarikçi firmanın hatası\" açıklaması yap", e: [-16,16,-8], s: "Müşteriler tedarikçiyi değil bankayı tanıyor; suçu devretmek öfkeyi artırdı."}
+      ]},
+    { b: "Çağrı merkezi taşıyor", d: "Çağrı merkezinde bekleme süresi 50 dakikaya çıktı. #BotunuKapat etiketi gündemde.",
+      g: [["X","Kullanıcı","#BotunuKapat Bir insanla konuşmak istiyorum.",210000,-0.8],["İç kanal","Çağrı merkezi ekibi","Ekip tükendi, hazır cevabımız yok.",300,-0.7],["Instagram","Müşteri","Kartımı iptal ettirmek için 50 dakikadır bekliyorum.",14000,-0.8]],
+      soru: "Müşteri hizmetleri için ne yapıyorsun?",
+      ders: "Kriz anında müşteriye ulaşan her temas noktası bir açıklamadır.",
+      op: [
+        {m: "Çağrı merkezine ek ekip ver, hazır cevaplar yaz, insan temsilciyi öne al", e: [10,-8,14], s: "Bekleme süresi düştü; çalışanlar ne söyleyeceğini bildiği için gerginlik azaldı.", best: true},
+        {m: "Bekleme müziğine \"yoğunluk nedeniyle\" anonsu ekle", e: [-6,8,-8], s: "Anons, ekran kaydıyla paylaşılıp alay konusu oldu."},
+        {m: "Sosyal medya hesaplarında yorumları kapat", e: [-14,14,-6], s: "Tepki başka hesaplara ve şikâyet sitelerine taşındı."}
+      ]},
+    { b: "Kapanış ve öğrenme", d: "Gündem sakinleşiyor. Yönetim yapay zekâ kullanımını sürdürüp sürdürmeyeceğine karar verecek.",
+      g: [["LinkedIn","Fintech uzmanı","Bu kriz yapay zekâ yönetişimi için bir ders olacak.",18000,0.2],["X","Müşteri","Telafiyi aldım, iletişimleri fena değildi.",6000,0.5],["Haber","Ekonomi gazetesi","Banka yapay zekâ politikasını açıklayacak mı?",60000,-0.2]],
+      soru: "Kriz kapanırken ne yapıyorsun?",
+      ders: "Teknoloji krizinden çıkışın yolu teknolojiyi reddetmek değil, onu yöneten kuralları açıklamaktır.",
+      op: [
+        {m: "Yapay zekâ kullanım ilkelerini ve insan denetimi sürecini yayımla, bağımsız denetim yaptır", e: [12,-8,8], s: "Yayımlanan ilkeler sektörde örnek gösterildi.", best: true},
+        {m: "Asistanı birkaç hafta sonra sessizce yeniden aç", e: [-12,12,-4], s: "Asistanın geri döndüğü fark edildi: \"Ne değişti?\" sorusunun cevabı yoktu."},
+        {m: "\"Yapay zekâyı tamamen bıraktık\" açıklaması yap", e: [-4,2,-2], s: "Kısa vadede rahatlattı ama dijital bankanın vaadiyle çelişti."}
+      ]}
+  ],
+  hazir: {
+    taslak: "Asistanımızla ilgili paylaşılan bazı içerikleri görüyoruz. Yaşanan teknik aksaklık tedarikçi firma tarafından değerlendirilmektedir. Müşterilerimizin hassasiyetini anlıyoruz ve gerekli önlemler alınmıştır.",
+    aciklama: "Yapay zekâ asistanımız bazı müşterilerimize yanlış faiz bilgisi verdi, bir müşterimize kırıcı bir yanıt yazdı ve bazı müşterilerimize başka müşterilerin hesap hareketlerini gösterdi. Bu hataların sorumluluğu bizimdir; özür dileriz.\n\nAsistanı tamamen kapattık. Bilgileri görüntülenen [sayı] müşterimizi tek tek arıyoruz ve KVKK Kurulu'na bildirimimizi yaptık.\n\nAsistanın söz verdiği faizle başvuran müşterilerimize [telafi adımı] sunuyoruz.\n\nAsistanı yeniden kullanmadan önce bağımsız bir denetim yaptıracağız ve yapay zekâ kullanım ilkelerimizi [tarih] tarihinde yayımlayacağız.",
+    sorular: [
+      {soru: "Kaç müşterinin verisi görüntülendi?", cevap: "Şu ana kadar doğruladığımız sayı [sayı]. Her birini tek tek arıyoruz."},
+      {soru: "Botun verdiği sözler geçerli mi?", cevap: "Bu müşterilerimize [telafi adımı] sunuyoruz. Hata bizim; bedelini müşteriye ödetmeyeceğiz."},
+      {soru: "Yapay zekâyı kullanmaya devam edecek misiniz?", cevap: "Bağımsız denetim bitmeden hayır. Kullanım ilkelerimizi [tarih] tarihinde açıklayacağız."}
+    ],
+    plan: [
+      {zaman: "İlk saat", aksiyon: "Asistanı riskli konularda durdur, hatayı üstlenen kısa açıklama yayınla."},
+      {zaman: "İlk gün", aksiyon: "Etkilenen müşterilere telafi, düzenleyiciye şeffaf bilgi."},
+      {zaman: "Veri ihlalinde", aksiyon: "Asistanı kapat, etkilenenleri tek tek ara, KVKK bildirimi yap."},
+      {zaman: "İlk hafta", aksiyon: "Çağrı merkezini güçlendir, yapay zekâ ilkelerini yayımla."}
+    ],
+    dogrula: ["Verisi görüntülenen müşteri sayısı", "Telafi teklifinin hukuki onayı", "KVKK bildirim zamanı"],
+    kacin: ["\"Bot yaptı\" ya da \"tedarikçi hatası\" savunması", "Ekran görüntülerini sahte ilan etmek", "Yorumları kapatmak"]
+  }
+},
+{
+  id: "deepfake", baslik: "CEO'nun sahte videosu", ikon: "video",
+  kurum: "Zıpzıp Yenilenebilir Enerji A.Ş.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
+  ozet: "Genel müdürün \"İzmir santralini kapatıyor, 1.200 kişiyi çıkarıyoruz\" dediği bir video yayıldı. Video yapay zekâ ile üretilmiş, ama çok gerçekçi.",
+  kume: "kurban",
+  asamalar: [
+    { b: "Video yayılıyor", d: "Video bir saatte 2 milyon kez izlendi. Hisse yüzde 8 düştü. Çalışanlar birbirini arıyor.",
+      g: [["X","Ekonomi hesabı","Zıpzıp Enerji 1.200 kişiyi çıkarıyor, genel müdür açıkladı!",420000,-0.8],["İç kanal","Santral çalışanı","İşten mi çıkarılıyoruz? Kimse bir şey söylemiyor.",2300,-0.9],["Haber","Borsa haber sitesi","Zıpzıp hissesinde sert düşüş.",90000,-0.6]],
+      soru: "İlk hamlen ne?",
+      ders: "Sahte içerikte hız her şeydir: doğrulanmış kanaldan gelen gerçek yüz, sahte videonun en güçlü cevabıdır.",
+      op: [
+        {m: "\"Video sahte\" açıklaması yap; genel müdür doğrulanmış hesaptan kısa bir canlı video çeksin", e: [14,-14,10], s: "Canlı video sahte videodan hızlı yayıldı; hisse kaybının yarısı geri geldi.", best: true},
+        {m: "Teknik inceleme bitene kadar bekle", e: [-12,18,-14], s: "İki saat sessizlik videonun gerçek olduğu izlenimini güçlendirdi."},
+        {m: "Videoyu paylaşanları dava ile tehdit et", e: [-12,14,-4], s: "Tehdit, \"bir şey saklıyorlar\" yorumlarını artırdı."}
+      ]},
+    { b: "Yatırımcı ve çalışan", d: "Borsa şirketten açıklama bekliyor. Santral çalışanları kapıda toplanıyor.",
+      g: [["Basın","Ekonomi muhabiri","Borsaya özel durum açıklaması yapacak mısınız?",0,-0.3],["İç kanal","Santral şefi","Çalışanlar işi bırakmak üzere, birinin gelip konuşması lazım.",300,-0.8],["LinkedIn","Yatırımcı","Deepfake'e karşı protokolünüz yok muydu?",15000,-0.5]],
+      soru: "Kime önce, nasıl konuşuyorsun?",
+      ders: "Çalışanlar haberi dışarıdan duymamalı; iç iletişim resmi açıklamayla aynı anda ya da ondan önce yapılmalı.",
+      op: [
+        {m: "Çalışanlara önce iç mesaj gönder, ardından borsaya resmi özel durum açıklaması yap", e: [12,-10,16], s: "Çalışanlar mesajı kendi ağlarında paylaştı; resmi açıklama piyasayı sakinleştirdi.", best: true},
+        {m: "Yalnızca kurumsal Instagram hesabından story paylaş", e: [-8,8,-8], s: "Story yatırımcılara ve basına resmi bir açıklama gibi görünmedi."},
+        {m: "Hiçbir yorum yapma", e: [-14,16,-14], s: "Santral önündeki toplanma akşam haberlerine çıktı."}
+      ]},
+    { b: "Yeni gelişme", d: "Bir haber sitesi, şirketin İzmir santralini gerçekten kapatmayı değerlendirdiğini gösteren bir iç sunumu yayımladı. Video sahte, ama planın bir kısmı gerçek.",
+      k: "kaza", a: "Yarı doğru içerik ve şeffaflık eksikliği algısı",
+      g: [["Haber","Haber sitesi","Sahte video, gerçek plan: Zıpzıp'ın iç sunumu ortaya çıktı",200000,-0.7],["X","Sendika","Video sahteyse, bu sunum da mı sahte?",80000,-0.8],["İç kanal","Mühendis","Bize neden söylenmedi?",2300,-0.8]],
+      soru: "Sızan sunuma nasıl yanıt veriyorsun?",
+      ders: "Yarı doğru içerikle mücadelede tek yol tam doğruyu söylemektir; inkâr edilen her doğru, sahte videoya inandırıcılık kazandırır.",
+      op: [
+        {m: "Dürüst ol: video sahte, ama yeniden yapılanma değerlendirmesi gerçek; karar öncesi çalışanlarla konuşacağız", e: [12,-10,10], s: "Açık sözlü yaklaşım takdir topladı; tartışma sahte videodan gerçek planın nasıl yönetileceğine kaydı.", best: true},
+        {m: "\"Hiçbir yeniden yapılanma planı yok\" diye inkâr et", e: [-20,20,-16], s: "Sunumun ikinci sayfası yayımlandı. İnkâr, sahte videodan daha büyük bir güven kaybı yarattı."},
+        {m: "Sunumu sızdıran çalışanı bulmak için soruşturma başlattığını duyur", e: [-12,12,-18], s: "Çalışanlar \"cadı avı\" olarak yorumladı; iç moral çöktü."}
+      ]},
+    { b: "Güven protokolü", d: "Medyada \"şirketler deepfake'e karşı ne yapıyor?\" tartışması başladı. Çalışanlar bir sonraki adımı soruyor.",
+      g: [["LinkedIn","Siber güvenlik uzmanı","Kurumların doğrulanmış iletişim kanalı listesi olmalı.",26000,0.1],["X","Kullanıcı","Bir dahaki videonun gerçek olduğunu nereden bileceğiz?",30000,-0.5],["Basın","TV programı","Genel müdür canlı yayına konuk olur mu?",0,-0.1]],
+      soru: "Bir daha olmaması için ne yapıyorsun?",
+      ders: "Çeviklik yalnızca tepki hızı değildir; aynı krizin tekrarını önleyen sistemi kurmaktır.",
+      op: [
+        {m: "Resmi iletişim kanalları listesini ve video doğrulama protokolünü duyur, çalışanlarla toplantı yap", e: [12,-8,12], s: "Protokol haberlere \"deepfake'e karşı örnek adım\" olarak girdi.", best: true},
+        {m: "Genel müdür canlı yayında sert bir dille konuşsun", e: [-6,8,-4], s: "Öfkeli tonu yeni kesitlerle paylaşıldı."},
+        {m: "Konuyu kapat, sessiz kal", e: [-6,4,-6], s: "Soruların cevapsız kalması belirsizliği uzattı."}
+      ]},
+    { b: "Kapanış ve öğrenme", d: "Hisse toparlandı. Santral kararı üç ay sonra verilecek.",
+      g: [["Haber","Ekonomi gazetesi","Zıpzıp krizden nasıl çıktı?",50000,0.3],["İç kanal","Çalışan","En azından artık bize önce söylüyorlar.",2300,0.4],["X","Kullanıcı","Santral kararını yine videodan mı öğreneceğiz?",9000,-0.3]],
+      soru: "Kriz kapanırken ne yapıyorsun?",
+      ders: "İyi yönetilen bir kriz, kuruma itibar kazandıran bir vaka çalışmasına dönüşebilir.",
+      op: [
+        {m: "Yaşananı vaka olarak paylaş; santral kararını önce çalışanlara açıklayacağını taahhüt et", e: [12,-8,12], s: "Taahhüt çalışanların güvenini geri getirdi; vaka sektör konferanslarında anlatıldı.", best: true},
+        {m: "Hisse geri alım programı açıklayarak gündemi değiştir", e: [-6,6,-6], s: "Yatırımcılar memnun ama çalışanlar \"yine bizden önce borsaya söylendi\" dedi."},
+        {m: "Konuyu tamamen kapat", e: [-4,2,-4], s: "Santral kararı geldiğinde aynı soru işaretleri geri döndü."}
+      ]}
+  ],
+  hazir: {
+    taslak: "Sosyal medyada dolaşan videonun bağlamından koparıldığını düşünüyoruz. Şirketimizin herhangi bir sorumluluğu bulunmamaktadır. Yaşanan yanlış anlaşılma konusunda kamuoyunu bilgilendiririz.",
+    aciklama: "Genel müdürümüzün santral kapatma ve işten çıkarma açıkladığı video sahte. Kimliği henüz belirlenemeyen kişiler bu videoyu yapay zekâ ile hazırladı. Bunu [doğrulama kurumu] ile birlikte doğruladık ve suç duyurusunda bulunduk.\n\nAynı zamanda şunu açıkça söylüyoruz: İzmir santralimizin geleceğini değerlendiriyoruz. Henüz bir karar yok. Kararımızı vermeden önce çalışanlarımızla konuşacağız ve kararı önce onlara açıklayacağız.\n\nBundan sonra resmi açıklamalarımızı yalnızca [resmi kanallar] üzerinden yapacağız. Doğrulama protokolümüzü [tarih] tarihinde yayımlıyoruz.",
+    sorular: [
+      {soru: "Video sahte ise sunum da mı sahte?", cevap: "Hayır, sunum gerçek bir değerlendirmeye ait. Karar yok; olduğunda önce çalışanlarımıza açıklayacağız."},
+      {soru: "Hisse kaybı için ne yapacaksınız?", cevap: "Borsaya özel durum açıklaması yaptık. [Sermaye piyasası mevzuatına uygun bilgi]."},
+      {soru: "Bir daha nasıl önleyeceksiniz?", cevap: "Resmi kanal listemizi ve video doğrulama protokolümüzü [tarih] tarihinde yayımlıyoruz."}
+    ],
+    plan: [
+      {zaman: "İlk 30 dk", aksiyon: "Videonun sahte olduğunu açıkla, genel müdür doğrulanmış hesaptan canlı konuşsun."},
+      {zaman: "İlk saatler", aksiyon: "Önce çalışanlara iç mesaj, sonra borsaya özel durum açıklaması."},
+      {zaman: "Sızıntıda", aksiyon: "Gerçek planı kabul et, karar sürecini ve çalışanlarla konuşma taahhüdünü açıkla."},
+      {zaman: "İlk hafta", aksiyon: "Resmi kanal listesi ve doğrulama protokolü yayımla."}
+    ],
+    dogrula: ["Videonun sahte olduğuna dair teknik doğrulama", "Borsa açıklamasının mevzuata uygunluğu", "Sunumun hangi tarihe ait olduğu"],
+    kacin: ["Gerçek planı inkâr etmek", "Sızdıran çalışanı hedef göstermek", "Paylaşanları toptan tehdit etmek"]
+  }
+},
+{
+  id: "gida", baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
+  kurum: "ÖzhakikiKörfezKuantum Süt Ürünleri", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
+  ozet: "Bir ilkokulda 23 öğrenci, okul öğle yemeğinin ardından hastaneye kaldırıldı. Veliler, öğrencilere dağıtılan ayranlardan şüpheleniyor.",
+  kume: "kaza",
+  asamalar: [
+    { b: "Veliler alarmda", d: "Velilerin WhatsApp grubundaki mesaj sosyal medyaya düştü. Ayran kutularının fotoğrafı yayılıyor.",
+      g: [["Instagram","Veli","Çocuğum hastanede! Okulda içtikleri ayrandan olduğunu söylüyorlar.",88000,-0.9],["X","Yerel gazeteci","23 öğrenci hastaneye kaldırıldı, ayran şüphesi var.",61000,-0.6],["İç kanal","Satış ekibi","Okullar sipariş iptal ediyor, ne söyleyelim?",120,-0.6]],
+      soru: "Sonuç belli değilken ne yapıyorsun?",
+      ders: "Gıda krizinde ilk görev insanları korumaktır; önlem amaçlı toplatma suçu kabul etmek değildir.",
+      op: [
+        {m: "İlgili partiyi önlem amaçlı toplat, \"tüketmeyin\" uyarısı yayınla", e: [12,-6,6], s: "Uyarı veliler tarafından paylaşıldı; kurum \"sorumlu davrandı\" diye konuşuldu.", best: true},
+        {m: "Laboratuvar sonucunu bekle", e: [-12,16,-6], s: "İki okulda daha benzer şikâyet çıktı; \"neden uyarmadınız\" sorusu büyüdü."},
+        {m: "\"Ürünlerimiz güvenlidir\" açıklaması yap", e: [-16,18,-8], s: "Sonuç belli değilken verilen güvence velileri öfkelendirdi."}
+      ]},
+    { b: "Bakanlık devrede", d: "Bakanlık numune aldı. Marketler ürünleri raftan kaldırıyor. Veliler hastane önünde.",
+      g: [["Haber","Ulusal TV","Bakanlık ayran numunelerini laboratuvara gönderdi.",250000,-0.5],["Şikâyet sitesi","Veli","Kimse bizi aramadı, bilgi alamıyoruz.",9000,-0.8],["X","Market zinciri","İlgili ürünleri önlem amaçlı raftan çektik.",40000,-0.2]],
+      soru: "Velilere ve iş ortaklarına nasıl ulaşıyorsun?",
+      ders: "Etkilenen insanlar için tek bir temas noktası, onlarca açıklamadan daha çok güven üretir.",
+      op: [
+        {m: "Veliler için tek temas hattı kur, okul yönetimleriyle görüş, marketlere bilgi notu gönder", e: [12,-8,8], s: "Veliler doğrudan bilgi aldı; şikâyet sitesindeki yeni girişler azaldı.", best: true},
+        {m: "Marketlerden ürünleri raftan kaldırmamalarını iste", e: [-14,14,-6], s: "Market zincirinin iç yazışması sızdı: \"Üretici baskı yapıyor.\""},
+        {m: "Bir influencer ile \"ürünlerimiz güvenli\" videosu çek", e: [-14,16,-6], s: "Video, hastanedeki çocukların görüntüleriyle yan yana paylaşıldı."}
+      ]},
+    { b: "Laboratuvar sonucu", d: "Sonuç geldi: ilgili partide bakteri tespit edildi. Tesiste soğutma ünitesinin iki gün önce arızalandığı, ama raporlanmadığı ortaya çıktı.",
+      k: "onlenebilir", a: "Arızanın fark edilip raporlanmaması (ihmal)",
+      g: [["Haber","Haber ajansı","Ayranda bakteri tespit edildi; tesiste soğutma arızası iddiası.",300000,-0.8],["İç kanal","Vardiya amiri","Arızayı çarşamba fark ettik, kimse üretimi durdurmadı.",80,-0.7],["X","Gıda mühendisi","Soğuk zincir kırıldıysa bu ihmaldir.",30000,-0.6]],
+      soru: "Sonuç ve arıza ortaya çıktıktan sonra ne yapıyorsun?",
+      ders: "Önlenebilir krizde açık özür ve kapsamlı telafi, kısmi gerçeği yönetmeye çalışmaktan her zaman daha az zarar verir.",
+      op: [
+        {m: "Açık özür dile, sorumluluğu üstlen, bütün üretimi durdur ve geri çağırmayı genişlet", e: [14,-10,8], s: "Açıklama sert ama dürüst bulundu; geri çağırma genişletildiği için yeni vaka çıkmadı.", best: true},
+        {m: "Soğuk zincirin dağıtıcıda kırıldığını söyle", e: [-18,18,-10], s: "Vardiya amirinin mesajı sızdı. Dağıtıcıyı suçlamak krizi ikiye katladı."},
+        {m: "Yalnızca ilgili partiyi açıkla, arızadan bahsetme", e: [-16,16,-8], s: "Arıza haberi ertesi gün çıktı; \"Yine bir şey sakladılar\" yorumları baskın oldu."}
+      ]},
+    { b: "Aileler ve hukuk", d: "Çocukların çoğu taburcu oldu, üç çocuk hâlâ hastanede. İlk dava açıldı. Çalışanlar mahallede tepkiyle karşılaşıyor.",
+      g: [["Instagram","Veli","Kızım hâlâ hastanede, şirketten tek bir telefon geldi.",45000,-0.7],["Basın","Hukuk muhabiri","Ailelerin tazminat taleplerine nasıl yanıt vereceksiniz?",0,-0.3],["İç kanal","Fabrika çalışanı","Komşular bize \"çocukları zehirlediniz\" diyor.",500,-0.8]],
+      soru: "Aileler ve çalışanlar için ne yapıyorsun?",
+      ders: "Hukuki süreç iletişimi askıya almaz; insani adımlar hukuken de kurumu korur.",
+      op: [
+        {m: "Tedavi masraflarını karşıla, her aile için tek temas kişisi ata, çalışanlara bilgi ve destek ver", e: [12,-8,14], s: "Aileler sürecin insani yönetildiğini anlattı; çalışanlar ne söyleyeceğini biliyordu.", best: true},
+        {m: "Konuyu hukuk ekibine bırak, \"yorum yok\" de", e: [-12,10,-8], s: "\"Yorum yok\" cümlesi, hastanedeki çocukların haberinin altında çok kötü göründü."},
+        {m: "Ürünlerde yüzde 50 indirim kampanyası başlat", e: [-18,16,-8], s: "Kampanya, \"çocuklar hastanedeyken satış mı?\" tepkisiyle geri çekildi."}
+      ]},
+    { b: "Kapanış ve öğrenme", d: "Bütün çocuklar taburcu oldu. Tesis yeniden açılmak için izin bekliyor.",
+      g: [["Haber","Yerel gazete","Tesis bağımsız denetimden geçti mi?",30000,-0.2],["Instagram","Veli","Şirket her gün aradı, hakkını vermek lazım.",12000,0.4],["X","Kullanıcı","Bir daha okula ne dağıtılacak?",8000,-0.4]],
+      soru: "Yeniden açılırken ne yapıyorsun?",
+      ders: "Güven, söylenenle değil gösterilenle geri gelir.",
+      op: [
+        {m: "Bağımsız gıda güvenliği denetimini yaptır, raporu yayımla, velileri tesis gezisine davet et", e: [12,-8,10], s: "Veli temsilcileri tesisi gezdi ve gördüklerini paylaştı.", best: true},
+        {m: "Üretime sessizce geri dön", e: [-10,8,-4], s: "Ürünler raflara döndüğünde \"denetim nerede?\" sorusu yeniden açıldı."},
+        {m: "Logoyu ve ambalajı değiştir", e: [-14,12,-6], s: "\"Ambalaj değişti, sorun değişti mi?\" diye alay edildi."}
+      ]}
+  ],
+  hazir: {
+    taslak: "Bir okulda yaşanan talihsiz olaydan haberdarız. Ürünlerimiz en yüksek kalite standartlarında üretilmektedir ve böyle bir durumun yaşanması mümkün değildir. Konuyu çok ciddiye alıyoruz.",
+    aciklama: "[Okul adı] ilkokulunda öğrencilerin hastalanmasına bizim ürünümüz yol açtı. Laboratuvar sonucu, [parti numarası] numaralı ayranlarda bakteri olduğunu gösterdi. Tesisimizdeki soğutma ünitesi iki gün önce arızalandı ve biz üretimi durdurmadık; sorumluluk bizimdir. Çocuklardan ve ailelerinden özür dileriz.\n\nBütün üretimi durdurduk ve geri çağırmayı bütün okul ürünlerimizi kapsayacak şekilde genişlettik. Elinizde [parti aralığı] numaralı ürün varsa tüketmeyin.\n\nÇocukların tedavi masraflarını karşılıyoruz; her ailenin bizde bir temas kişisi var: [hat].\n\nBağımsız denetim raporunu [tarih] tarihinde yayımlayacağız.",
+    sorular: [
+      {soru: "Arıza neden raporlanmadı?", cevap: "Raporlama sürecimiz çalışmadı. Bunu [tarih] tarihinde bağımsız denetimle birlikte açıklayacağız."},
+      {soru: "Hangi ürünler riskli?", cevap: "[Parti aralığı] numaralı ürünler. Bütün okul ürünlerini önlem amaçlı topluyoruz."},
+      {soru: "Ailelere tazminat ödenecek mi?", cevap: "Tedavi masraflarının tamamını karşılıyoruz. Diğer talepleri her aileyle ayrı ayrı görüşüyoruz."}
+    ],
+    plan: [
+      {zaman: "İlk saat", aksiyon: "Partiyi önlem amaçlı toplat, \"tüketmeyin\" uyarısı yayınla."},
+      {zaman: "İlk gün", aksiyon: "Veliler için tek temas hattı, okullar ve marketlerle bilgi paylaşımı."},
+      {zaman: "Sonuç gelince", aksiyon: "Açık özür, bütün üretimi durdur, geri çağırmayı genişlet."},
+      {zaman: "İlk hafta", aksiyon: "Tedavi masrafları, bağımsız denetim, velilere tesis gezisi."}
+    ],
+    dogrula: ["Laboratuvar sonucu ve parti numaraları", "Arıza ve raporlama zaman çizelgesi", "Hastanedeki çocukların durumu (ailelerin izniyle)"],
+    kacin: ["Sonuç belli değilken \"ürünlerimiz güvenlidir\" demek", "Dağıtıcıyı suçlamak", "Kriz sürerken indirim kampanyası"]
+  }
+},
+{
+  id: "siber", baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
+  kurum: "IşınlaGelsin Hiperkargo", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
+  ozet: "Yılın en yoğun alışveriş haftasında şirketin bütün sistemleri fidye yazılımıyla kilitlendi. Kargolar depolarda bekliyor, takip ekranı çalışmıyor.",
+  kume: "kurban",
+  asamalar: [
+    { b: "Sistemler kilitlendi", d: "Takip sayfası açılmıyor. Kuryeler hangi paketi nereye götüreceğini bilmiyor. Şikâyetler patlıyor.",
+      g: [["X","Müşteri","Kargo takip sayfası iki saattir açılmıyor, siparişim nerede?",70000,-0.7],["Şikâyet sitesi","Müşteri","IşınlaGelsin'e ulaşılamıyor, çağrı merkezi kapalı.",15000,-0.8],["İç kanal","Bölge müdürü","Sistemler tamamen kilitli, kuryeler beklemede.",400,-0.7]],
+      soru: "İlk iletişim hamlen ne?",
+      ders: "Siber saldırıda kurum mağdurdur, ama müşteri de mağdurdur; ilk görev müşteriye ne olduğunu ve ne yapacağını söylemektir.",
+      op: [
+        {m: "Müşterilere siber saldırıyı açıkla, teslimatların gecikeceğini ve nereden bilgi alacaklarını söyle", e: [12,-8,6], s: "Açık bilgi şikâyetlerin tonunu değiştirdi: \"En azından ne olduğunu söylediler.\"", best: true},
+        {m: "\"Planlı teknik bakım\" açıklaması yap", e: [-14,14,-6], s: "Bir güvenlik araştırmacısı saldırıyı doğruladı; \"bakım\" açıklaması yalan olarak görüldü."},
+        {m: "Sistemler açılana kadar sessiz kal", e: [-10,14,-8], s: "Sessizlik, \"kargolar kayboldu\" söylentilerini büyüttü."}
+      ]},
+    { b: "Ortaklar ve sahte SMS", d: "E-ticaret siteleri açıklama istiyor. Müşterilere \"gümrük ücreti ödeyin\" diyen sahte SMS'ler gelmeye başladı.",
+      g: [["Basın","E-ticaret derneği","Üyelerimize ne zaman net bilgi vereceksiniz?",0,-0.4],["X","Müşteri","IşınlaGelsin adına ödeme linki geldi, bu gerçek mi?",55000,-0.6],["Haber","Teknoloji haber sitesi","Kargo devinde fidye saldırısı: teslimatlar durdu",160000,-0.6]],
+      soru: "Ortaklar ve dolandırıcılık riski için ne yapıyorsun?",
+      ders: "Kriz, dolandırıcılar için fırsattır; müşterini koruyan uyarı, en değerli açıklamadır.",
+      op: [
+        {m: "Ortaklara özel brifing ver, durum sayfasını saatlik güncelle, sahte SMS uyarısı yayınla", e: [12,-8,6], s: "Sahte SMS uyarısı binlerce kez paylaşıldı; ortaklar müşterilerine aynı bilgiyi verdi.", best: true},
+        {m: "Ortaklara doğrulanmamış bir tazminat sözü ver", e: [-6,4,-2], s: "Söz, finans ekibi onaylamadan verildiği için ertesi gün geri çekildi."},
+        {m: "Çağrı merkezini tamamen kapat", e: [-14,14,-8], s: "Müşteriler sahte numaraları aramaya başladı; dolandırıcılık vakaları arttı."}
+      ]},
+    { b: "Yeni gelişme", d: "Saldırganlar müşteri verilerini çaldıklarını iddia edip örnek bir dosya yayımladı. Saldırının, aylardır güncellenmemiş bir sunucudan girdiği ortaya çıktı.",
+      k: "onlenebilir", a: "Güncellenmemiş sunucu (önlenebilir güvenlik açığı)",
+      g: [["X","Siber güvenlik hesabı","Saldırganlar 3 milyon kayıt yayımladı; giriş noktası yamasız sunucu.",140000,-0.9],["Basın","Haber ajansı","Fidye ödeyecek misiniz? Veriler sızdı mı?",0,-0.4],["LinkedIn","KVKK uzmanı","72 saatlik bildirim süresi işliyor.",20000,-0.3]],
+      soru: "Veri sızıntısı ve fidye talebine nasıl yanıt veriyorsun?",
+      ders: "Doğrulanmadan verilen \"veri sızmadı\" güvencesi, saldırının kendisinden daha büyük bir itibar riskidir.",
+      op: [
+        {m: "\"Fidye ödemiyoruz; emniyet ve KVKK ile çalışıyoruz, etkilenenleri bilgilendiriyoruz\" de; açığı kabul et", e: [12,-8,8], s: "Net duruş ve açığın kabulü saygı uyandırdı; etkilenenler bilgiyi kurumdan aldı.", best: true},
+        {m: "Gizlice fidyeyi öde ve \"sorun çözüldü\" de", e: [-18,16,-10], s: "Ödeme haberi sızdı; saldırganlar verilerin bir kısmını yine de yayımladı."},
+        {m: "Doğrulamadan \"hiçbir veri sızmadı\" açıklaması yap", e: [-20,20,-8], s: "Örnek dosyadaki kayıtlar gerçek çıktı. Açıklama yalanlandı."}
+      ]},
+    { b: "Sahada yük", d: "Sistemler kısmen açıldı. Kuryeler el ile çalışıyor, günde 14 saat mesai var. Müşteriler kesin teslim tarihi istiyor.",
+      g: [["İç kanal","Kurye","Üç gündür eve gitmedik. Kimse teşekkür bile etmedi.",3000,-0.8],["X","Müşteri","Hediye paketim yılbaşına yetişecek mi?",25000,-0.5],["Basın","Ekonomi gazetesi","Normale dönüş tarihi verebilir misiniz?",0,-0.2]],
+      soru: "Çalışanlar ve teslim takvimi için ne yapıyorsun?",
+      ders: "Gerçekçi bir takvim, iyimser bir sözden daha çok güven verir; sahadaki çalışan krizin görünmeyen kahramanıdır.",
+      op: [
+        {m: "Kuryelere ek ödeme ve dinlenme planı ver, müşterilere gerçekçi bir teslim takvimi açıkla", e: [10,-6,16], s: "Kuryeler sosyal medyada şirketi savundu; takvim tutunca güven geri geldi.", best: true},
+        {m: "\"Her şey normale döndü\" diye erken açıklama yap", e: [-14,12,-8], s: "Ertesi gün gecikmeler sürdü; açıklama \"yine söz verdiler\" diye paylaşıldı."},
+        {m: "Kuryelerden sosyal medyada paylaşım yapmamalarını iste", e: [-12,12,-18], s: "Talimatın ekran görüntüsü yayıldı ve tepki çekti."}
+      ]},
+    { b: "Kapanış ve öğrenme", d: "Teslimatlar normale döndü. Yönetim olay sonrası raporu yayımlayıp yayımlamamayı tartışıyor.",
+      g: [["LinkedIn","Lojistik uzmanı","Sektör bu krizden ders çıkarmalı.",18000,0.2],["X","Müşteri","Telafi kuponunu aldım, iletişim iyiydi.",7000,0.4],["Haber","Teknoloji sitesi","IşınlaGelsin güvenlik yatırımı yapacak mı?",40000,-0.1]],
+      soru: "Kriz kapanırken ne yapıyorsun?",
+      ders: "Olay sonrası rapor, kurumun bir dahaki krize hazır olduğunun en güçlü kanıtıdır.",
+      op: [
+        {m: "Olay sonrası raporu, güvenlik yatırımlarını ve müşteri telafisini açıkla", e: [12,-8,10], s: "Rapor sektörde örnek gösterildi; müşteri kaybı beklenenin altında kaldı.", best: true},
+        {m: "\"Sektörde herkes saldırı altında\" deyip konuyu kapat", e: [-10,8,-4], s: "Açıklama sorumluluktan kaçmak olarak yorumlandı."},
+        {m: "Hiçbir açıklama yapmadan normale dön", e: [-6,4,-4], s: "Güvenlik sorusu cevapsız kaldı; kurumsal müşteriler ihaleye çıktı."}
+      ]}
+  ],
+  hazir: {
+    taslak: "Sistemlerimizde planlı bir bakım çalışması yapılmaktadır. Sistemlerimiz güvenlidir ve hiçbir veri sızmamıştır. Olası mağduriyetlerin giderilmesi için gerekli çalışmalar yapılmaktadır.",
+    aciklama: "Sistemlerimiz [tarih] günü bir fidye yazılımı saldırısına uğradı. Saldırganlar, güncellemesini zamanında yapmadığımız bir sunucudan girdi; bu bizim hatamızdır.\n\nSaldırganların müşteri bilgilerini ele geçirdiğini tespit ettik. Bilgileri etkilenen müşterilerimizi tek tek bilgilendiriyoruz ve KVKK Kurulu'na bildirim yaptık. Fidye ödemiyoruz; emniyetle birlikte çalışıyoruz.\n\nIşınlaGelsin sizden SMS ile hiçbir zaman ödeme istemez. Bu tür mesajlardaki bağlantılara tıklamayın.\n\nTeslimatlarımızın [tarih] tarihine kadar normale dönmesini bekliyoruz. Gecikme yaşayan müşterilerimize [telafi adımı] sunuyoruz.",
+    sorular: [
+      {soru: "Fidye ödeyecek misiniz?", cevap: "Hayır. Emniyet ve ilgili kurumlarla birlikte çalışıyoruz."},
+      {soru: "Hangi veriler sızdı?", cevap: "Şu ana kadar doğruladığımız veri türleri [veri türleri]. Etkilenen herkesi tek tek bilgilendiriyoruz."},
+      {soru: "Kargolar ne zaman teslim edilecek?", cevap: "Gerçekçi takvimimiz [tarih]. Durum sayfamızı her saat güncelliyoruz."}
+    ],
+    plan: [
+      {zaman: "İlk saat", aksiyon: "Saldırıyı açıkla, gecikmeyi ve bilgi kanalını söyle."},
+      {zaman: "İlk gün", aksiyon: "Ortaklara brifing, saatlik durum sayfası, sahte SMS uyarısı."},
+      {zaman: "Sızıntıda", aksiyon: "Fidye ödemeyeceğini ve açığı kabul et, etkilenenleri bilgilendir, KVKK bildirimi yap."},
+      {zaman: "İlk hafta", aksiyon: "Kurye desteği, gerçekçi takvim, olay sonrası rapor."}
+    ],
+    dogrula: ["Sızan veri türleri ve kayıt sayısı", "KVKK bildirim zamanı", "Teslimatların normale dönüş tarihi"],
+    kacin: ["\"Planlı bakım\" demek", "Doğrulamadan \"veri sızmadı\" demek", "Kuryeleri susturmaya çalışmak"]
+  }
+},
+{
+  id: "influencer", baslik: "Kampanya yüzü skandalı", ikon: "megafon",
+  kurum: "ŞıkırŞıkır Moda Evreni", sektor: "Hazır giyim markası · 85 mağaza",
+  ozet: "Yeni sezon kampanyasının yüzü olan ünlü influencer'ın yıllar önceki ayrımcı paylaşımları, kampanyanın yayına girdiği gün yeniden gündeme geldi.",
+  kume: "kaza",
+  asamalar: [
+    { b: "Eski paylaşımlar", d: "Kampanya sabah yayına girdi. Öğlen eski paylaşımların ekran görüntüleri yayılmaya başladı.",
+      g: [["X","Kullanıcı","ŞıkırŞıkır'ın yeni yüzünün eski paylaşımlarına bakın.",130000,-0.8],["TikTok","İçerik üreticisi","Bu markadan bir daha alışveriş yapmıyorum.",260000,-0.8],["Instagram","Sadık müşteri","Marka bunu bilmiyor muydu?",15000,-0.5]],
+      soru: "İlk tepkin ne?",
+      ders: "Bilmediğin konuda hızlı ama tedbirli ol: süre tanıyan bir ilk açıklama, aceleyle verilen karardan iyidir.",
+      op: [
+        {m: "Kampanyayı durdur; \"inceliyoruz, kararımızı bugün saat 18.00'de açıklayacağız\" de", e: [10,-8,6], s: "Saat vermek tepkiyi bekleyişe çevirdi; marka ciddiye alındı.", best: true},
+        {m: "Influencer'ı hemen savun: \"Herkes değişebilir\"", e: [-14,16,-6], s: "Savunma, paylaşımları görmemiş kitleleri de konuya çekti."},
+        {m: "Kampanya paylaşımlarını sessizce sil", e: [-12,14,-6], s: "Silinen paylaşımların arşivi yayıldı: \"Saklamaya çalışıyorlar.\""}
+      ]},
+    { b: "Yetersiz özür", d: "Influencer kendi hesabından bir özür paylaştı ama tepkiler sürüyor. Bir sivil toplum kuruluşu boykot çağrısı yaptı.",
+      g: [["Instagram","Influencer","Geçmişte yanlış şeyler yazdım, üzgünüm.",400000,-0.2],["X","Sivil toplum kuruluşu","Marka sessiz kalırsa boykot çağrımız sürecek.",90000,-0.7],["Basın","Moda dergisi","İş birliğine devam edecek misiniz?",0,-0.3]],
+      soru: "İş birliği hakkında kararın ne?",
+      ders: "Marka kararını kendi değerleriyle açıklamalıdır; başkasının özrünün arkasına saklanamaz.",
+      op: [
+        {m: "Değerlerimizle uyuşmadığı için iş birliğini sonlandır, seçim sürecini değiştireceğini açıkla", e: [12,-10,8], s: "Karar netti; boykot çağrısı geri çekildi.", best: true},
+        {m: "\"Onun kişisel görüşleri, kampanya devam ediyor\" de", e: [-16,16,-8], s: "Boykot çağrısı genişledi; iki mağaza önünde eylem yapıldı."},
+        {m: "Influencer'ın özrünü paylaşıp \"affedelim\" çağrısı yap", e: [-10,12,-4], s: "Çağrı, markanın kendi sorumluluğundan kaçtığı biçiminde yorumlandı."}
+      ]},
+    { b: "Yeni gelişme", d: "Ajansın iç yazışması sızdı: paylaşımlar kampanyadan önce fark edilmiş ve \"tepki çeker ama konuşulur\" notuyla devam edilmiş. Marka müdürü de yazışmada.",
+      k: "onlenebilir", a: "Riskin önceden bilinmesi (kasıt algısı)",
+      g: [["X","Gazeteci","Sızan yazışma: Marka, paylaşımları biliyordu.",210000,-0.95],["Haber","Ekonomi sitesi","\"Tepki çeker ama konuşulur\" notu ortaya çıktı",150000,-0.8],["#","Kullanıcı","#ŞıkırŞıkırÖzürDile gündemde 2. sırada",300000,-0.8]],
+      soru: "Sızan yazışmaya nasıl yanıt veriyorsun?",
+      ders: "Kasıt algısı doğduğunda tek çıkış, kararın sahibi olarak açıkça özür dilemektir.",
+      op: [
+        {m: "\"Biliyorduk ve yanlış karar verdik\" diyerek özür dile, onay sürecini baştan değiştir", e: [14,-10,8], s: "Açık özür, sert eleştirilere rağmen konuşmayı \"marka ne öğrendi\" yönüne çevirdi.", best: true},
+        {m: "Ajansı suçla, iş birliğini bitir", e: [-14,14,-6], s: "Yazışmada marka müdürü de vardı; suçu devretmek ikinci bir kriz yarattı."},
+        {m: "\"Yazışma bağlamından koparıldı\" de", e: [-18,18,-8], s: "Yazışmanın tamamı yayımlandı; bağlam değişmedi."}
+      ]},
+    { b: "Mağazada tepki", d: "Mağaza çalışanları müşterilerden tepki alıyor. Bir çalışanın ağladığı video paylaşıldı.",
+      g: [["TikTok","Müşteri","Mağaza çalışanına bağıran müşteri videosu",180000,-0.6],["İç kanal","Mağaza müdürü","Ne diyeceğimizi bilmiyoruz, çalışanlar yıprandı.",1200,-0.8],["X","Kullanıcı","Çalışanların suçu yok, yönetim çıksın konuşsun.",40000,-0.3]],
+      soru: "Mağaza çalışanları için ne yapıyorsun?",
+      ders: "Kriz yönetiminde ön saftaki çalışanı korumayan kurum, en güçlü savunucusunu kaybeder.",
+      op: [
+        {m: "Mağazalara konuşma notu ve psikolojik destek ver, yönetim mağazaları ziyaret etsin", e: [10,-6,16], s: "Çalışanlar desteği paylaştı; \"en azından çalışanlarına sahip çıktılar\" denildi.", best: true},
+        {m: "Mağazalara hiçbir bilgi verme", e: [-8,8,-16], s: "Çalışanlar kendi yorumlarını yaptı; birinin açıklaması yeni bir tartışma başlattı."},
+        {m: "Kampanya görsellerini mağazalarda bırak", e: [-12,12,-10], s: "Vitrin fotoğrafları \"hâlâ satıyorlar\" diye paylaşıldı."}
+      ]},
+    { b: "Kapanış ve öğrenme", d: "Tartışma sönüyor. Yeni sezon için başka bir kampanya hazırlanıyor.",
+      g: [["LinkedIn","Reklamcı","Bu vaka ajans-marka ilişkisinde bir dönüm noktası.",20000,0.1],["Instagram","Müşteri","Yaptıkları değişiklikleri görmek istiyorum.",9000,-0.1],["Haber","Moda dergisi","Marka kapsayıcılık taahhüdü açıklayacak mı?",30000,-0.1]],
+      soru: "Kriz kapanırken ne yapıyorsun?",
+      ders: "Bir sonraki kampanya, bu krizin dersini taşımıyorsa kriz bitmemiştir.",
+      op: [
+        {m: "Danışma kurulu kur, iş birliği seçim kriterlerini yayımla, altı ay sonra sonuçları raporla", e: [12,-8,10], s: "Taahhüt somut olduğu için güveni yavaş ama kalıcı biçimde geri getirdi.", best: true},
+        {m: "Büyük bir yeni kampanyayla konuyu unuttur", e: [-10,10,-4], s: "Yeni kampanyanın altı eski yorumlarla doldu."},
+        {m: "Bütün sosyal medya hesaplarını bir süre kapat", e: [-12,10,-6], s: "Kaçış olarak görüldü; marka gündemden düşmek yerine alay konusu oldu."}
+      ]}
+  ],
+  hazir: {
+    taslak: "Sosyal medyada paylaşılan yazışmanın bağlamından koparıldığını düşünüyoruz. Markamız her zaman çeşitliliğin yanında olmuştur. Yaşanan yanlış anlaşılmadan dolayı üzgünüz.",
+    aciklama: "Yeni kampanyamızın yüzü olarak seçtiğimiz kişinin geçmiş paylaşımlarını kampanyadan önce biliyorduk ve yine de devam ettik. Yanlış bir karar verdik. Bu paylaşımlarla incinen herkesten ve bize güvenen müşterilerimizden özür dileriz.\n\nKampanyayı durdurduk ve iş birliğini sonlandırdık.\n\nOnay sürecimizi baştan değiştiriyoruz: iş birliklerini [danışma kurulu] ile birlikte değerlendireceğiz. Seçim kriterlerimizi [tarih] tarihinde yayımlayacağız.\n\nMağazalarımızdaki çalışma arkadaşlarımız bu kararların sorumlusu değil. Sorularınızı bize [iletişim kanalı] üzerinden iletebilirsiniz.",
+    sorular: [
+      {soru: "Paylaşımları önceden biliyor muydunuz?", cevap: "Evet. Bildik ve devam etme kararı verdik. Bu karar yanlıştı."},
+      {soru: "Ajansla çalışmaya devam edecek misiniz?", cevap: "Kararı biz verdik; sorumluluk bizim. Ajansla ilgili kararımızı [tarih] tarihinde açıklayacağız."},
+      {soru: "Bir daha nasıl önleyeceksiniz?", cevap: "İş birliklerini bir danışma kuruluyla değerlendireceğiz; kriterleri [tarih] tarihinde yayımlıyoruz."}
+    ],
+    plan: [
+      {zaman: "İlk saatler", aksiyon: "Kampanyayı durdur, karar saatini duyur."},
+      {zaman: "İlk gün", aksiyon: "İş birliğini değerler gerekçesiyle sonlandır."},
+      {zaman: "Sızıntıda", aksiyon: "Kararın sahibi olarak açık özür, onay sürecini değiştir."},
+      {zaman: "İlk hafta", aksiyon: "Mağaza çalışanlarına destek, danışma kurulu ve kriterler."}
+    ],
+    dogrula: ["Yazışmanın tarihi ve kimleri kapsadığı", "Sözleşmenin fesih koşulları", "Danışma kurulu üyelerinin onayı"],
+    kacin: ["\"Bağlamından koparıldı\" demek", "Ajansı suçlamak", "Kampanya görsellerini mağazada bırakmak"]
+  }
+}
+];
+/* ================= GERÇEK KRİZLER (Kasım 2024 – Kasım 2026) =================
+   Her vaka birden fazla kaynakla doğrulandı. Kaynak bağlantıları kartta gösterilir.
+   scct: kurban | kaza | onlenebilir
+   ========================================================================== */
+const GERCEK = [
+  { id: "ms-siber-2025", marka: "Marks & Spencer", ulke: "Dünya", yer: "Birleşik Krallık", tarih: "Nisan 2025", kategori: "Siber saldırı",
+    ozet: "İngiliz perakendeci M&S, Paskalya döneminde ağır bir siber saldırıya uğradı ve internet siparişlerini durdurmak zorunda kaldı. Saldırganlar müşterilerin ad, e-posta, adres ve doğum tarihi gibi bilgilerine erişti. Şirket saldırının bir insan hatası üzerinden gerçekleştiğini açıkladı.",
+    iletisim: "Şirket olayı \"son derece karmaşık ve hedefli bir siber saldırı\" olarak tanımladı ve Mayıs ayında müşteri verilerinin çalındığını duyurdu. CEO Stuart Machin olayı \"yolda bir tümsek\" olarak nitelendirdi. Sonraki açıklamalarda toparlanma takvimi paylaşıldı.",
+    sonuc: "İnternet siparişleri yaklaşık altı hafta sonra, 10 Haziran 2025'te kısmen yeniden açıldı; mağazadan teslim hizmeti Ağustos'ta geri geldi. Şirket kriz nedeniyle yıllık faaliyet kârında yaklaşık 300 milyon sterlin kayıp öngördü.",
+    ders: "Siber saldırıda ayrıntıları gizli tutmak bazen zorunludur, ama müşterilere neyin ne zaman düzeleceğini düzenli olarak bildirmek güveni korur.",
+    scct: "kurban",
+    kaynaklar: [
+      {ad: "Al Jazeera", url: "https://www.aljazeera.com/economy/2025/5/21/uk-retailer-ms-puts-cyberattack-cost-at-400m-as-disruptions-continue"},
+      {ad: "Retail Gazette", url: "https://www.retailgazette.co.uk/blog/2025/06/ms-shares-rise-online-orders/"},
+      {ad: "The Register", url: "https://www.theregister.com/2025/08/11/ms_restores_click_collect_following/"}
+    ]},
+  { id: "coinbase-fidye-2025", marka: "Coinbase", ulke: "Dünya", yer: "ABD", tarih: "Mayıs 2025", kategori: "Veri ihlali ve şantaj",
+    ozet: "Kripto para borsası Coinbase, saldırganların yurt dışındaki bazı müşteri destek çalışanlarına rüşvet vererek müşteri verilerini ele geçirdiğini açıkladı. Saldırganlar olayı gizli tutmak karşılığında 20 milyon dolarlık bitcoin istedi. Resmi bildirime göre 69.461 müşteri etkilendi.",
+    iletisim: "Şirket olayı kendisi kamuoyuna duyurdu ve ABD Sermaye Piyasası Kurulu'na (SEC) bildirdi. CEO Brian Armstrong fidyeyi ödemeyeceklerini, bunun yerine saldırganların yakalanmasını sağlayacak bilgiye 20 milyon dolar ödül koyduklarını açıkladı. Kandırılarak para gönderen müşterilerin zararını karşılayacağını da duyurdu.",
+    sonuc: "Şirket olayın maliyetini 180–400 milyon dolar arasında öngördü. Fidye yerine ödül koyma kararı, şantaja karşı kararlı bir kurumsal duruş örneği olarak geniş yer buldu.",
+    ders: "Şantaj karşısında önce davranıp olayı kendiniz açıklamak, hikâyenin kontrolünü saldırgandan geri alır.",
+    scct: "kurban",
+    kaynaklar: [
+      {ad: "Fortune", url: "https://fortune.com/crypto/2025/05/15/coinbase-puts-20-million-bounty-on-crooks-who-tried-to-extort-firm-over-stolen-customer-data/"},
+      {ad: "SecurityWeek", url: "https://www.securityweek.com/coinbase-rejects-20m-ransom-after-rogue-contractors-bribed-to-leak-customer-data/"}
+    ]},
+  { id: "cracker-barrel-logo-2025", marka: "Cracker Barrel", ulke: "Dünya", yer: "ABD", tarih: "Ağustos 2025", kategori: "Marka değişikliği tepkisi",
+    ozet: "ABD'li restoran zinciri Cracker Barrel, logosunu sadeleştirdi; yıllardır kullanılan fıçıya yaslanmış \"Old Timer\" figürü yeni logoda yoktu. Değişiklik sosyal medyada büyük tepki çekti ve hisseler bir haftada belirgin biçimde düştü.",
+    iletisim: "Şirket önce kim olduklarını daha iyi anlatabileceklerini söyleyen bir açıklama yaptı ama logodan vazgeçmedi. Ardından \"Dinleyeceğimizi söylemiştik ve dinledik\" diyerek yeni logonun kaldırılacağını ve Old Timer'ın kalacağını duyurdu.",
+    sonuc: "Şirket eski logoya döndü ve tartışma kısa sürede yatıştı. Vaka, köklü bir markada kimlik ögelerini müşterilere danışmadan değiştirmenin riskine örnek olarak sık anılıyor.",
+    ders: "Marka değişikliği bir iletişim kararıdır: köklü bir simgeyi kaldırmadan önce sadık müşterilerin bu simgeye ne kadar bağlı olduğu ölçülmelidir.",
+    scct: "kaza",
+    kaynaklar: [
+      {ad: "NBC News", url: "https://www.nbcnews.com/business/business-news/cracker-barrel-logo-rcna227389"},
+      {ad: "Atlanta Journal-Constitution", url: "https://www.ajc.com/news/2025/08/cracker-barrel-relents-says-its-old-logo-will-return"}
+    ]},
+  { id: "astronomer-kisscam-2025", marka: "Astronomer", ulke: "Dünya", yer: "ABD", tarih: "Temmuz 2025", kategori: "Yönetici skandalı",
+    ozet: "Bir Coldplay konserinde \"öpücük kamerası\" görüntüsünde, veri şirketi Astronomer'ın CEO'su ile insan kaynakları yöneticisinin sarılırken görüldüğü video viral oldu. Görüntü ve bu süreçte yayılan sahte bir \"CEO özrü\", şirketi bir anda dünya gündemine taşıdı.",
+    iletisim: "Şirket önce CEO adına dolaşan açıklamaların sahte olduğunu duyurdu, ardından iki yöneticiyi izne çıkararak bağımsız bir inceleme başlattı ve CEO'nun istifasını açıkladı. Bir hafta sonra oyuncu Gwyneth Paltrow'un \"geçici sözcü\" olarak skandala değil şirketin işine odaklandığı esprili bir video yayımladı.",
+    sonuc: "Kurucu ortak geçici CEO oldu, görüntüdeki iki yönetici de şirketten ayrıldı. Paltrow videosu, viral ilgiyi şirketin ürününü tanıtmaya çevirdiği için iletişim uzmanlarından büyük ölçüde olumlu yorum aldı.",
+    ders: "Önce sahte bilgiyi düzeltip hesap verebilirliği sağlamak, ancak ondan sonra mizaha başvurmak, viral bir skandalı markaya dönüş fırsatına çevirebilir.",
+    scct: "onlenebilir",
+    kaynaklar: [
+      {ad: "TechCrunch", url: "https://techcrunch.com/2025/07/19/astronomer-ceo-resigns-following-coldplay-concert-scandal"},
+      {ad: "TechCrunch", url: "https://techcrunch.com/2025/07/26/astronomer-winks-at-viral-notoriety-with-temporary-spokesperson-gwyneth-paltrow"},
+      {ad: "Rolling Stone", url: "https://www.rollingstone.com/music/music-news/couple-caught-coldplay-ceo-resigns-1235389572/"}
+    ]},
+  { id: "deloitte-yapayzeka-2025", marka: "Deloitte Avustralya", ulke: "Dünya", yer: "Avustralya", tarih: "Ekim 2025", kategori: "Yapay zekâ kaynaklı hata",
+    ozet: "Deloitte'nin Avustralya Çalışma Bakanlığı için yaklaşık 440 bin Avustralya doları karşılığında hazırladığı raporda var olmayan akademik kaynaklar ve bir federal hâkime ait uydurma bir alıntı bulundu. Hataları bir akademisyen ortaya çıkardı. Düzeltilmiş rapora, yazımında üretken yapay zekâ kullanıldığını belirten bir not eklendi.",
+    iletisim: "Deloitte, sözleşmenin son taksitini iade edeceğini doğruladı ve konunun doğrudan müşteriyle çözüldüğünü söyledi. Hataların yapay zekâdan kaynaklanıp kaynaklanmadığı sorusunu yanıtsız bıraktı.",
+    sonuc: "Bakanlık düzeltilmiş raporu yayımladı, Deloitte ücretin bir kısmını iade etti. Vaka, danışmanlık sektöründe yapay zekâ kullanımının açıklanması tartışmasını büyüttü.",
+    ders: "Yapay zekâ kullanımı baştan açıklanmazsa, ortaya çıkan hata teknik bir sorundan güven sorununa dönüşür.",
+    scct: "onlenebilir",
+    kaynaklar: [
+      {ad: "AP / BNN Bloomberg", url: "https://www.bnnbloomberg.ca/business/artificial-intelligence/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/"},
+      {ad: "Fortune", url: "https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/"},
+      {ad: "The Register", url: "https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/"}
+    ]},
+  { id: "turknet-veri-2025", marka: "TurkNet", ulke: "Türkiye", yer: "Türkiye", tarih: "Mart 2025", kategori: "Veri ihlali",
+    ozet: "İnternet servis sağlayıcısı TurkNet'in KVKK'ya yaptığı bildirime göre Şubat 2025'te başlayan bir siber saldırıyla abone verilerine erişildi. İhlal, herkese açık bir şikâyet kaydı sayesinde fark edildi. İlk incelemede 244.396 kişinin ad-soyad, telefon, T.C. kimlik numarası, adres ve abonelik bilgilerinin etkilendiği belirlendi.",
+    iletisim: "TurkNet 13 Mart 2025'teki kamuoyu açıklamasında siber saldırıyı ve veri tabanının etkilendiğini kabul etti. Hizmette kesinti olmadığını, finansal bilgilerin ve parolaların etkilenmediğini, KVKK ve BTK'ya bilgi verildiğini açıkladı.",
+    sonuc: "Kişisel Verileri Koruma Kurulu ihlal bildiriminin internet sitesinde ilan edilmesine karar verdi; şirket incelemenin sürdüğünü bildirdi.",
+    ders: "İhlalin kurum içinden değil bir dış şikâyetle fark edilmesi, erken uyarı sistemlerinin de itibar yönetiminin bir parçası olduğunu gösterir.",
+    scct: "kurban",
+    kaynaklar: [
+      {ad: "LOG", url: "https://www.log.com.tr/kvkk-buyuk-turknet-veri-sizintisi-hakkinda-resmi-aciklama-yapti/"},
+      {ad: "CNBC-e", url: "https://www.cnbce.com/teknoloji/kvkkdan-hacklenen-turknet-ile-ilgili-aciklama-kac-kisinin-verileri-sizdirildi-h10810"}
+    ]},
+  { id: "mango-tr-veri-2025", marka: "Mango", ulke: "Türkiye", yer: "Türkiye", tarih: "Ekim 2025", kategori: "Tedarikçi kaynaklı veri ihlali",
+    ozet: "Moda markası Mango, hizmet aldığı bir pazarlama sağlayıcısında yetkisiz erişim yaşandığını ve müşterilerin iletişim bilgilerinin ele geçirildiğini duyurdu. KVKK'ya yapılan bildirime göre Türkiye'de 4.349.620 kişi etkilendi. Ad, ülke, posta kodu, telefon ve e-posta bilgileri sızdı.",
+    iletisim: "Mango, müşterilerine e-posta göndererek ihlali bildirdi. Kendi sistemlerinin etkilenmediğini; banka, kart, kimlik ve giriş bilgilerinin sızmadığını belirtti ve müşterileri oltalama girişimlerine karşı uyardı. KVKK da ihlal bildirimini ilan etti.",
+    sonuc: "Bildirimler e-postayla yapıldı, Türkiye ayağı KVKK duyurusuyla kamuoyuna açıklandı.",
+    ders: "Veri bir tedarikçiden sızsa bile müşteri markayı sorumlu tutar; tedarikçi riski de iletişim planının parçası olmalıdır.",
+    scct: "kurban",
+    kaynaklar: [
+      {ad: "CNBC-e", url: "https://www.cnbce.com/gundem/kvkkdan-mango-aciklamasi-veri-ihlali-43-milyon-kisiyi-etkiledi-h18675"},
+      {ad: "Malwarebytes", url: "https://www.malwarebytes.com/blog/news/2025/10/mango-discloses-data-breach-at-third-party-provider"},
+      {ad: "TechRadar", url: "https://www.techradar.com/pro/security/sensitive-customer-info-exposed-in-mango-data-breach-heres-what-we-know"}
+    ]},
+  { id: "bosch-tr-reklam-2026", marka: "Bosch Türkiye", ulke: "Türkiye", yer: "Türkiye", tarih: "Mayıs 2026", kategori: "Reklam tepkisi",
+    ozet: "Bosch Türkiye'nin Anneler Günü reklamında, çocuklarından söz ettiği sanılan iki kadının aslında evcil hayvanlarını anlattığı ortaya çıkıyordu. Reklam, anneliği değersizleştirdiği gerekçesiyle sosyal medyada yoğun eleştiri aldı; Aile ve Sosyal Hizmetler Bakanı da tepki gösterdi.",
+    iletisim: "Bosch Türkiye, 3 Mayıs 2026'da reklamı yayımlandığı tüm dijital mecralardan kaldırdı. Haberlere göre şirket kaldırma dışında kapsamlı bir açıklama yapmadı. Aynı gün RTÜK inceleme başlatıldığını duyurdu.",
+    sonuc: "Reklam kısa sürede yayından kaldırıldı ve RTÜK incelemesi başladı.",
+    ders: "Duygusal değeri yüksek bir özel günde yapılan esprili kampanyalar, yayından önce farklı kitlelerle test edilmezse kısa sürede krize dönüşebilir.",
+    scct: "kaza",
+    kaynaklar: [
+      {ad: "CNBC-e", url: "https://www.cnbce.com/haberler/tepkilerin-odagindaki-boschun-anneler-gunu-reklami-yayindan-kaldirildi-h29363"},
+      {ad: "bianet", url: "https://bianet.org/haber/yeni-safak-hedef-gosterdi-bosch-turkiyenin-kopek-annesi-reklami-yayindan-kaldirildi-319283"}
+    ]},
+  { id: "tahsildaroglu-peynir-2026", marka: "Tahsildaroğlu", ulke: "Türkiye", yer: "Türkiye", tarih: "Temmuz 2026", kategori: "Gıda güvenliği ve toplatma",
+    ozet: "Alo 174 Gıda Hattı'na gelen bir şikâyet üzerine bir zincir marketten Tahsildaroğlu marka beyaz peynir numunesi alındı. Laboratuvar analizinde 290625 parti numaralı ürün mikrobiyolojik açıdan uygunsuz bulundu; basında Listeria tespit edildiği yer aldı. Tarım ve Orman Bakanlığı bu partinin toplatılmasına karar verdi.",
+    iletisim: "Şirket, ilgili partinin önlem olarak piyasadan çekildiğini ve tesisinin denetlendiğini duyurdu. Kendi yaptırdığı testlerde Listeria bulgusuna rastlanmadığını, ürünün ayrı bir hatta üretildiğini ve diğer ürünlerinde uygunsuzluk bulunmadığını belirtti.",
+    sonuc: "Söz konusu partideki ürünler toplatılıp imha edildi; Bakanlık diğer numunelerin incelendiğini açıkladı. Bazı haberlerde, aynı tesiste üretilen başka partilerin toplatma kapsamına alınmamasının tartışıldığı aktarıldı.",
+    ders: "Gıda krizinde resmi bulguya itiraz etmek ancak şeffaf test sonuçları ve tüketiciye net talimatlarla birlikte verilirse güven yaratır.",
+    scct: "kaza",
+    kaynaklar: [
+      {ad: "Euronews Türkçe", url: "https://tr.euronews.com/2026/07/24/bakanlik-tahsildaroglu-peynirini-toplatti-uygunsuzluk-tespit-edildi"},
+      {ad: "Habertürk", url: "https://www.haberturk.com/beyaz-peynirde-listeria-bakterisi-cikmisti-tahsildaroglundan-aciklama-geldi-gerekli-tedbirler-alindi-diger-urunlerde-sorun-yok-3901022-ekonomi"},
+      {ad: "Karar", url: "https://www.karar.com/guncel-haberler/tahsildaroglundan-listeria-bakterisi-aciklamasi-bir-parti-urun-2061673"}
+    ]},
+  { id: "turknet-kesinti-2026", marka: "TürkNet", ulke: "Türkiye", yer: "Türkiye", tarih: "Temmuz 2026", kategori: "Hizmet kesintisi",
+    ozet: "31 Temmuz 2026'da TürkNet abonelerinin önemli bir kısmı Türkiye genelinde yaklaşık üç saat internete bağlanamadı. Kesinti sırasında şirketin mobil uygulamasına ve çağrı merkezine de ulaşılamadı.",
+    iletisim: "Şirket sosyal medyadan Türkiye genelinde kesinti yaşandığını ve teknik ekiplerin çalıştığını duyurdu. Birkaç saat sonraki ikinci açıklamada, sorunun internet trafiğini yönlendiren sistemlerdeki beklenmedik bir durumdan kaynaklandığını ve erişimin kademeli olarak geri geldiğini bildirdi.",
+    sonuc: "Erişim aynı gün kademeli olarak yeniden sağlandı. Şirket ayrıntılı bir teknik açıklama yapmadı; haberlerde abonelere telafi açıklandığına dair bilgi yok.",
+    ders: "Kesinti sırasında destek kanalları da kapalıysa, sosyal medyadan sık bilgi vermek tek köprüdür; kesinti bittikten sonra nedeni ve telafiyi açıklamak gerekir.",
+    scct: "kaza",
+    kaynaklar: [
+      {ad: "Euronews Türkçe", url: "https://tr.euronews.com/2026/07/31/internet-erisimi-kademeli-olarak-geri-geliyor-turknet-kesintisinin-sebebi-ne"},
+      {ad: "BirGün", url: "https://www.birgun.net/haber/turknet-coktu-binlerce-kullanici-erisim-sorunu-yasiyor-726689"},
+      {ad: "Cumhuriyet", url: "https://cumhuriyet.com.tr/turkiye/turkiye-genelinde-internet-kesintisi-turknet-coktu-binlerce-kullanici-erisim-sorunu-yasadi-kesintinin-sebebi-belli-oldu-2525344"}
+    ]}
+];
 
 /* ---------------- Görsel ayarlar ---------------- */
-const SCEN_COLOR = {"is-kazasi":["var(--sun-t)","#e0a800"], urun:["var(--teal-t)","var(--teal)"], veri:["var(--red-t)","var(--violet)"], reklam:["var(--orange-t)","var(--pink)"]};
+const SCEN_COLOR = {fabrika:["var(--sun-t)","#e0a800"], robot:["var(--blue-t)","var(--blue)"], video:["var(--red-t)","var(--violet)"], sut:["var(--teal-t)","var(--teal)"], kilit:["var(--orange-t)","var(--pink)"], megafon:["var(--red-t)","var(--coral)"]};
 const CH = {
   "X":{c:"#1d1d1f",ab:"X"}, "Instagram":{c:"#e0337a",ab:"IG"}, "TikTok":{c:"#0aa8b0",ab:"TT"}, "LinkedIn":{c:"#1666c5",ab:"in"},
   "Haber":{c:"#f07c00",ab:"HB"}, "Basın":{c:"#c99700",ab:"BS"}, "İç kanal":{c:"#4a4744",ab:"İÇ"}, "Şikâyet sitesi":{c:"#e5463a",ab:"ŞK"}
@@ -977,13 +1426,14 @@ const chOf = k => CH[k] || {c:"#6b5f84", ab:String(k || "?").slice(0, 2).toUpper
 
 /* ---------------- Durum ---------------- */
 const $ = s => document.querySelector(s);
-const state = {scen: SCENARIOS[0], minute: 0, timer: null, speed: 1, twist: false, twistAt: null, lastPlan: null, view: "taslak"};
+const state = {scen: SCENARIOS[0], asama: 0, secimler: [], cevaplandi: false, guven: 55, yayilim: 25, moral: 60, kume: "kaza", bitti: false, lastPlan: null, view: "taslak"};
 let downloads = null;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------- Yardımcılar ---------------- */
 const fmtNum = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(".", ",") + " M" : n >= 1e3 ? Math.round(n/1e3) + " B" : String(n);
 const pad = n => String(n).padStart(2, "0");
+const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
 const sentiment = d => d <= -0.35 ? "neg" : d >= 0.3 ? "pos" : "mid";
 const MOOD = {neg:"Olumsuz", mid:"Kararsız", pos:"Olumlu"};
 function el(tag, attrs = {}, ...kids){
@@ -999,40 +1449,42 @@ function withMarks(target, text){
     else if (part) target.append(document.createTextNode(part));
   });
 }
+/* Ulaşılan aşamalara kadar gelen bütün gündem sinyalleri */
 function visibleSignals(){
-  const s = state.scen;
-  const list = s.sinyaller.filter(x => x.t <= state.minute);
-  if (state.twist && s.gelisme) list.push({...s.gelisme, t: state.twistAt, twist: true});
-  return list.sort((a, b) => a.t - b.t);
+  const list = [];
+  state.scen.asamalar.forEach((a, i) => {
+    if (i > state.asama) return;
+    a.g.forEach(([kanal, kaynak, metin, erisim, duygu], j) => list.push({kanal, kaynak, metin, erisim, duygu, asama: i, t: i * 10 + j, twist: !!a.k}));
+  });
+  return list;
 }
 
 /* ---------------- SCCT modeli ---------------- */
 function scct(){
   const s = state.scen, sig = visibleSignals();
   const rep = $("#rep").value, hist = $("#hist").checked;
-  const kume = state.twist && s.gelisme?.kume ? s.gelisme.kume : s.kume;
+  const kume = state.kume;
   const order = ["kurban", "kaza", "onlenebilir"];
   const why = [`Olay türü: ${CLUSTERS[kume].ad.toLowerCase()} (${CLUSTERS[kume].sor}).`];
   let score = CLUSTERS[kume].base, eff = kume;
-  if (hist){ score += 12; why.push("Geçmişte benzer kriz var: kamuoyu krizi bir üst kümeden algılar."); }
-  if (rep === "zayif"){ score += 10; why.push("İtibar zayıf: kurumun söylediklerine güven düşük."); }
-  else if (rep === "orta"){ score += 4; }
-  else { score -= 4; why.push("İtibar güçlü: güven var, ama sınırsız değil."); }
+  if (hist){ score += 10; why.push("Geçmişte benzer kriz var: kamuoyu krizi bir üst kümeden algılar."); }
+  if (rep === "zayif"){ score += 8; why.push("İtibar zayıf: kurumun söylediklerine güven düşük."); }
+  else if (rep === "iyi"){ score -= 4; why.push("İtibar güçlü: güven var, ama sınırsız değil."); }
   if ((hist || rep === "zayif") && kume !== "onlenebilir") eff = order[order.indexOf(kume) + 1];
-  if (state.twist && s.gelisme?.agirlastiran){ score += 8; why.push(s.gelisme.agirlastiran + "."); }
-  const reach = sig.reduce((a, x) => a + (x.erisim || 0), 0);
-  const negRatio = sig.length ? sig.filter(x => x.duygu <= -0.35).length / sig.length : 0;
-  score += negRatio * 12 + Math.min(12, reach / 60000);
-  if (reach > 300000) why.push(`Yayılım yüksek: tahmini ${fmtNum(reach)} kişiye ulaştı.`);
-  if (state.twist) why.push("Yeni gelişme kriz türünü yeniden değerlendirmeyi gerektiriyor.");
+  const ag = s.asamalar.slice(0, state.asama + 1).find(a => a.a);
+  if (ag && kume === ag.k){ score += 6; why.push(ag.a + "."); }
+  score += (state.yayilim - 25) * 0.35 + (55 - state.guven) * 0.3;
+  if (state.yayilim > 60) why.push("Konu gündemde hızla yayılıyor.");
+  if (state.guven < 40) why.push("Paydaş güveni düşük: her yeni açıklama daha sıkı sorgulanacak.");
   if (eff !== kume) why.push(`Bu yüzden strateji "${CLUSTERS[eff].ad.toLowerCase()}" düzeyinde seçilmeli.`);
   score = Math.max(5, Math.min(98, Math.round(score)));
-  return {kume, eff, score, why, reach, negRatio, sig};
+  const reach = sig.reduce((a, x) => a + (x.erisim || 0), 0);
+  return {kume, eff, score, why, reach, sig};
 }
 function weatherOf(n){
   if (n < 35) return ["Hafif rüzgâr", "Durum kontrol altında, ama izlemeyi bırakma."];
-  if (n < 60) return ["Bulutlu, dikkat", "Konu büyüyebilir; ilk açıklama gecikmemeli."];
-  if (n < 80) return ["Fırtına yaklaşıyor", "Kriz ekibi masada olmalı, saatler değil dakikalar önemli."];
+  if (n < 60) return ["Bulutlu, dikkat", "Konu büyüyebilir."];
+  if (n < 80) return ["Fırtına yaklaşıyor", "Kriz ekibi masada olmalı."];
   return ["Kasırga", "Kurumun itibarı doğrudan risk altında."];
 }
 
@@ -1061,7 +1513,7 @@ function drawRadar(now){
   const {ctx, w, dpr, colors} = radar; if (!ctx || !w) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, w);
-  const c = w / 2, R = w / 2 - 26;
+  const c = w / 2, R = w / 2 - 26; if (R < 12) return;
   const text = colors["--stage-text"] || "#fff";
   ctx.strokeStyle = colors["--line"] || "#ebe6e0"; ctx.lineWidth = 1;
   for (let i = 1; i <= 4; i++){ ctx.beginPath(); ctx.arc(c, c, R * i / 4, 0, Math.PI * 2); ctx.stroke(); }
@@ -1087,7 +1539,7 @@ function drawRadar(now){
   }
   /* noktalar */
   visibleSignals().forEach(x => {
-    const key = x.twist ? "twist" : x.t + x.kaynak;
+    const key = x.t + x.kaynak;
     if (!radar.born.has(key)) radar.born.set(key, now);
     const age = now - radar.born.get(key);
     const [a, rr] = blipPos(x);
@@ -1114,24 +1566,21 @@ function drawRadar(now){
 function radarLoop(now){ drawRadar(now); if (!reduceMotion) requestAnimationFrame(radarLoop); }
 
 /* ---------------- Çizim ---------------- */
-const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-const PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
-const AGAIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
-
 const ICONS = {
-  "is-kazasi":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2"/></svg>',
-  urun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9z"/><path d="M5 5h14v3H5z"/></svg>',
-  veri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-  reklam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>',
-  ozel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
+  fabrika:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2"/></svg>',
+  robot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+  sut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9z"/><path d="M5 5h14v3H5z"/></svg>',
+  kilit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  megafon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'
 };
 function renderScenList(){
   const box = $("#scenList"); box.textContent = "";
   SCENARIOS.forEach(s => {
-    const [bg, fg] = SCEN_COLOR[s.id] || ["var(--blue-t)", "var(--blue)"];
+    const [bg, fg] = SCEN_COLOR[s.ikon] || ["var(--blue-t)", "var(--blue)"];
     const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
-    const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.id] || ICONS.ozel;
-    b.append(ic, el("h3", {text: s.baslik}), el("p", {text: s.kurum + ". " + s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("span", {class: "go", text: "Masayı kur →"}));
+    const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
+    b.append(ic, el("h3", {text: s.baslik}), el("p", {text: s.kurum + ". " + s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("span", {class: "go", text: "5 aşama · Masayı kur →"}));
     b.onclick = () => startScen(s.id);
     box.append(b);
   });
@@ -1141,6 +1590,7 @@ function renderScenList(){
 let step = "secim", chosen = false;
 function goStep(t){
   if (t !== "secim" && !chosen) t = "secim";
+  if (t === "plan" && !state.bitti) t = "yonet";
   step = t;
   ["secim", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
   const order = ["secim", "yonet", "plan"];
@@ -1148,7 +1598,7 @@ function goStep(t){
     const k = b.dataset.step;
     if (k === t) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     b.dataset.done = order.indexOf(k) < order.indexOf(t) ? "1" : "0";
-    b.disabled = k !== "secim" && !chosen;
+    b.disabled = (k !== "secim" && !chosen) || (k === "plan" && !state.bitti);
   });
   $("#opening").hidden = !(currentTab === "masa" && t === "secim");
   if (t === "yonet") requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); });
@@ -1156,9 +1606,32 @@ function goStep(t){
   if (t === "secim" && !$("#opening").hidden) requestAnimationFrame(() => { netBuild(); });
   window.scrollTo({top: 0, behavior: "auto"});
 }
+function puan(){
+  const best = state.secimler.filter((c, i) => state.scen.asamalar[i].op[c]?.best).length;
+  return clamp(state.guven * 0.45 + (100 - state.yayilim) * 0.3 + state.moral * 0.25 + best * 2);
+}
+function unvan(n){
+  if (n >= 85) return ["Kriz lideri", "Krizi sahiplendin, paydaşları korudun ve her aşamada öğrendin."];
+  if (n >= 70) return ["Çevik iletişimci", "Çoğu kararın doğruydu; birkaç anda kriz senden hızlı davrandı."];
+  if (n >= 50) return ["Gelişmeye açık", "Bazı kararlar krizi büyüttü. Aşama derslerine bir daha göz at."];
+  return ["Kriz seni yönetti", "Sessizlik, inkâr ya da suç devretme krizi büyüttü. Senaryoyu yeniden dene."];
+}
+function renderKarne(){
+  const n = puan(), [u, a] = unvan(n);
+  const k = $("#karne"); k.textContent = "";
+  const ol = el("ol");
+  state.secimler.forEach((c, i) => {
+    const as = state.scen.asamalar[i], o = as.op[c], bestOp = as.op.find(x => x.best);
+    ol.append(el("li", {"data-r": o.best ? "iyi" : "kotu"}, el("em", {text: o.best ? "Doğru yol" : "Gözden geçir"}),
+      el("span", {}, el("b", {text: `${i + 1}. ${as.b}: `}), document.createTextNode(o.m), o.best ? null : el("small", {text: "Daha iyi yol: " + bestOp.m}))));
+  });
+  k.append(el("div", {class: "karne-puan"}, el("span", {class: "eyebrow", text: "Kriz karnesi"}), el("b", {text: String(n)}), el("strong", {text: u}), el("p", {style: "margin:0;color:var(--muted)", text: a}),
+    el("p", {style: "margin:0;font-size:13px;color:var(--muted)", text: `Güven ${state.guven} · Yayılım ${state.yayilim} · Moral ${state.moral}`})), ol);
+}
 function preparePlan(){
-  $("#planTitle").textContent = `${state.scen.kurum} · T+${pad(state.minute)} dk`;
-  const stale = !state.lastPlan || state.lastPlan._twist !== state.twist || state.lastPlan._scen !== state.scen.id;
+  $("#planTitle").textContent = `${state.scen.kurum} · karne ${puan()}`;
+  renderKarne();
+  const stale = !state.lastPlan || state.lastPlan._scen !== state.scen.id || state.lastPlan._n !== state.secimler.join("");
   if (stale){ state.view = "taslak"; renderPlan(readyPlan()); }
 }
 function startScen(id){
@@ -1169,7 +1642,7 @@ function startScen(id){
   $("#setupSub").textContent = state.scen.baslik;
   ov.hidden = false; ov.classList.remove("done", "go"); void ov.offsetWidth; ov.classList.add("go");
   let finished = false;
-  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); play(); };
+  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); };
   setTimeout(() => { $("#setupEyebrow").textContent = "✓ Kriz masası kuruldu"; }, reduceMotion ? 300 : 1500);
   setTimeout(finish, reduceMotion ? 900 : 2700);
   ov.onclick = finish;
@@ -1179,19 +1652,19 @@ let shown = new Set();
 function renderFeed(){
   const sig = visibleSignals().slice().reverse();
   const feed = $("#feed"); feed.textContent = "";
-  if (!sig.length){ feed.append(el("li", {class: "empty", text: "Saati başlattığında paylaşımlar burada belirecek."})); return; }
   sig.forEach(x => {
-    const key = x.twist ? "twist" : x.t + x.kaynak;
+    const key = x.t + x.kaynak;
     const ch = chOf(x.kanal), s = sentiment(x.duygu);
+    const yeni = x.asama === state.asama;
     const li = el("li", {class: "post"},
-      x.twist ? el("span", {class: "flag", text: "SON DAKİKA"}) : null,
+      x.twist && yeni ? el("span", {class: "flag", text: "SON DAKİKA"}) : null,
       el("div", {class: "row"},
         el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
         el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal})),
-        el("time", {text: "T+" + pad(x.t)})),
+        el("time", {text: "Aşama " + (x.asama + 1)})),
       el("p", {text: x.metin}),
       el("div", {class: "foot"}, el("span", {class: "mood", "data-s": s, text: MOOD[s]}), x.erisim ? el("span", {class: "mono", text: fmtNum(x.erisim) + " kişi gördü"}) : el("span", {text: "Doğrudan mesaj"})));
-    if (x.twist) li.classList.add("twist");
+    if (x.twist && yeni) li.classList.add("twist");
     if (!shown.has(key)){ li.classList.add("fresh"); shown.add(key); }
     feed.append(li);
   });
@@ -1200,47 +1673,93 @@ function renderFeed(){
 function renderTicker(){
   const sig = visibleSignals().slice().reverse().slice(0, 6);
   const run = $("#tickerRun"); run.textContent = "";
-  const items = sig.length ? sig : [{t: 0, kanal: "Kriz Masası", metin: "Bir senaryo seç ve saati başlat. Gündem burada akacak."}];
-  items.forEach(x => run.append(el("span", {}, el("b", {text: "T+" + pad(x.t) + " · " + x.kanal}), document.createTextNode(x.metin))));
+  const items = sig.length ? sig : [{asama: 0, kanal: "Kriz Masası", metin: "Bir senaryo seç. Gündem burada akacak."}];
+  items.forEach(x => run.append(el("span", {}, el("b", {text: "Aşama " + (x.asama + 1) + " · " + x.kanal}), document.createTextNode(x.metin))));
 }
 
 function renderGauges(){
   const r = scct();
-  $("#kSig").textContent = r.sig.length;
-  $("#kReach").textContent = fmtNum(r.reach);
-  $("#kNeg").textContent = "%" + Math.round(r.negRatio * 100);
   $("#riskNum").textContent = r.score;
   $("#needle").style.transform = `rotate(${-90 + r.score * 1.8}deg)`;
-  const [w, ws] = weatherOf(r.score);
-  $("#weather").textContent = w;
+  $("#weather").textContent = weatherOf(r.score)[0];
+  [["Guven", state.guven], ["Yayilim", state.yayilim], ["Moral", state.moral]].forEach(([k, v]) => { $("#m" + k).textContent = v; $("#b" + k).style.width = v + "%"; });
   const pill = $("#clusterPill"); pill.dataset.c = r.kume; pill.textContent = CLUSTERS[r.kume].ad;
   const wl = $("#whyList"); wl.textContent = ""; r.why.forEach(t => wl.append(el("li", {text: t})));
   $("#stratName").textContent = STRATS[r.eff].ad;
   $("#stratText").textContent = STRATS[r.eff].metin;
 }
 
-function renderClock(){
-  $("#clock").firstChild.nodeValue = "T+" + pad(state.minute);
-  $("#prog").style.width = (state.minute / 60 * 100) + "%";
-  const pb = $("#playBtn");
-  if (state.timer){ pb.innerHTML = PAUSE_SVG; pb.setAttribute("aria-label", "Duraklat"); }
-  else if (state.minute >= 60){ pb.innerHTML = AGAIN_SVG; pb.setAttribute("aria-label", "Baştan oynat"); }
-  else { pb.innerHTML = PLAY_SVG; pb.setAttribute("aria-label", state.minute ? "Devam et" : "Başlat"); }
-  $("#twistBtn").disabled = state.twist || !state.scen.gelisme;
+/* Seçeneklerin sırası her aşamada sabit ama karışık olsun (doğru yol hep ilk sırada olmasın) */
+function sira(i){ const n = state.scen.asamalar[i].op.length; const k = (hash(state.scen.id + i) * n) | 0; return [...Array(n).keys()].map(j => (j + k) % n); }
+
+function renderAsama(){
+  const s = state.scen, i = state.asama, a = s.asamalar[i];
+  const ol = $("#asamaList"); ol.textContent = "";
+  s.asamalar.forEach((x, j) => {
+    let d = j === i && !state.bitti ? "aktif" : "";
+    if (j < state.secimler.length) d = x.op[state.secimler[j]].best ? "iyi" : (x.op[state.secimler[j]].e[0] < -10 ? "kotu" : "orta");
+    ol.append(el("li", {"data-s": d}, el("b", {text: String(j + 1).padStart(2, "0")}), el("span", {text: x.b})));
+  });
+  $("#kEyebrow").textContent = `Aşama ${i + 1} / ${s.asamalar.length} · ${a.b}`;
+  $("#kBaslik").textContent = a.b;
+  $("#kDurum").textContent = a.d;
+  $("#kSoru").textContent = a.soru;
+  const box = $("#kSecenek"); box.textContent = "";
+  const secili = state.cevaplandi ? state.secimler[i] : -1;
+  sira(i).forEach((oi, pos) => {
+    const o = a.op[oi];
+    const b = el("button", {type: "button", class: "secenek"}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
+    if (state.cevaplandi){
+      b.disabled = true;
+      if (o.best) b.dataset.r = "best";
+      if (oi === secili && !o.best) b.dataset.r = "secili-kotu";
+    } else b.onclick = () => sec(oi);
+    box.append(b);
+  });
+  const sn = $("#kSonuc");
+  sn.hidden = !state.cevaplandi;
+  if (state.cevaplandi){
+    const o = a.op[secili];
+    const sb = $("#sBaslik"); sb.dataset.r = o.best ? "iyi" : "kotu";
+    sb.textContent = o.best ? "İyi karar." : "Bu karar krizi büyüttü.";
+    $("#sMetin").textContent = o.s;
+    const dl = $("#sDelta"); dl.textContent = "";
+    [["Güven", o.e[0], 1], ["Yayılım", o.e[1], -1], ["Moral", o.e[2], 1]].forEach(([ad, v, yon]) => {
+      if (!v) return;
+      dl.append(el("span", {"data-p": String(v * yon > 0 ? 1 : 0), text: `${ad} ${v > 0 ? "+" : ""}${v}`}));
+    });
+    if (a.k) dl.append(el("span", {"data-p": "0", text: "Kriz türü: " + CLUSTERS[a.k].ad}));
+    $("#sDers").textContent = a.ders;
+    $("#nextBtn").textContent = i === s.asamalar.length - 1 ? "Karneyi ve planı gör →" : "Sonraki aşama →";
+  }
+}
+function sec(oi){
+  if (state.cevaplandi || state.bitti) return;
+  const a = state.scen.asamalar[state.asama], o = a.op[oi];
+  state.secimler[state.asama] = oi; state.cevaplandi = true;
+  state.guven = clamp(state.guven + o.e[0]); state.yayilim = clamp(state.yayilim + o.e[1]); state.moral = clamp(state.moral + o.e[2]);
+  if (a.k) state.kume = a.k;
+  renderAll();
+  $("#kSonuc").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "nearest"});
+}
+function ilerle(){
+  if (!state.cevaplandi) return;
+  if (state.asama >= state.scen.asamalar.length - 1){ state.bitti = true; goStep("plan"); return; }
+  state.asama++; state.cevaplandi = false;
+  renderAll();
+  $("#karar").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
 }
 
-function renderAll(){ renderClock(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
+function renderAll(){ renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
 
-/* ---------------- Saat ---------------- */
-function tick(){ state.minute = Math.min(60, state.minute + 1); if (state.minute >= 60) stop(); renderAll(); }
-function play(){
-  if (state.timer) return;
-  if (state.minute >= 60){ reset(); }
-  state.timer = setInterval(tick, 2000 / state.speed); renderClock();
+function baslangic(){
+  const rep = $("#rep").value, hist = $("#hist").checked;
+  state.guven = 55 + (rep === "iyi" ? 10 : rep === "zayif" ? -10 : 0) - (hist ? 5 : 0);
+  state.yayilim = 25; state.moral = 60;
 }
-function stop(){ clearInterval(state.timer); state.timer = null; renderClock(); }
 function reset(){
-  stop(); state.minute = 0; state.twist = false; state.twistAt = null; state.lastPlan = null;
+  state.asama = 0; state.secimler = []; state.cevaplandi = false; state.bitti = false; state.kume = state.scen.kume; state.lastPlan = null;
+  baslangic();
   shown = new Set(); radar.born = new Map();
   $("#planOut").hidden = true; $("#stamp").classList.remove("on");
   setStatus("");
@@ -1266,15 +1785,12 @@ function readyPlan(){
   return {
     kume: r.kume, risk: r.score, strateji: STRATS[r.eff].ad,
     degerlendirme: `${CLUSTERS[r.kume].ad}: ${CLUSTERS[r.kume].sor}. ${STRATS[r.eff].metin}`,
-    ilk_aciklama: state.twist ? h.aciklamaG : h.aciklama,
-    taslak: state.twist ? h.taslakG : h.taslak,
-    sorular: h.sorular,
-    kanal_plani: state.twist ? [...h.plan, {zaman: "Gelişmeden sonra", aksiyon: "Yeni bilgiyi ilk açıklamanın yayınlandığı kanallardan, aynı sözcüyle paylaş. Önceki açıklamada geçersiz kalan cümleleri açıkça düzelt."}] : h.plan,
+    ilk_aciklama: h.aciklama, taslak: h.taslak, sorular: h.sorular, kanal_plani: h.plan,
     dogrulanacaklar: h.dogrula, kacinilacaklar: h.kacin
   };
 }
 function renderPlan(p){
-  p._twist = state.twist; p._scen = state.scen.id;
+  p._scen = state.scen.id; p._n = state.secimler.join("");
   state.lastPlan = p;
   $("#planOut").hidden = false;
   renderStatement();
@@ -1326,7 +1842,7 @@ function updateApprove(){
 }
 function planText(p){
   const s = state.scen;
-  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} (T+${pad(state.minute)} dk)`, "",
+  const lines = [`KRİZ İLETİŞİM PLANI · ${s.kurum}`, `Senaryo: ${s.baslik} · Karne: ${puan()}`, "",
     `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk: ${p.risk} · Strateji: ${p.strateji}`, p.degerlendirme || "", "", "İLK AÇIKLAMA", p.ilk_aciklama, "", "GAZETECİ SORULARI"];
   (p.sorular || []).forEach(q => lines.push("S: " + q.soru, "C: " + q.cevap));
   lines.push("", "KANAL PLANI"); (p.kanal_plani || []).forEach(x => lines.push(`${x.zaman}: ${x.aksiyon}`));
@@ -1395,7 +1911,7 @@ async function makePdf(){
     const h2p = await loadPdfLib();
     const s = state.scen, doc = $("#pdfdoc"); doc.textContent = "";
     const sec = (t, ...k) => doc.append(el("h2", {text: t}), ...k);
-    doc.append(el("h1", {text: "Kriz İletişim Planı"}), el("p", {class: "muted", text: `${s.kurum} · ${s.baslik} · T+${pad(state.minute)} dk · İnsan onaylı`}));
+    doc.append(el("h1", {text: "Kriz İletişim Planı"}), el("p", {class: "muted", text: `${s.kurum} · ${s.baslik} · Karne ${puan()} · İnsan onaylı`}));
     sec("Durum değerlendirmesi", el("p", {text: `Kriz kümesi: ${CLUSTERS[p.kume]?.ad || p.kume} · Risk puanı: ${p.risk} · Strateji: ${p.strateji}`}), el("p", {text: p.degerlendirme || ""}));
     sec("İlk açıklama", el("div", {class: "box", text: p.ilk_aciklama}));
     const qa = el("div"); (p.sorular || []).forEach(q => qa.append(el("p", {}, el("strong", {text: q.soru})), el("p", {class: "muted", text: q.cevap})));
@@ -1405,7 +1921,7 @@ async function makePdf(){
     const v = el("ul"); (p.dogrulanacaklar || []).forEach(x => v.append(el("li", {text: x})));
     const a = el("ul"); (p.kacinilacaklar || []).forEach(x => a.append(el("li", {text: x})));
     sec("Yayından önce doğrulanacaklar", v); sec("Kaçınılacaklar", a);
-    doc.append(el("p", {class: "muted", style: "margin-top:20px;font-size:11px", text: "Kriz Masası · İzmir Katip Çelebi Üniversitesi Halkla İlişkiler ve Reklamcılık · 19 Ekim 2026. Senaryo ve kurum kurgusaldır."}));
+    doc.append(el("p", {class: "muted", style: "margin-top:20px;font-size:11px", text: "Kriz Masası · Kurumsal iletişimde çevik yaklaşım. Senaryo ve kurum kurgusaldır."}));
     const blob = await h2p().set({margin: 10, image: {type: "jpeg", quality: 0.95}, html2canvas: {scale: 2, backgroundColor: "#ffffff"}, jsPDF: {unit: "mm", format: "a4"}, pagebreak: {mode: ["css", "legacy"]}}).from(doc).outputPdf("blob");
     const name = "kriz-plani-" + s.kurum.toLocaleLowerCase("tr").replace(/[^a-z0-9çğıöşü]+/gi, "-").replace(/^-|-$/g, "") + ".pdf";
     if (downloads) await downloads.save({filename: name, data: blob});
@@ -1436,6 +1952,25 @@ function renderPrompts(){
     g.append(el("article", {class: "pcard", style: `--c:${CAT_COLOR[p.kat] || "var(--violet)"}`},
       el("header", {}, el("div", {}, el("span", {class: "eyebrow", text: p.kat}), el("h3", {text: p.baslik})), btn),
       el("p", {text: p.ne}), el("pre", {text: p.metin})));
+  });
+}
+
+
+/* ---------------- Gerçek krizler ---------------- */
+let gFiltre = "Tümü";
+function renderGercek(){
+  const f = $("#gFilters"); f.textContent = "";
+  ["Tümü", "Türkiye", "Dünya"].forEach(c => { const b = el("button", {type: "button", "aria-pressed": String(c === gFiltre), text: c}); b.onclick = () => { gFiltre = c; renderGercek(); }; f.append(b); });
+  const g = $("#gGrid"); g.textContent = "";
+  GERCEK.filter(v => gFiltre === "Tümü" || v.ulke === gFiltre).forEach(v => {
+    const kay = el("p", {class: "kaynak"}, el("span", {text: "Kaynaklar:"}));
+    v.kaynaklar.forEach(k => kay.append(el("a", {href: k.url, target: "_blank", rel: "noopener noreferrer", text: k.ad})));
+    const dl = el("dl");
+    [["Ne oldu?", v.ozet], ["Kurum nasıl konuştu?", v.iletisim], ["Nasıl kapandı?", v.sonuc]].forEach(([t, d]) => dl.append(el("div", {}, el("dt", {text: t}), el("dd", {text: d}))));
+    g.append(el("article", {class: "vaka"},
+      el("header", {}, el("div", {}, el("span", {class: "eyebrow", style: "color:var(--muted)", text: v.tarih + " · " + v.kategori}), el("h3", {text: v.marka})),
+        el("div", {class: "meta"}, el("span", {class: v.ulke === "Türkiye" ? "tr" : "dunya", text: v.ulke === "Türkiye" ? "Türkiye" : v.yer}), el("span", {class: "pill", "data-c": v.scct, text: CLUSTERS[v.scct].ad}))),
+      dl, el("p", {class: "ders-v"}, el("b", {text: "Ders: "}), document.createTextNode(v.ders)), kay));
   });
 }
 
@@ -1523,20 +2058,10 @@ function netDraw(now){
 }
 function netLoop(now){ if (net.visible && !$("#opening").hidden) netDraw(now); requestAnimationFrame(netLoop); }
 
-/* ---------------- Geri sayım ---------------- */
-const LESSON = new Date("2026-10-19T10:00:00+03:00").getTime(), LESSON_END = LESSON + 90 * 60000;
-function countdown(){
-  const now = Date.now(); let d = Math.max(0, LESSON - now);
-  if (now >= LESSON && now < LESSON_END) $("#cdLabel").textContent = "Ders şu an sürüyor";
-  else if (now >= LESSON_END) $("#cdLabel").textContent = "Ders tamamlandı, katıldığın için teşekkürler";
-  const D = Math.floor(d / 864e5); d -= D * 864e5; const H = Math.floor(d / 36e5); d -= H * 36e5; const M = Math.floor(d / 6e4); d -= M * 6e4; const S = Math.floor(d / 1e3);
-  $("#cdD").textContent = pad(D); $("#cdH").textContent = pad(H); $("#cdM").textContent = pad(M); $("#cdS").textContent = pad(S);
-}
-
 /* ---------------- Sekmeler ---------------- */
 let currentTab = "masa";
 function setTab(t, scroll){
-  if (!["masa", "promptlar", "rehber"].includes(t)) t = "masa";
+  if (!["masa", "gercek", "promptlar", "rehber"].includes(t)) t = "masa";
   currentTab = t;
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== t);
   document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1547,30 +2072,17 @@ function setTab(t, scroll){
 function showTab(){ setTab(location.hash.slice(1)); }
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   const t = a.getAttribute("href").slice(1);
-  if (!["masa", "promptlar", "rehber"].includes(t) || a.id === "startCta") return;
+  if (!["masa", "gercek", "promptlar", "rehber"].includes(t) || a.id === "startCta") return;
   a.addEventListener("click", e => { e.preventDefault(); setTab(t, true); try { history.replaceState(null, "", "#" + t); } catch {} });
 });
 
 document.querySelectorAll(".steps button").forEach(b => b.onclick = () => goStep(b.dataset.step));
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goStep(b.dataset.goto));
-$("#toPlan").onclick = () => goStep("plan");
+$("#nextBtn").onclick = ilerle;
 
 /* ---------------- Bağlantılar ---------------- */
-$("#playBtn").onclick = () => state.timer ? stop() : play();
-$("#speedBtn").onclick = () => {
-  state.speed = state.speed === 1 ? 2 : state.speed === 2 ? 4 : 1;
-  $("#speedBtn").textContent = "Hız " + state.speed + "×"; $("#speedBtn").setAttribute("aria-pressed", String(state.speed > 1));
-  if (state.timer){ stop(); play(); }
-};
-$("#skipBtn").onclick = () => { stop(); state.minute = 60; renderAll(); };
 $("#resetBtn").onclick = reset;
-$("#twistBtn").onclick = () => {
-  if (state.twist || !state.scen.gelisme) return;
-  state.twist = true; state.twistAt = Math.max(1, state.minute);
-  renderAll();
-
-};
-$("#rep").onchange = renderGauges; $("#hist").onchange = renderGauges;
+$("#rep").onchange = () => { if (!state.secimler.length) baslangic(); renderGauges(); }; $("#hist").onchange = () => { if (!state.secimler.length) baslangic(); renderGauges(); };
 document.querySelectorAll("#draftToggle button").forEach(b => b.onclick = () => { state.view = b.dataset.v; renderStatement(); });
 $("#approve").addEventListener("change", updateApprove);
 $("#copyStatement").onclick = e => state.lastPlan && copy(state.lastPlan.ilk_aciklama, e.currentTarget);
@@ -1583,14 +2095,14 @@ new MutationObserver(() => { readColors(); netColors(); drawRadar(performance.no
 
 /* ---------------- Başlangıç ---------------- */
 radar.cv = $("#radar"); radar.ctx = radar.cv.getContext("2d"); readColors();
-renderScenList(); renderPrompts(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
+renderScenList(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
 sizeRadar();
 if (reduceMotion) drawRadar(performance.now()); else requestAnimationFrame(radarLoop);
 document.fonts?.ready.then(() => drawRadar(performance.now()));
 net.cv = $("#net"); net.ctx = net.cv.getContext("2d"); netColors(); netBuild();
 new IntersectionObserver(es => { net.visible = es[0].isIntersecting; }).observe($("#opening"));
 if (reduceMotion){ netIgnite(performance.now() - 1200); netDraw(performance.now()); } else { netIgnite(performance.now()); requestAnimationFrame(netLoop); }
-countdown(); setInterval(countdown, 1000);
+
 
 (async () => {
   try { if (window.claude?.use) downloads = await claude.use("downloads"); } catch { downloads = null; }

@@ -409,6 +409,82 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
 .statement .bad{color:var(--ink);background:none;text-decoration:underline wavy var(--coral);text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 .src[data-k="taslak"]{background:var(--coral);color:#fff}
 @media (max-width:560px){.tabs{width:100%;justify-content:space-between}.tabs a{padding:8px 10px;font-size:13px}}
+
+/* ---------- Karar tabanlı simülasyon ---------- */
+.desk{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px)}
+@media (max-width:1180px){.desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.desk .karar-col{grid-column:1/-1;order:-1}}
+@media (max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.desk .col-gauge{order:0}.desk .col-feed{order:1}}
+.karar-col{display:grid;gap:18px;align-content:start;min-width:0}
+.asamalar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.asamalar li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.25}
+.asamalar li b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em}
+.asamalar li[data-s="aktif"]{background:var(--violet);color:#fff}
+.asamalar li[data-s="iyi"]{background:var(--teal-t);color:var(--teal)}
+.asamalar li[data-s="orta"]{background:var(--sun-t);color:#8a6400}
+.asamalar li[data-s="kotu"]{background:var(--red-t);color:var(--violet)}
+@media (max-width:640px){.asamalar{grid-template-columns:repeat(5,minmax(0,1fr))}.asamalar li span{display:none}}
+.karar{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:16px;box-shadow:0 18px 44px rgba(124,92,255,.08)}
+.karar h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-.02em}
+.kdurum{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
+.ksoru{margin:0;font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--violet)}
+.secenekler{display:grid;gap:10px}
+.secenek{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-size:15.5px;line-height:1.45;font-weight:600;transition:border-color .15s, transform .15s}
+.secenek:hover:not([disabled]){border-color:var(--violet);transform:translateY(-1px)}
+.secenek:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.secenek b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-family:var(--f-mono);font-size:14px}
+.secenek[data-r="best"]{border-color:var(--teal);background:var(--teal-t)}
+.secenek[data-r="secili"]{border-color:var(--violet)}
+.secenek[data-r="secili-kotu"]{border-color:var(--coral);background:var(--red-t)}
+.secenek[disabled]{cursor:default}
+.secenek[disabled]:not([data-r]){opacity:.55}
+.sonuc{display:grid;gap:12px;border-top:1px dashed var(--line);padding-top:16px}
+.sonuc p{margin:0;font-size:15.5px;line-height:1.55}
+.snc-baslik{font-family:var(--f-display);font-weight:900;font-size:18px}
+.snc-baslik[data-r="iyi"]{color:var(--teal)}
+.snc-baslik[data-r="kotu"]{color:var(--coral)}
+.deltalar{display:flex;gap:8px;flex-wrap:wrap}
+.deltalar span{font-family:var(--f-mono);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.deltalar span[data-p="1"]{background:var(--teal-t);color:var(--teal)}
+.deltalar span[data-p="0"]{background:var(--red-t);color:var(--violet)}
+.ders{background:var(--sun-t);border-radius:12px;padding:12px 14px;font-size:14.5px!important}
+.ders::before{content:"Ders: ";font-weight:800}
+.nasil{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.nasil b{color:var(--ink)}
+.radarwrap.mini{max-width:280px;justify-self:center;width:100%;display:block}
+.radarwrap.mini #radar{width:100%;height:auto;aspect-ratio:1/1}
+.metreler{display:grid;gap:10px}
+.metre{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.metre b{font-family:var(--f-mono);color:var(--ink)}
+.metre i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.metre em{display:block;height:100%;width:0;border-radius:99px;background:var(--teal);transition:width .6s ease}
+.metre.ters em{background:var(--coral)}
+@media (prefers-reduced-motion:reduce){.metre em{transition:none}}
+.karne{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:22px}
+@media (max-width:760px){.karne{grid-template-columns:minmax(0,1fr)}}
+.karne-puan{display:grid;gap:6px;justify-items:start}
+.karne-puan b{font-family:var(--f-display);font-size:64px;font-weight:900;line-height:1}
+.karne-puan strong{font-family:var(--f-display);font-size:20px}
+.karne ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.karne li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.karne li em{font-style:normal;font-family:var(--f-mono);font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;align-self:start}
+.karne li[data-r="iyi"] em{background:var(--teal);color:#fff}
+.karne li[data-r="kotu"] em{background:var(--coral);color:#fff}
+.karne li small{display:block;color:var(--muted)}
+/* ---------- Gerçek krizler ---------- */
+.vakalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.vaka{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start;min-width:0;box-shadow:0 14px 36px rgba(124,92,255,.07)}
+.vaka header{display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}
+.vaka h3{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.vaka .meta{display:flex;gap:6px;flex-wrap:wrap}
+.vaka .meta span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.vaka .meta span.tr{background:var(--red-t);color:var(--violet)}
+.vaka .meta span.dunya{background:var(--blue-t);color:var(--blue)}
+.vaka dl{margin:0;display:grid;gap:10px}
+.vaka dt{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vaka dd{margin:2px 0 0;font-size:15px;line-height:1.55}
+.vaka .ders-v{background:var(--sun-t);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin:0}
+.vaka .kaynak{font-size:13px;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap;margin:0}
+.vaka .kaynak a{color:var(--violet);font-weight:600}
 </style>
 
 <header class="top">
@@ -420,6 +496,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
     </a>
     <nav class="tabs" aria-label="Bölümler" style="margin-left:auto">
       <a href="#masa" data-tab="masa">Kriz Masası</a>
+      <a href="#gercek" data-tab="gercek">Gerçek Krizler</a>
       <a href="#promptlar" data-tab="promptlar">Prompt Kütüphanesi</a>
       <a href="#rehber" data-tab="rehber">Rehber</a>
     </nav>
@@ -431,29 +508,27 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
   <div class="wrap">
     <div class="copy">
       <span class="badge"><b>KRİZ MASASI</b>Canlı ders · Halkla İlişkiler ve Reklamcılık</span>
-      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w">başladı.</span> <span class="w hl">İlk</span> <span class="w hl">60</span> <span class="w hl">dakika</span> <span class="w red">senin.</span></h2>
-      <p class="lead">Bir paylaşım dakikalar içinde binlerce kişiye ulaşır. Bugün bir krizi birlikte, dakika dakika yöneteceğiz.</p>
+      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w">başladı.</span> <span class="w hl">Kararlar</span> <span class="w red">senin.</span></h2>
+      <p class="lead">Bir paylaşım dakikalar içinde binlerce kişiye ulaşır. Her aşamada bir karar ver, etkisini anında gör, sonunda kriz karneni ve aksiyon planını al.</p>
       <div class="ctas">
         <a class="btn violet big" href="#masa" id="startCta">Simülasyonu başlat</a>
         <a class="btn ghost big" href="#promptlar">Prompt kütüphanesi</a>
       </div>
       <div class="facts">
-        <div><b>4</b><span>kriz senaryosu</span></div>
+        <div><b>6</b><span>kriz senaryosu</span></div>
         <div><b>12</b><span>hazır prompt</span></div>
-        <div><b>60</b><span>dakikalık simülasyon</span></div>
-        <div><b>1</b><span>son söz: senin</span></div>
+        <div><b>30</b><span>karar anı</span></div>
+        <div><b>10</b><span>gerçek kriz vakası</span></div>
       </div>
     </div>
-    <aside class="countdown" aria-live="off">
-      <span class="eyebrow" id="cdLabel">Derse kalan süre</span>
-      <div class="cd" id="cd">
-        <div><b id="cdD">00</b><span>gün</span></div>
-        <div><b id="cdH">00</b><span>saat</span></div>
-        <div><b id="cdM">00</b><span>dakika</span></div>
-        <div><b id="cdS">00</b><span>saniye</span></div>
-      </div>
-      <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Konuk: Banu Erkoç, DEOSGB</p>
-      <div class="where"><span>19 Ekim 2026 · 10.00</span><span>İKÇÜ, Çiğli</span></div>
+    <aside class="countdown">
+      <span class="eyebrow">Nasıl oynanır?</span>
+      <ol class="nasil">
+        <li><b>Krizi seç.</b> Altı senaryodan biri masaya gelir.</li>
+        <li><b>Beş aşamada karar ver.</b> Her seçim güveni, yayılımı ve çalışan moralini değiştirir. Üçüncü aşamada beklenmedik bir gelişme seni bekliyor.</li>
+        <li><b>Karneni al.</b> Puanın, doğru yollar ve onaya hazır açıklama planı.</li>
+      </ol>
+      <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Banu Erkoç · İKÇÜ Halkla İlişkiler ve Reklamcılık konuk dersi</p>
     </aside>
   </div>
 </section>
@@ -471,13 +546,13 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
     <span aria-hidden="true"></span>
     <button type="button" data-step="yonet"><b>2</b>Krizi yönet</button>
     <span aria-hidden="true"></span>
-    <button type="button" data-step="plan"><b>3</b>Planı onayla</button>
+    <button type="button" data-step="plan"><b>3</b>Karne ve plan</button>
   </nav>
 
   <div class="step" id="st-secim">
     <div class="stephead">
       <h2>Hangi krizi yöneteceğiz?</h2>
-      <p>Bir senaryo seç. Kriz masası kurulur ve saat işlemeye başlar.</p>
+      <p>Bir senaryo seç. Kriz masası kurulur; her aşamada yeni gelişmeler gelir ve kararı sen verirsin.</p>
     </div>
     <div class="choices" id="scenList" role="list"></div>
   </div>
@@ -498,25 +573,26 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
         <ul class="feed" id="feed" aria-live="polite"></ul>
       </div>
 
-      <div class="radarbox">
-        <div class="clockrow"><div class="clock" id="clock">T+00<small>dk</small></div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div>
-        <div class="radarwrap"><canvas id="radar" role="img" aria-label="Kriz radarı: her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz."></canvas></div>
-        <div class="controls">
-          <button class="btn" id="resetBtn" type="button">Sıfırla</button>
-          <button class="btn" id="speedBtn" type="button" aria-pressed="false">Hız 1×</button>
-          <button class="play" id="playBtn" type="button" aria-label="Başlat"></button>
-          <button class="btn" id="skipBtn" type="button">Sona atla</button>
-          <button class="btn twist" id="twistBtn" type="button">Yeni gelişme!</button>
-        </div>
-        <div class="legend">
-          <span><i style="background:var(--coral)"></i>Olumsuz</span>
-          <span><i style="background:var(--tang)"></i>Kararsız</span>
-          <span><i style="background:var(--teal)"></i>Olumlu</span>
+      <div class="karar-col">
+        <ol class="asamalar" id="asamaList" aria-label="Aşamalar"></ol>
+        <div class="karar" id="karar">
+          <span class="eyebrow" id="kEyebrow">Aşama 1 / 5</span>
+          <h3 id="kBaslik"></h3>
+          <p class="kdurum" id="kDurum"></p>
+          <p class="ksoru" id="kSoru"></p>
+          <div class="secenekler" id="kSecenek" role="group" aria-label="Seçenekler"></div>
+          <div class="sonuc" id="kSonuc" hidden aria-live="polite">
+            <p class="snc-baslik" id="sBaslik"></p>
+            <p id="sMetin"></p>
+            <div class="deltalar" id="sDelta"></div>
+            <p class="ders" id="sDers"></p>
+            <div class="btnrow"><button class="btn violet big" type="button" id="nextBtn">Sonraki aşama →</button></div>
+          </div>
         </div>
       </div>
 
       <div class="col-gauge">
-        <h3>Kriz ibresi</h3>
+        <div class="radarwrap mini"><canvas id="radar" role="img" aria-label="Kriz radarı: her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz."></canvas></div>
         <div class="gauge">
           <svg viewBox="0 0 300 170" aria-hidden="true">
             <path d="M30 150 A120 120 0 0 1 90 46" fill="none" stroke="var(--teal)" stroke-width="22" stroke-linecap="round"/>
@@ -528,45 +604,42 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
           <div class="num" id="riskNum" aria-label="Risk puanı">0</div>
           <div class="weather" id="weather">Hafif rüzgâr</div>
         </div>
+        <div class="metreler">
+          <div class="metre"><span>Paydaş güveni</span><b id="mGuven">0</b><i><em id="bGuven"></em></i></div>
+          <div class="metre ters"><span>Gündemde yayılım</span><b id="mYayilim">0</b><i><em id="bYayilim"></em></i></div>
+          <div class="metre"><span>Çalışan morali</span><b id="mMoral">0</b><i><em id="bMoral"></em></i></div>
+        </div>
         <div class="verdict">
           <span class="pill" id="clusterPill" data-c="kaza">Kaza kümesi</span>
           <span class="eyebrow" style="color:var(--muted)">Önerilen yol</span>
           <strong id="stratName">–</strong>
           <details class="more"><summary>Neden?</summary><p id="stratText"></p><ul class="why" id="whyList"></ul></details>
         </div>
-        <dl class="mini">
-          <div><dt>Paylaşım</dt><dd id="kSig">0</dd></div>
-          <div><dt>Erişim</dt><dd id="kReach">0</dd></div>
-          <div><dt>Olumsuz</dt><dd id="kNeg">%0</dd></div>
-        </dl>
         <div class="settings">
-          <label for="rep">Kurumun itibarı</label>
+          <label for="rep">Kurumun itibarı (başlangıç)</label>
           <select id="rep">
             <option value="iyi">Güçlü</option>
             <option value="orta" selected>Orta</option>
             <option value="zayif">Zayıf</option>
           </select>
           <label class="check"><input type="checkbox" id="hist"> Geçmişte benzer kriz var</label>
+          <button class="btn ghost" type="button" id="resetBtn">Baştan başla</button>
         </div>
       </div>
-    </div>
-
-    <div class="nextbar">
-      <p>Masa hazır olduğunda ilk açıklamayı ve planı çıkar.</p>
-      <button class="btn violet big" type="button" id="toPlan">Aksiyon planını hazırla →</button>
     </div>
   </div>
 
   <div class="step" id="st-plan" hidden>
     <div class="bar">
       <div class="bar-t">
-        <span class="eyebrow">Aksiyon planı</span>
+        <span class="eyebrow">Karne ve aksiyon planı</span>
         <h2 id="planTitle"></h2>
       </div>
       <div class="btnrow">
         <button class="btn ghost" type="button" data-goto="yonet">← Masaya dön</button>
       </div>
     </div>
+    <div class="karne" id="karne"></div>
     <div class="planbar">
       <div class="toggle draftsw" role="group" aria-label="Metin sürümü" id="draftToggle">
         <button type="button" data-v="taslak" aria-pressed="true">1 · AI'ın ilk taslağı</button>
@@ -651,6 +724,16 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
   </div>
 </div>
 
+<section data-view="gercek" id="v-gercek" hidden>
+  <div class="hero">
+    <span class="eyebrow" style="color:var(--violet)">Kasım 2024 – Kasım 2026</span>
+    <h2>Gerçek <span class="hl">krizler</span></h2>
+    <p>Son iki yılda Türkiye'de ve dünyada yaşanmış kurumsal iletişim krizleri: ne oldu, kurum nasıl konuştu, kriz nasıl kapandı. Her vakanın kaynakları kartın altında.</p>
+  </div>
+  <div class="filters" id="gFilters" role="group" aria-label="Bölge"></div>
+  <div class="vakalar" id="gGrid"></div>
+</section>
+
 <section data-view="promptlar" id="v-promptlar" hidden>
   <div class="hero">
     <span class="eyebrow" style="color:var(--violet)">Staj ve ilk iş için</span>
@@ -697,7 +780,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
       <p style="margin:0;color:var(--muted)">Bilmediğin şeyi tahmin etme. "İnceliyoruz, saat 14.00'te yeniden bilgi vereceğiz" demek yanlış bir rakam vermekten iyidir.</p>
     </div>
     <div class="card">
-      <h3>İlk 60 dakika</h3>
+      <h3>İlk saat</h3>
       <ol>
         <li>Kriz ekibini topla, tek bir sözcü belirle.</li>
         <li>Doğrulanmış bilgiyi doğrulanmamış bilgiden ayır.</li>
