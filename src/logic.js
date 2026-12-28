@@ -131,10 +131,10 @@ function drawRadar(now){
     radar.angle = (now / 4000 * Math.PI * 2) % (Math.PI * 2);
     const g = ctx.createConicGradient ? ctx.createConicGradient(radar.angle - Math.PI / 3, c, c) : null;
     if (g){
-      g.addColorStop(0, "rgba(44,102,112,0)"); g.addColorStop(1/6 - .001, "rgba(44,102,112,.14)"); g.addColorStop(1/6, "rgba(44,102,112,0)"); g.addColorStop(1, "rgba(44,102,112,0)");
+      g.addColorStop(0, "rgba(211,18,43,0)"); g.addColorStop(1/6 - .001, "rgba(211,18,43,.14)"); g.addColorStop(1/6, "rgba(211,18,43,0)"); g.addColorStop(1, "rgba(211,18,43,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = "rgba(44,102,112,.55)"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(211,18,43,.55)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(radar.angle) * R, c + Math.sin(radar.angle) * R); ctx.stroke();
   }
   /* noktalar */
@@ -145,7 +145,7 @@ function drawRadar(now){
     const [a, rr] = blipPos(x);
     const px = c + Math.cos(a) * rr * R, py = c + Math.sin(a) * rr * R;
     const col = x.twist ? colors["--sun"] : colors[{neg:"--coral", mid:"--tang", pos:"--teal"}[sentiment(x.duygu)]];
-    const size = 4 + Math.log10((x.erisim || 0) + 10) * (x.twist ? 2.6 : 1.7);
+    const size = 2 + Math.log10((x.erisim || 0) + 10) * (x.twist ? 1.5 : 1);
     if (!reduceMotion && age < 1800){
       const p = age / 1800;
       ctx.strokeStyle = col; ctx.globalAlpha = 1 - p; ctx.lineWidth = 2;
@@ -154,7 +154,7 @@ function drawRadar(now){
     }
     let glow = 0;
     if (!reduceMotion){ let d = Math.abs(((radar.angle - a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)); glow = d < .5 ? 1 - d / .5 : 0; }
-    ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 8 + glow * 18;
+    ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = glow * 10;
     ctx.beginPath(); ctx.arc(px, py, size * (1 + glow * .25), 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0;
   });
@@ -166,39 +166,49 @@ function drawRadar(now){
 function radarLoop(now){ drawRadar(now); if (!reduceMotion) requestAnimationFrame(radarLoop); }
 
 /* ---------------- Çizim ---------------- */
-const ICONS = {
-  fabrika:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2"/></svg>',
-  robot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/></svg>',
-  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
-  sut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9z"/><path d="M5 5h14v3H5z"/></svg>',
-  kilit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-  megafon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'
-};
-const EGIM = [-1.1, .7, -.5, .9, -.8, 1.1];
+const foto = s => `gorsel/${s.id}.webp`;
+/* Ana sayfa sahnesi: soldaki dizin sağdaki fotoğrafı değiştirir */
+let sahneNo = 0, sahneZaman = null;
+function sahneGoster(i){
+  sahneNo = i; const s = SCENARIOS[i];
+  document.querySelectorAll("#scenList button").forEach((b, j) => b.dataset.on = j === i ? "1" : "0");
+  document.querySelectorAll("#foto > img").forEach((m, j) => m.dataset.on = j === i ? "1" : "0");
+  $("#pKurum").textContent = s.kurum; $("#pSektor").textContent = s.sektor; $("#pOzet").textContent = s.ozet.split(". ")[0].replace(/\.$/, "") + ".";
+  document.querySelectorAll("#foto .sinyal").forEach(x => x.remove());
+  s.asamalar[0].g.forEach(([kanal, , , erisim], j) => $("#foto").append(el("div", {class: "sinyal", "aria-hidden": "true", style: `--g:${.35 + j * .7}s;${["left:9%;top:9%", "right:7%;top:20%", "left:16%;top:33%"][j] || "display:none"}`}, el("i"), document.createTextNode(kanal), erisim ? el("span", {text: fmtNum(erisim) + " kişi"}) : null)));
+}
+function sahneDur(){ clearInterval(sahneZaman); sahneZaman = null; $("#sahne").classList.remove("donuyor"); }
+function sahneDon(){
+  if (reduceMotion) return;
+  $("#sahne").classList.add("donuyor");
+  sahneZaman = setInterval(() => { if (!document.hidden && step === "secim" && currentTab === "masa" && !$("#dosya").open) sahneGoster((sahneNo + 1) % SCENARIOS.length); }, 6500);
+}
 function renderScenList(){
   const box = $("#scenList"); box.textContent = "";
   SCENARIOS.forEach((s, i) => {
-    const g = s.asamalar[0].g, h = g.find(x => x[0] === "Haber") || g[0];
-    const ic = el("span", {class: "ic", "aria-hidden": "true"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
-    const b = el("button", {type: "button", class: "dos", style: `--r:${EGIM[i % 6]}deg`, "aria-haspopup": "dialog"},
-      el("span", {class: "kagit"}, el("small", {text: h[1]}), document.createTextNode(h[2])),
-      el("span", {class: "kapak"}, el("strong", {text: s.baslik}), ic, el("span", {class: "kur", text: s.kurum}), el("span", {class: "oz", text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."})));
-    b.onclick = () => dosyaAc(s, i);
-    box.append(el("li", {style: `--i:${i}`}, b));
+    const b = el("button", {type: "button", "aria-haspopup": "dialog"}, el("b", {text: s.baslik}), el("small", {text: s.kurum}));
+    b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+    b.onmouseenter = b.onfocus = () => { sahneDur(); sahneGoster(i); };
+    b.onclick = () => { sahneDur(); sahneGoster(i); dosyaAc(s, i); };
+    box.append(el("li", {}, b));
+    $("#foto").insertBefore(el("img", {src: foto(s), alt: "", style: `--op:${[52, 48, 56, 40, 50, 66][i]}%`}), $("#foto .pano"));
   });
+  $("#pAc").onclick = () => { sahneDur(); dosyaAc(SCENARIOS[sahneNo], sahneNo); };
+  sahneGoster(0); sahneDon();
+  if (!reduceMotion) $("#foto").addEventListener("pointermove", e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5) * -22 + "px"); e.currentTarget.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5) * -16 + "px"); });
 }
-/* Açılan dosya: olay, uygulama biçimi, brif ve başlatma tek yerde */
+/* Senaryo penceresi: olay, uygulama biçimi, brif ve başlatma tek yerde */
 let acikDosya = null;
 function dosyaAc(s, i){
   acikDosya = s;
-  $("#dNo").textContent = `Dosya ${i + 1} / ${SCENARIOS.length}`;
+  $("#dFoto").src = foto(s);
   $("#dBaslik").textContent = s.baslik; $("#dKurum").textContent = s.kurum; $("#dSektor").textContent = s.sektor; $("#dOzet").textContent = s.ozet;
   $("#dKaynak").textContent = "Kurum kurgusaldır. Adının kaynağı: " + s.ilham + ".";
   const ul = $("#dPost"); ul.textContent = "";
   s.asamalar[0].g.forEach(([kanal, kaynak, metin, erisim]) => { const ch = chOf(kanal);
     ul.append(el("li", {}, el("span", {class: "av", "aria-hidden": "true", style: `background:${ch.c}`, text: ch.ab}), el("div", {}, document.createTextNode(metin), el("small", {text: `${kaynak}, ${kanal}` + (erisim ? ` · ${fmtNum(erisim)} kişi gördü` : "")})))); });
   $("#dBrif").href = brifAdi(s, i);
-  $("#dosya").showModal(); $("#dosya").scrollTop = 0;
+  $("#dosya").showModal(); $("#dosya").scrollTop = 0; $("#dosya .k-ic").scrollTop = 0;
 }
 function renderVakaListe(){
   const ul = $("#vakaListe");
@@ -262,46 +272,105 @@ function masaMetni(){
   const dolu = [...UST, ...ALT].filter(isimOf);
   return "Masadakiler" + (takim.ad ? " · " + takim.ad : "") + ": " + (dolu.length ? dolu.map(k => `${unvanOf(k)} ${isimOf(k)}`).join(", ") : "koltuklara isim yazılmadı");
 }
-function masaKurulumu(){
-  const ov = $("#setup");
-  $("#setupEyebrow").textContent = "Kriz masası kuruluyor";
-  $("#setupTitle").textContent = state.scen.kurum;
-  const dolu = [...UST, ...ALT].filter(isimOf).length;
-  $("#setupSub").textContent = takimMi() ? `${takim.ad || "Takım"} · ${dolu} kişi masada · ${state.scen.baslik}` : state.scen.baslik;
-  ov.hidden = false; ov.classList.remove("done", "go"); void ov.offsetWidth; ov.classList.add("go");
-  let finished = false;
-  const finish = () => { if (finished) return; finished = true; ov.classList.add("done"); setTimeout(() => { ov.hidden = true; ov.classList.remove("go", "done"); }, 450); goStep("yonet"); setTimeout(() => haberVer(0), 700); };
-  setTimeout(() => { $("#setupEyebrow").textContent = "✓ Kriz masası kuruldu"; }, reduceMotion ? 300 : 1500);
-  setTimeout(finish, reduceMotion ? 900 : 2700);
-  ov.onclick = finish;
+/* ---------------- Risk kadranı ve sismograf ----------------
+   İğne yaylı: hedefe esneyerek gider, risk arttıkça titrer. Sismograf her paylaşımda sıçrar. */
+const ibre = {hedef: 0, konum: 0, hiz: 0, darbe: 0, iz: [], son: 0};
+function ibreKare(t){
+  requestAnimationFrame(ibreKare);
+  if (step !== "yonet" || currentTab !== "masa" || document.hidden) return;
+  const dt = Math.min(.04, (t - ibre.son) / 1000 || .016); ibre.son = t;
+  const r = ibre.hedef / 100;
+  ibre.hiz += ((ibre.hedef - ibre.konum) * 46 - ibre.hiz * 5.2) * dt; ibre.konum += ibre.hiz * dt; ibre.darbe *= Math.exp(-dt * 3.2);
+  const titre = reduceMotion ? 0 : (Math.sin(t * .019) + Math.sin(t * .047) * .6 + Math.sin(t * .11) * .35) * (.12 + r * r * 1.15 + ibre.darbe * 2.2);
+  const aci = -120 + Math.max(-2, Math.min(102, (reduceMotion ? ibre.hedef : ibre.konum) + titre)) * 2.4;
+  $("#needle").setAttribute("transform", `rotate(${aci.toFixed(2)})`);
+  $("#needleG").setAttribute("transform", `translate(4 6) rotate(${aci.toFixed(2)})`);
+  const c = $("#sismo"), g = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+  if (!w) return;
+  if (c.width !== Math.round(w * dpr)){ c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  if (!reduceMotion || !ibre.iz.length) ibre.iz.push((Math.sin(t * .021) * .5 + Math.sin(t * .053 + 1) * .35 + (Math.random() - .5) * .9) * (.06 + r * .42 + ibre.darbe * 1.1));
+  const adim = 1.6; while (ibre.iz.length > w / adim + 2) ibre.iz.shift();
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const f = g.createLinearGradient(0, 0, w, 0); f.addColorStop(0, "rgba(255,59,82,0)"); f.addColorStop(.55, "rgba(255,59,82,.75)"); f.addColorStop(1, "#ff5468");
+  g.strokeStyle = f; g.lineWidth = 1.7; g.lineJoin = "round"; g.beginPath();
+  const n = ibre.iz.length; ibre.iz.forEach((v, i) => { const x = w - 14 - (n - 1 - i) * adim, y = h / 2 + Math.max(-1, Math.min(1, v)) * h * .46; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  const y = h / 2 + Math.max(-1, Math.min(1, ibre.iz[n - 1])) * h * .46; g.fillStyle = "#fff"; g.shadowColor = "#ff3b52"; g.shadowBlur = 12; g.beginPath(); g.arc(w - 14, y, 3, 0, 6.283); g.fill(); g.shadowBlur = 0;
 }
+requestAnimationFrame(ibreKare);
 
-let shown = new Set();
-function renderFeed(){
-  const sig = visibleSignals().slice().reverse();
-  const feed = $("#feed"); feed.textContent = "";
-  sig.forEach(x => {
-    const key = x.t + x.kaynak;
-    const ch = chOf(x.kanal), s = sentiment(x.duygu);
-    const yeni = x.asama === state.asama;
-    const li = el("li", {class: "post"},
-      x.twist && yeni ? el("span", {class: "flag", text: "SON DAKİKA"}) : null,
-      el("div", {class: "row"},
-        el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
-        el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal})),
-        el("time", {text: "Aşama " + (x.asama + 1)})),
-      el("p", {text: x.metin}),
-      el("div", {class: "foot"}, el("span", {class: "mood", "data-s": s, text: MOOD[s]}), x.erisim ? el("span", {class: "mono", text: fmtNum(x.erisim) + " kişi gördü"}) : el("span", {text: "Doğrudan mesaj"})));
-    if (x.twist && yeni) li.classList.add("twist");
-    if (!shown.has(key)){ li.classList.add("fresh"); shown.add(key); }
-    feed.append(li);
-  });
+/* ---------------- Canlı gündem ----------------
+   Paylaşımlar tek tek düşer; her kanal kendi biçimiyle görünür, erişim sayacı tırmanır. */
+let shown = new Set(), akisTimers = [], ulasan = [], sayacDeger = 0, sayacRaf = 0;
+const tamSayi = n => Math.round(n).toLocaleString("tr-TR");
+const ulasimHedef = () => ulasan.reduce((a, b) => a + b, 0) * (1 + Math.max(0, state.yayilim - 25) / 50);
+function sayacGit(){
+  const n = $("#ulasim"), hedef = ulasimHedef(), bas = sayacDeger, t0 = performance.now();
+  cancelAnimationFrame(sayacRaf);
+  if (reduceMotion || document.hidden){ sayacDeger = hedef; n.textContent = tamSayi(hedef); return; }
+  const adim = t => { const p = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - p, 3); sayacDeger = bas + (hedef - bas) * e; n.textContent = tamSayi(sayacDeger); if (p < 1) sayacRaf = requestAnimationFrame(adim); };
+  sayacRaf = requestAnimationFrame(adim);
 }
+function akisSifirla(){
+  akisTimers.forEach(clearTimeout); akisTimers = []; ulasan = []; sayacDeger = 0; cancelAnimationFrame(sayacRaf);
+  shown = new Set(); $("#feed").textContent = ""; $("#ulasim").textContent = "0"; $("#yaziyor").hidden = true;
+}
+const goren = x => x.erisim ? fmtNum(x.erisim) + (x.kanal === "İç kanal" ? " çalışan gördü" : " kişi gördü") : "";
+function paylasim(x){
+  const kim = el("span", {class: "p-kim"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal}));
+  const resim = () => el("img", {src: foto(state.scen), alt: ""});
+  const alt = goren(x) ? el("small", {class: "p-alt", text: goren(x)}) : null;
+  const av = el("span", {class: "p-av", "aria-hidden": "true", text: basHarf(x.kaynak)});
+  const tip = {"Haber": "haber", "Basın": "basin", "İç kanal": "ic", "TikTok": "video", "Instagram": "video", "Şikayet sitesi": "sikayet"}[x.kanal] || "metin";
+  const li = el("li", {class: "p p-" + tip});
+  if (tip === "haber") li.append(el("span", {class: "p-res"}, resim(), el("span", {class: "p-kose", text: x.kaynak})), el("p", {text: x.metin}), alt);
+  else if (tip === "video"){ const v = el("span", {class: "p-res"}, resim(), el("span", {class: "p-oynat", "aria-hidden": "true"}), el("p", {text: x.metin})); li.append(v, el("span", {class: "p-satir"}, kim, alt)); }
+  else if (tip === "ic") li.append(kim, el("p", {text: x.metin}), alt);
+  else if (tip === "basin") li.append(el("span", {class: "p-satir"}, av, kim), el("p", {text: x.metin}));
+  else if (tip === "sikayet") li.append(kim, el("span", {class: "p-yildiz", role: "img", "aria-label": "5 üzerinden 1 yıldız"}, el("i", {text: "★"}), document.createTextNode("★★★★")), el("p", {text: x.metin}), alt);
+  else li.append(el("span", {class: "p-satir"}, av, kim), el("p", {text: x.metin}), alt);
+  return li;
+}
+function dussun(x){
+  $("#yaziyor").hidden = true;
+  const li = paylasim(x); if (!reduceMotion) li.classList.add("yeni");
+  ibre.darbe = Math.min(1.4, ibre.darbe + (x.erisim > 1e5 ? 1 : .6));
+  $("#feed").prepend(li); $("#feed").scrollTop = 0;
+  if (x.erisim) ulasan.push(x.erisim);
+  sayacGit(); sesCal(x.kanal === "Basın" ? "mesaj" : "bildirim");
+}
+function renderFeed(){
+  if (step !== "yonet") return;
+  const taze = visibleSignals().filter(x => !shown.has(x.t + x.kaynak));
+  taze.forEach(x => shown.add(x.t + x.kaynak));
+  const siradaki = () => {
+    const x = taze.shift(); if (!x) return;
+    const bekle = () => {
+      if (!$("#flash").hidden){ akisTimers.push(setTimeout(bekle, 350)); return; }
+      const y = $("#yaziyor"); y.hidden = false; y.querySelector("span").textContent = x.kanal === "Basın" ? `${x.kaynak} yazıyor` : `${x.kanal} üzerinde yeni hareket`;
+      akisTimers.push(setTimeout(() => { dussun(x); akisTimers.push(setTimeout(siradaki, reduceMotion ? 200 : 900)); }, reduceMotion ? 200 : 1100));
+    };
+    bekle();
+  };
+  siradaki();
+  if (!taze.length && ulasan.length) sayacGit();
+}
+/* Ses: varsayılan kapalı; açılırsa bildirim ve son dakika tonları */
+let sesAcik = store.get("ses", false), sesCtx = null;
+function sesCal(tur){
+  if (!sesAcik) return;
+  try {
+    sesCtx = sesCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const notalar = {bildirim: [[880, 0, .09], [1318, .08, .14]], mesaj: [[660, 0, .1], [660, .16, .1]], flas: [[196, 0, .5], [185, .28, .6], [196, .75, .9]], kotu: [[220, 0, .25], [165, .18, .45]], iyi: [[523, 0, .14], [784, .12, .3]]}[tur] || [];
+    notalar.forEach(([f, t, s]) => { const o = sesCtx.createOscillator(), g = sesCtx.createGain(), b = sesCtx.currentTime + t; o.type = tur === "flas" ? "triangle" : "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, b); g.gain.exponentialRampToValueAtTime(tur === "flas" ? .16 : .07, b + .015); g.gain.exponentialRampToValueAtTime(.0001, b + s); o.connect(g).connect(sesCtx.destination); o.start(b); o.stop(b + s + .05); });
+  } catch {}
+}
+function sesGoster(){ const b = $("#sesBtn"); b.setAttribute("aria-pressed", String(sesAcik)); b.textContent = sesAcik ? "Ses açık" : "Ses kapalı"; }
 
 function renderGauges(){
   const r = scct();
   $("#riskNum").textContent = r.score;
-  $("#needle").style.transform = `rotate(${-90 + r.score * 1.8}deg)`;
+  $("#gundem").dataset.seviye = r.score >= 75 ? "kriz" : r.score >= 55 ? "gergin" : "sakin";
+  $("#riskKisa").textContent = r.score; ibre.hedef = r.score;
   $("#weather").textContent = weatherOf(r.score)[0];
   [["Guven", state.guven], ["Yayilim", state.yayilim], ["Moral", state.moral]].forEach(([k, v]) => { $("#m" + k).textContent = v; $("#b" + k).style.width = v + "%"; });
   $("#clusterPill").textContent = CLUSTERS[r.kume].ad.toLocaleLowerCase("tr");
@@ -313,6 +382,7 @@ function renderGauges(){
 /* Seçeneklerin sırası her aşamada sabit ama karışık olsun (doğru yol hep ilk sırada olmasın) */
 function sira(i){ const n = state.scen.asamalar[i].op.length; const k = (hash(state.scen.id + i) * n) | 0; return [...Array(n).keys()].map(j => (j + k) % n); }
 
+let asamaIz = "";
 function renderAsama(){
   const s = state.scen, i = state.asama, a = s.asamalar[i];
   const ol = $("#asamaList"); ol.textContent = "";
@@ -321,6 +391,10 @@ function renderAsama(){
     if (j < state.secimler.length) d = x.op[state.secimler[j]].best ? "iyi" : (x.op[state.secimler[j]].e[0] < -10 ? "kotu" : "orta");
     ol.append(el("li", {"data-s": d}, el("b", {text: String(j + 1).padStart(2, "0")}), el("span", {text: x.b})));
   });
+  if (asamaIz !== s.id + i){ asamaIz = s.id + i; const k = $("#karar"); k.classList.remove("gec"); void k.offsetWidth; k.classList.add("gec"); setTimeout(() => k.classList.remove("gec"), 1200); }
+  $("#kFoto").src = foto(s);
+  const m = a.g.filter(x => x[3]).sort((x, y) => (y[0] === "Haber") - (x[0] === "Haber") || y[3] - x[3])[0] || a.g[0];
+  $("#mKaynak").textContent = m[1]; $("#mMetin").textContent = m[2];
   $("#kBaslik").textContent = a.b;
   $("#kDurum").textContent = a.d;
   $("#kSoru").textContent = a.soru;
@@ -332,7 +406,7 @@ function renderAsama(){
   $("#kisayol").textContent = state.cevaplandi ? "Klavye kısayolu: Enter, sonraki adım" : takimMi() ? "Klavye kısayolları: A, B, C seçim · Enter karar" : "Klavye kısayolları: A, B, C seçim";
   sira(i).forEach((oi, pos) => {
     const o = a.op[oi];
-    const b = el("button", {type: "button", class: "secenek"}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
+    const b = el("button", {type: "button", class: "secenek", style: `--s:${pos}`}, el("b", {text: "ABC"[pos]}), el("span", {text: o.m}));
     if (state.cevaplandi){
       b.disabled = true;
       if (o.best) b.dataset.r = "best";
@@ -367,6 +441,9 @@ function sec(oi){
   state.secimler[state.asama] = oi; state.cevaplandi = true; state.secili = -1;
   state.guven = clamp(state.guven + o.e[0]); state.yayilim = clamp(state.yayilim + o.e[1]); state.moral = clamp(state.moral + o.e[2]);
   if (a.k) state.kume = a.k;
+  sesCal(o.best ? "iyi" : "kotu");
+  if (!o.best) ibre.darbe = 1.4;
+  if (!o.best){ document.body.classList.remove("sars"); void document.body.offsetWidth; document.body.classList.add("sars"); }
   renderAll();
   $("#kSonuc").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "nearest"});
 }
@@ -389,7 +466,7 @@ function baslangic(){
 function reset(){
   state.asama = 0; state.secimler = []; state.cevaplandi = false; state.secili = -1; state.bitti = false; toastTemizle(); state.kume = state.scen.kume; state.lastPlan = null;
   baslangic();
-  shown = new Set(); radar.born = new Map();
+  akisSifirla(); radar.born = new Map();
   $("#planOut").hidden = true; $("#stamp").classList.remove("on");
   setStatus("");
   renderAll();
@@ -569,11 +646,12 @@ async function copy(text, btn){
 }
 
 /* ---------------- Kriz masası görseli ---------------- */
+const KOLTUK_X = [20.2, 39.6, 59.4, 79.4];
 function renderMasa(box, edit){
   box.textContent = "";
   const aktif = !edit && sozSahibi();
-  const koltuk = (k, yer) => {
-    const d = el("div", {class: "koltuk " + yer, "data-k": k, "data-aktif": aktif === k ? "1" : "0"});
+  const koltuk = (k, yer, n) => {
+    const d = el("div", {class: "koltuk " + yer, style: `--x:${KOLTUK_X[n]}%`, "data-k": k, "data-aktif": aktif === k ? "1" : "0"});
     const av = el("span", {class: "av-k", "aria-hidden": "true", text: basHarf(isimOf(k) || unvanOf(k))});
     if (edit){
       const u = el("input", {class: "u", type: "text", maxlength: "40", value: unvanOf(k), "aria-label": "Koltuk unvanı"});
@@ -586,12 +664,12 @@ function renderMasa(box, edit){
     }
     return d;
   };
-  UST.forEach(k => box.append(koltuk(k, "ust")));
+  UST.forEach((k, n) => box.append(koltuk(k, "ust", n)));
   const y = el("div", {class: "masa-yuzey"});
-  if (edit) y.append(el("div", {}, el("span", {class: "eyebrow", text: state.scen.baslik}), el("strong", {text: state.scen.kurum}), el("small", {text: "Kriz masası · 8 koltuk"})));
+  if (edit) y.append(el("div", {}, el("strong", {text: state.scen.kurum})));
   else y.append(el("p", {text: (takim.ad ? takim.ad + ", " : "") + state.scen.asamalar[state.asama].b.toLocaleLowerCase("tr") + ": son karar " + kisi(aktif)}));
   box.append(y);
-  ALT.forEach(k => box.append(koltuk(k, "alt")));
+  ALT.forEach((k, n) => box.append(koltuk(k, "alt", n)));
 }
 
 /* ---------------- Son dakika: bildirimler ve flaş haber ---------------- */
@@ -599,7 +677,7 @@ let toastTimers = [];
 function toastTemizle(){ toastTimers.forEach(clearTimeout); toastTimers = []; const t = $("#toasts"); if (t) t.textContent = ""; }
 function toastGoster(x, gecikme){
   toastTimers.push(setTimeout(() => {
-    if (step !== "yonet" || currentTab !== "masa") return;
+    if (step !== "yonet" || currentTab !== "masa" || innerWidth > 800) return;
     const ch = chOf(x.kanal);
     const t = el("div", {class: "toast", style: `--c:${ch.c}`, role: "status"},
       el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
@@ -624,16 +702,12 @@ let flasKapat = null;
 function flasAc(a, x, i, sonra){
   const f = $("#flash");
   $("#flashEyebrow").textContent = `Aşama ${i + 1} · ${state.scen.kurum}`;
-  $("#flashTitle").textContent = a.b === "Yeni gelişme" ? "Yeni gelişme" : a.b;
+  $("#flashTitle").textContent = x ? x.metin : a.b;
   $("#flashText").textContent = a.d;
-  const post = $("#flashPost"); post.textContent = "";
-  if (x){
-    const ch = chOf(x.kanal);
-    post.append(el("div", {class: "row"}, el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}), el("div", {class: "who"}, el("b", {text: x.kaynak}), el("small", {text: x.kanal}))),
-      el("p", {text: x.metin}), x.erisim ? el("small", {text: fmtNum(x.erisim) + " kişi gördü"}) : null);
-  }
+  $("#flashPost").textContent = x ? `${x.kaynak}, ${x.kanal}` + (x.erisim ? ` · ${fmtNum(x.erisim)} kişi gördü` : "") : "";
   $("#flashBtn").textContent = "Devam";
-  f.hidden = false;
+  f.style.setProperty("--foto", `url("${foto(state.scen)}")`);
+  f.hidden = false; sesCal("flas");
   document.body.classList.remove("alarm"); void document.body.offsetWidth; document.body.classList.add("alarm");
   setTimeout(() => $("#flashBtn").focus(), 60);
   flasKapat = () => { f.hidden = true; document.body.classList.remove("alarm"); flasKapat = null; $("#kSecenek button")?.focus({preventScroll: true}); sonra && sonra(); };
@@ -698,7 +772,7 @@ $("#nextBtn").onclick = ilerle;
 $("#kilitBtn").onclick = () => { if (state.secili >= 0) sec(state.secili); };
 $("#flashBtn").onclick = () => flasKapat && flasKapat();
 $("#flash").addEventListener("click", e => { if (e.target.id === "flash" && flasKapat) flasKapat(); });
-$("#masaBasla").onclick = () => { takim.ad = $("#takimAd").value.trim(); saveTakim(); masaKurulumu(); };
+$("#masaBasla").onclick = () => { takim.ad = $("#takimAd").value.trim(); saveTakim(); goStep("yonet"); setTimeout(() => haberVer(0), 700); };
 $("#takimAd").oninput = e => { takim.ad = e.target.value.trim(); saveTakim(); };
 function modSec(m){
   state.mod = m; store.set("mod", m);
@@ -715,7 +789,7 @@ $("#dosya").addEventListener("click", e => { if (e.target.id === "dosya") $("#do
 $("#dBasla").onclick = () => { $("#dosya").close(); startScen(acikDosya.id); };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && flasKapat){ flasKapat(); return; }
-  if (currentTab !== "masa" || step !== "yonet" || !$("#flash").hidden || !$("#setup").hidden) return;
+  if (currentTab !== "masa" || step !== "yonet" || !$("#flash").hidden) return;
   const tgt = e.target instanceof Element ? e.target : document.body;
   if (tgt.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLocaleLowerCase("tr");
@@ -727,7 +801,10 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------------- Bağlantılar ---------------- */
-$("#resetBtn").onclick = reset;
+$("#resetBtn").onclick = () => { reset(); window.scrollTo({top: 0}); haberVer(0); };
+$("#sesBtn").onclick = () => { sesAcik = !sesAcik; store.set("ses", sesAcik); sesGoster(); sesCal("bildirim"); };
+sesGoster();
+$("#analizD").addEventListener("toggle", () => { sizeRadar(); drawRadar(performance.now()); });
 $("#rep").onchange = () => { if (!state.secimler.length) baslangic(); renderGauges(); }; $("#hist").onchange = () => { if (!state.secimler.length) baslangic(); renderGauges(); };
 document.querySelectorAll("#draftToggle button").forEach(b => b.onclick = () => { state.view = b.dataset.v; renderStatement(); });
 $("#approve").addEventListener("change", updateApprove);

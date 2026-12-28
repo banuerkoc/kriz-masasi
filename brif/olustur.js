@@ -24,7 +24,7 @@ h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;margin:0;letter-sp
 .sayfa{width:210mm;height:297mm;padding:13mm 16mm 11mm;display:flex;flex-direction:column;gap:4.2mm;page-break-after:always;position:relative;overflow:hidden}
 .sayfa:last-child{page-break-after:auto}
 .ust{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#6b6560;padding-bottom:3mm;border-bottom:1px solid #e9e6e2}
-.ust b{color:#1f4d55}
+.ust b{color:#b00d22}
 .baslik{display:grid;gap:2.5mm}
 .baslik h1{font-size:25pt;font-weight:800}
 .kurum{font-size:11.5pt}
@@ -36,11 +36,11 @@ h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;margin:0;letter-sp
 .ozet small{display:block;font-size:7.5pt;text-transform:uppercase;letter-spacing:.08em;color:#6b6560;font-weight:700}
 .ozet strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:11pt}
 h2{font-size:12pt;font-weight:800;display:flex;align-items:center;gap:2.5mm}
-h2::before{content:"";width:3mm;height:3mm;border-radius:1mm;background:#2c6670}
+h2::before{content:"";width:3mm;height:3mm;border-radius:1mm;background:#d3122b}
 .blok{display:grid;gap:2.5mm}
 .blok p{margin:0}
-.ilk{background:#eaf2f3;border-left:1.2mm solid #2c6670;border-radius:0 3mm 3mm 0;padding:3.5mm 4.5mm;font-size:10.5pt}
-.ilk small{display:block;font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.12em;color:#1f4d55;font-weight:700;margin-bottom:1mm}
+.ilk{background:#fdeef0;border-left:1.2mm solid #d3122b;border-radius:0 3mm 3mm 0;padding:3.5mm 4.5mm;font-size:10.5pt}
+.ilk small{display:block;font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.12em;color:#b00d22;font-weight:700;margin-bottom:1mm}
 .paylasimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
 .paylasim{border:1px solid #e9e6e2;border-radius:3mm;padding:3mm 3.5mm;display:grid;gap:1.5mm;align-content:start}
 .paylasim .kim{display:flex;align-items:center;gap:2mm;font-size:8.5pt}
@@ -60,14 +60,14 @@ td:first-child{font-weight:700;width:38%}
 .koltuk small{font-size:6.8pt;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#6b6560;line-height:1.3}
 .koltuk p{margin:0;font-size:8pt;line-height:1.35}
 .koltuk .ad{border-bottom:1px dashed #cfc8c0;height:4mm;margin-top:.5mm}
-.koltuk.uzm{border-color:#2c6670;background:#eaf2f3}
-.koltuk.uzm small{color:#1f4d55}
+.koltuk.uzm{border-color:#d3122b;background:#fdeef0}
+.koltuk.uzm small{color:#b00d22}
 .mevzuat{display:grid;gap:1.6mm;margin:0;padding:0;list-style:none}
 .mevzuat li{display:grid;grid-template-columns:32mm 1fr;gap:3mm;font-size:9pt;line-height:1.45}
 .mevzuat b{font-family:"Plus Jakarta Sans",sans-serif;font-size:9pt}
 .sorular{margin:0;padding:0;list-style:none;display:grid;gap:1.6mm;counter-reset:s}
 .sorular li{counter-increment:s;display:grid;grid-template-columns:7mm 1fr;gap:1mm 2mm;font-size:9.6pt;line-height:1.4}
-.sorular li::before{content:counter(s,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-weight:700;color:#2c6670;font-size:8.5pt;padding-top:.4mm}
+.sorular li::before{content:counter(s,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-weight:700;color:#d3122b;font-size:8.5pt;padding-top:.4mm}
 .sorular .cizgi{grid-column:2;height:3.5mm;border-bottom:1px solid #e9e6e2}
 .alt{margin-top:auto;display:flex;justify-content:space-between;gap:6mm;font-size:7.5pt;color:#6b6560;border-top:1px solid #e9e6e2;padding-top:2.5mm}
 .not{background:#f3f1ee;border-radius:3mm;padding:3mm 4mm;font-size:8.8pt;color:#2d2a27}
