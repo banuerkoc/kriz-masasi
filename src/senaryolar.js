@@ -9,7 +9,7 @@
 const SCENARIOS = [
 {
   id: "is-kazasi", uzman: "İSG Uzmanı", soz: ["uzm", "ilt", "huk", "ik", "gm"], baslik: "Fabrikada patlama", ikon: "fabrika",
-  kurum: "Valyria Döküm Sanayi A.Ş.", ilham: "Buz ve Ateşin Şarkısı'ndaki Valyria çeliğinden: ustalığıyla övünen ama bir felakette sırrını kaybeden bir medeniyet.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
+  kurum: "Valyria Döküm Sanayi A.Ş.", ilham: "Buz ve Ateşin Şarkısı, George R. R. Martin (Valyria çeliği)", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
   ozet: "Gece vardiyasında ergitme ocağında küçük bir patlama oldu; iki çalışan yaralandı. Olay anının videosu WhatsApp gruplarından sosyal medyaya düştü.",
   kume: "kaza",
   asamalar: [
@@ -80,7 +80,7 @@ const SCENARIOS = [
 },
 {
   id: "ai-asistan", uzman: "Yapay Zeka Ürün Sorumlusu", soz: ["dij", "huk", "uzm", "mus", "gm"], baslik: "Yapay zeka asistanı yanlış konuştu", ikon: "robot",
-  kurum: "Gringot Dijital Bank", ilham: "Harry Potter'daki Gringotts'tan: bütün işi güven üzerine kurulu bir banka.", sektor: "Dijital banka · 1,8 milyon müşteri",
+  kurum: "Gringot Dijital Bank", ilham: "Harry Potter, J. K. Rowling (Gringotts Bankası)", sektor: "Dijital banka · 1,8 milyon müşteri",
   ozet: "Bankanın yapay zeka asistanı bazı müşterilere \"yüzde sıfır faizli kredi\" sözü verdi ve birine alaycı bir yanıt yazdı. Ekran görüntüleri yayılıyor.",
   kume: "kaza",
   asamalar: [
@@ -151,7 +151,7 @@ const SCENARIOS = [
 },
 {
   id: "deepfake", uzman: "Yatırımcı İlişkileri Direktörü", soz: ["dij", "uzm", "ik", "ilt", "gm"], baslik: "CEO'nun sahte videosu", ikon: "video",
-  kurum: "Okyanusya Enerji A.Ş.", ilham: "Bin Dokuz Yüz Seksen Dört'teki Okyanusya'dan: gerçeğin yeniden yazıldığı bir dünya.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
+  kurum: "Okyanusya Enerji A.Ş.", ilham: "Bin Dokuz Yüz Seksen Dört, George Orwell (Okyanusya)", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
   ozet: "Genel müdürün \"İzmir santralini kapatıyor, 1.200 kişiyi çıkarıyoruz\" dediği bir video yayıldı. Video yapay zeka ile üretilmiş, ama çok gerçekçi.",
   kume: "kurban",
   asamalar: [
@@ -222,7 +222,7 @@ const SCENARIOS = [
 },
 {
   id: "gida", uzman: "Kalite Güvence Müdürü", soz: ["ilt", "uzm", "gm", "huk", "ops"], baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
-  kurum: "Panem Süt ve Gıda A.Ş.", ilham: "Açlık Oyunları'ndaki Panem'den: imaj yönetiminin hayatta kalmak demek olduğu bir ülke.", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
+  kurum: "Panem Süt ve Gıda A.Ş.", ilham: "Açlık Oyunları, Suzanne Collins (Panem)", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
   ozet: "Bir ilkokulda 23 öğrenci, okul öğle yemeğinin ardından hastaneye kaldırıldı. Veliler, öğrencilere dağıtılan ayranlardan şüpheleniyor.",
   kume: "kaza",
   asamalar: [
@@ -293,7 +293,7 @@ const SCENARIOS = [
 },
 {
   id: "siber", uzman: "Bilgi Güvenliği Direktörü", soz: ["uzm", "dij", "huk", "ops", "gm"], baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
-  kurum: "Fogg Ekspres Kargo", ilham: "Seksen Günde Devri Alem'deki Phileas Fogg'dan: verdiği sözü saati saatine tutan bir yolcu.", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
+  kurum: "Fogg Ekspres Kargo", ilham: "Seksen Günde Devri Alem, Jules Verne (Phileas Fogg)", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
   ozet: "Yılın en yoğun alışveriş haftasında şirketin bütün sistemleri fidye yazılımıyla kilitlendi. Kargolar depolarda bekliyor, takip ekranı çalışmıyor.",
   kume: "kurban",
   asamalar: [
@@ -364,7 +364,7 @@ const SCENARIOS = [
 },
 {
   id: "influencer", uzman: "Marka Direktörü", soz: ["dij", "ilt", "huk", "ik", "gm"], baslik: "Kampanya yüzü skandalı", ikon: "megafon",
-  kurum: "Runway Moda Evi", ilham: "Şeytan Marka Giyer'deki Runway dergisinden: markanın yüzünün her şey olduğu bir dünya.", sektor: "Hazır giyim markası · 85 mağaza",
+  kurum: "Runway Moda Evi", ilham: "Şeytan Marka Giyer, Lauren Weisberger (Runway dergisi)", sektor: "Hazır giyim markası · 85 mağaza",
   ozet: "Yeni sezon kampanyasının yüzü olan ünlü influencer'ın yıllar önceki ayrımcı paylaşımları, kampanyanın yayına girdiği gün yeniden gündeme geldi.",
   kume: "kaza",
   asamalar: [

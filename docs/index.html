@@ -505,7 +505,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em}
 .btn.big{border-radius:14px;padding:14px 22px}
 .btn.violet{background:var(--ink);color:#fff}
 .btn.violet:hover{filter:none;background:#000}
-.btn.ghost{border:1px solid var(--line);background:var(--surface)}
+.btn.ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .tabs a[aria-current="page"]{background:var(--ink)}
 .card,.vaka,.pcard,.karne,.planbox,.blk{box-shadow:var(--sh-1)}
 .badge b{background:var(--ink)}
@@ -665,27 +665,27 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
-      <span class="badge"><b>KRİZ MASASI</b>Canlı ders · Halkla İlişkiler ve Reklamcılık</span>
-      <h2 id="openTitle"><span class="w">Bir</span> <span class="w">kriz,</span> <span class="w hl">beş</span> <span class="w red">karar.</span></h2>
-      <p class="lead">Kurgusal bir kurumsal kriz beş aşamada ele alınıyor. Her aşamada gündeme yeni paylaşımlar düşüyor, kriz masası üç seçenekten birini seçiyor ve kararın etkisi paydaş güveni, gündemdeki yayılım ve çalışan morali üzerinden izleniyor. Süreç, bir kriz karnesi ve onaya hazır bir iletişim planıyla tamamlanıyor.</p>
+      <span class="badge"><b>KRİZ MASASI</b>Konuk dersi · Halkla İlişkiler ve Reklamcılık</span>
+      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w red">iletişimi</span> <span class="w">simülasyonu</span></h2>
+      <p class="lead">Kriz Masası, halkla ilişkiler ve reklamcılık öğrencileri için hazırlanmış bir vaka uygulamasıdır. Katılımcılar altı kurumsal krizden birini kurum adına yönetir, aldıkları kararların paydaş güvenine, kamuoyundaki yayılıma ve çalışan moraline etkisini aşama aşama görür.</p>
       <div class="ctas">
         <a class="btn violet big" href="#masa" id="startCta">Senaryolar</a>
         <a class="btn ghost big" href="#promptlar">Prompt kütüphanesi</a>
       </div>
       <div class="facts">
         <div><b>6</b><span>kriz senaryosu</span></div>
-        <div><b>12</b><span>hazır prompt</span></div>
-        <div><b>30</b><span>karar anı</span></div>
-        <div><b>10</b><span>gerçek kriz vakası</span></div>
+        <div><b>30</b><span>karar aşaması</span></div>
+        <div><b>10</b><span>gerçek vaka</span></div>
+        <div><b>12</b><span>prompt şablonu</span></div>
       </div>
     </div>
     <aside class="countdown">
-      <span class="eyebrow">Simülasyonun işleyişi</span>
+      <span class="eyebrow">Uygulama akışı</span>
       <ol class="nasil">
-        <li><b>Oyun biçimi.</b> Simülasyon bireysel ya da takım halinde oynanabiliyor. Takım oyununda kriz masası kuruluyor ve her koltuğa bir katılımcının adı yazılıyor.</li>
-        <li><b>Senaryo.</b> Farklı sektörlerden altı kurgusal kriz arasından biri seçiliyor.</li>
-        <li><b>Karar aşamaları.</b> Her aşamada yeni bir gelişme ve üç seçenek bulunuyor. Beklenmedik gelişmeler son dakika bildirimiyle ekrana geliyor.</li>
-        <li><b>Değerlendirme.</b> Kriz karnesi her kararı en etkili seçenekle karşılaştırıyor; ardından onaya hazır iletişim planı geliyor.</li>
+        <li><b>Hazırlık.</b> İki sayfalık brif kurumu, paydaşları ve ilgili mevzuatı tanıtır.</li>
+        <li><b>Kriz yönetimi.</b> Kriz beş aşamada ilerler. Her aşamada yeni gelişmeler ve üç iletişim seçeneği yer alır.</li>
+        <li><b>Değerlendirme.</b> Kriz karnesi, alınan kararları önerilen yaklaşımla karşılaştırır.</li>
+        <li><b>İletişim planı.</b> İlk açıklama, olası basın soruları ve kanal planı tek belgede toplanır.</li>
       </ol>
       <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Banu Erkoç · İKÇÜ Halkla İlişkiler ve Reklamcılık konuk dersi</p>
     </aside>
@@ -712,24 +712,24 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 
   <div class="step" id="st-secim">
     <div class="stephead">
-      <h2>Hangi krizi yöneteceğiz?</h2>
-      <p>Önce oyun biçimi, ardından senaryo seçiliyor. Her aşamada gündeme yeni gelişmeler düşüyor ve kararı kriz masası veriyor.</p>
+      <h2>Senaryo seçimi</h2>
+      <p>Uygulama bireysel ya da takım halinde yürütülebilir. Senaryolardaki kurumlar ve olaylar kurgusaldır.</p>
     </div>
     <div class="modlar" role="radiogroup" aria-label="Oyun biçimi">
       <button type="button" class="mod" role="radio" data-mod="bireysel" aria-checked="true">
         <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-        <span class="mod-t"><b>Bireysel</b><span>Tek kişi ya da projeksiyon başındaki bütün sınıf için. Kararlar tek elden veriliyor.</span></span>
+        <span class="mod-t"><b>Bireysel</b><span>Bütün kararları tek kişi alır. Projeksiyon eşliğinde sınıfça da uygulanabilir.</span></span>
       </button>
       <button type="button" class="mod" role="radio" data-mod="takim" aria-checked="false">
         <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M12.5 15.4c1-.3 2.2-.4 3.5-.4 3 0 5.2 2 6 5"/></svg></span>
-        <span class="mod-t"><b>Takım</b><span>Sınıf içi grup çalışması için. Kriz masası kuruluyor, koltuklara ekip üyelerinin adları yazılıyor ve her aşamada karar sahibi değişiyor.</span></span>
+        <span class="mod-t"><b>Takım</b><span>Sekiz kişiye kadar gruplar için. Katılımcılar kriz masasındaki unvanları paylaşır, her aşamada son kararı farklı bir unvan verir.</span></span>
       </button>
     </div>
     <div class="choices" id="scenList" role="list"></div>
     <div class="brifler">
       <div class="brif-t">
         <span class="eyebrow">Hazırlık brifleri</span>
-        <p>Her senaryo için, simülasyondan önce okunmak üzere hazırlanmış iki sayfalık brif. Brifler kurumu, krizin başladığı anı, paydaşları ve ilgili mevzuatı tanıtıyor; sonraki gelişmeleri ve seçenekleri içermiyor.</p>
+        <p>Kurum profili, olayın ilk bilgileri, paydaşlar, ilgili mevzuat ve hazırlık soruları. Senaryonun sonraki aşamaları briflerde yer almaz.</p>
       </div>
       <ul id="brifList"></ul>
     </div>
@@ -1087,7 +1087,7 @@ const PROMPTS = [
 const SCENARIOS = [
 {
   id: "is-kazasi", uzman: "İSG Uzmanı", soz: ["uzm", "ilt", "huk", "ik", "gm"], baslik: "Fabrikada patlama", ikon: "fabrika",
-  kurum: "Valyria Döküm Sanayi A.Ş.", ilham: "Buz ve Ateşin Şarkısı'ndaki Valyria çeliğinden: ustalığıyla övünen ama bir felakette sırrını kaybeden bir medeniyet.", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
+  kurum: "Valyria Döküm Sanayi A.Ş.", ilham: "Buz ve Ateşin Şarkısı, George R. R. Martin (Valyria çeliği)", sektor: "Metal döküm · Kemalpaşa OSB · 640 çalışan",
   ozet: "Gece vardiyasında ergitme ocağında küçük bir patlama oldu; iki çalışan yaralandı. Olay anının videosu WhatsApp gruplarından sosyal medyaya düştü.",
   kume: "kaza",
   asamalar: [
@@ -1158,7 +1158,7 @@ const SCENARIOS = [
 },
 {
   id: "ai-asistan", uzman: "Yapay Zeka Ürün Sorumlusu", soz: ["dij", "huk", "uzm", "mus", "gm"], baslik: "Yapay zeka asistanı yanlış konuştu", ikon: "robot",
-  kurum: "Gringot Dijital Bank", ilham: "Harry Potter'daki Gringotts'tan: bütün işi güven üzerine kurulu bir banka.", sektor: "Dijital banka · 1,8 milyon müşteri",
+  kurum: "Gringot Dijital Bank", ilham: "Harry Potter, J. K. Rowling (Gringotts Bankası)", sektor: "Dijital banka · 1,8 milyon müşteri",
   ozet: "Bankanın yapay zeka asistanı bazı müşterilere \"yüzde sıfır faizli kredi\" sözü verdi ve birine alaycı bir yanıt yazdı. Ekran görüntüleri yayılıyor.",
   kume: "kaza",
   asamalar: [
@@ -1229,7 +1229,7 @@ const SCENARIOS = [
 },
 {
   id: "deepfake", uzman: "Yatırımcı İlişkileri Direktörü", soz: ["dij", "uzm", "ik", "ilt", "gm"], baslik: "CEO'nun sahte videosu", ikon: "video",
-  kurum: "Okyanusya Enerji A.Ş.", ilham: "Bin Dokuz Yüz Seksen Dört'teki Okyanusya'dan: gerçeğin yeniden yazıldığı bir dünya.", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
+  kurum: "Okyanusya Enerji A.Ş.", ilham: "Bin Dokuz Yüz Seksen Dört, George Orwell (Okyanusya)", sektor: "Borsada işlem gören enerji şirketi · 2.300 çalışan",
   ozet: "Genel müdürün \"İzmir santralini kapatıyor, 1.200 kişiyi çıkarıyoruz\" dediği bir video yayıldı. Video yapay zeka ile üretilmiş, ama çok gerçekçi.",
   kume: "kurban",
   asamalar: [
@@ -1300,7 +1300,7 @@ const SCENARIOS = [
 },
 {
   id: "gida", uzman: "Kalite Güvence Müdürü", soz: ["ilt", "uzm", "gm", "huk", "ops"], baslik: "Okulda gıda zehirlenmesi şüphesi", ikon: "sut",
-  kurum: "Panem Süt ve Gıda A.Ş.", ilham: "Açlık Oyunları'ndaki Panem'den: imaj yönetiminin hayatta kalmak demek olduğu bir ülke.", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
+  kurum: "Panem Süt ve Gıda A.Ş.", ilham: "Açlık Oyunları, Suzanne Collins (Panem)", sektor: "Süt ürünleri üreticisi · okullara ayran tedarikçisi",
   ozet: "Bir ilkokulda 23 öğrenci, okul öğle yemeğinin ardından hastaneye kaldırıldı. Veliler, öğrencilere dağıtılan ayranlardan şüpheleniyor.",
   kume: "kaza",
   asamalar: [
@@ -1371,7 +1371,7 @@ const SCENARIOS = [
 },
 {
   id: "siber", uzman: "Bilgi Güvenliği Direktörü", soz: ["uzm", "dij", "huk", "ops", "gm"], baslik: "Efsane Cuma'da fidye saldırısı", ikon: "kilit",
-  kurum: "Fogg Ekspres Kargo", ilham: "Seksen Günde Devri Alem'deki Phileas Fogg'dan: verdiği sözü saati saatine tutan bir yolcu.", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
+  kurum: "Fogg Ekspres Kargo", ilham: "Seksen Günde Devri Alem, Jules Verne (Phileas Fogg)", sektor: "Kargo ve lojistik · günde 400 bin gönderi",
   ozet: "Yılın en yoğun alışveriş haftasında şirketin bütün sistemleri fidye yazılımıyla kilitlendi. Kargolar depolarda bekliyor, takip ekranı çalışmıyor.",
   kume: "kurban",
   asamalar: [
@@ -1442,7 +1442,7 @@ const SCENARIOS = [
 },
 {
   id: "influencer", uzman: "Marka Direktörü", soz: ["dij", "ilt", "huk", "ik", "gm"], baslik: "Kampanya yüzü skandalı", ikon: "megafon",
-  kurum: "Runway Moda Evi", ilham: "Şeytan Marka Giyer'deki Runway dergisinden: markanın yüzünün her şey olduğu bir dünya.", sektor: "Hazır giyim markası · 85 mağaza",
+  kurum: "Runway Moda Evi", ilham: "Şeytan Marka Giyer, Lauren Weisberger (Runway dergisi)", sektor: "Hazır giyim markası · 85 mağaza",
   ozet: "Yeni sezon kampanyasının yüzü olan ünlü influencer'ın yıllar önceki ayrımcı paylaşımları, kampanyanın yayına girdiği gün yeniden gündeme geldi.",
   kume: "kaza",
   asamalar: [
@@ -1807,7 +1807,7 @@ function renderScenList(){
     const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
     const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
     b.append(ic, el("h3", {text: s.baslik}), el("div", {}, el("div", {class: "kurum-ad", text: s.kurum}), el("div", {class: "meta", text: s.sektor})),
-      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: s.ilham}),
+      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: "Kurum adının kaynağı: " + s.ilham}),
       el("span", {class: "go", text: takimMi() ? "5 karar aşaması · Kriz masası" : "5 karar aşaması"}));
     b.onclick = () => startScen(s.id);
     box.append(b);

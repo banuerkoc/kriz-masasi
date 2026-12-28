@@ -180,7 +180,7 @@ function renderScenList(){
     const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
     const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
     b.append(ic, el("h3", {text: s.baslik}), el("div", {}, el("div", {class: "kurum-ad", text: s.kurum}), el("div", {class: "meta", text: s.sektor})),
-      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: s.ilham}),
+      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: "Kurum adının kaynağı: " + s.ilham}),
       el("span", {class: "go", text: takimMi() ? "5 karar aşaması · Kriz masası" : "5 karar aşaması"}));
     b.onclick = () => startScen(s.id);
     box.append(b);
