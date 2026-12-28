@@ -32,7 +32,7 @@ const GERCEK = [
     scct: "kaza",
     kaynaklar: [
       {ad: "NBC News", url: "https://www.nbcnews.com/business/business-news/cracker-barrel-logo-rcna227389"},
-      {ad: "Atlanta Journal-Constitution", url: "https://www.ajc.com/news/2025/08/cracker-barrel-relents-says-its-old-logo-will-return"}
+      {ad: "CBS News", url: "https://www.cbsnews.com/news/cracker-barrel-to-return-old-logo-after-backlash"}
     ]},
   { id: "astronomer-kisscam-2025", marka: "Astronomer", ulke: "Dünya", yer: "ABD", tarih: "Temmuz 2025", kategori: "Yönetici skandalı",
     ozet: "Bir Coldplay konserinde \"öpücük kamerası\" görüntüsünde, veri şirketi Astronomer'ın CEO'su ile insan kaynakları yöneticisinin sarılırken görüldüğü video viral oldu. Görüntü ve bu süreçte yayılan sahte bir \"CEO özrü\", şirketi bir anda dünya gündemine taşıdı.",

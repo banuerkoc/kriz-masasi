@@ -379,8 +379,9 @@ function renderGauges(){
   $("#stratText").textContent = STRATS[r.eff].metin;
 }
 
-/* Seçeneklerin sırası her aşamada sabit ama karışık olsun (doğru yol hep ilk sırada olmasın) */
-function sira(i){ const n = state.scen.asamalar[i].op.length; const k = (hash(state.scen.id + i) * n) | 0; return [...Array(n).keys()].map(j => (j + k) % n); }
+/* Doğru seçeneğin yeri: her harf altı senaryoda toplam 10 kez, art arda en fazla iki kez */
+const DOGRU_YER = ["BACCB", "CABAC", "ACBBA", "CBACB", "BCAAC", "ABCBA"];
+function sira(i){ const op = state.scen.asamalar[i].op, n = op.length, best = op.findIndex(o => o.best); const yer = "ABC".indexOf(DOGRU_YER[SCENARIOS.indexOf(state.scen) % 6][i % 5]); return [...Array(n).keys()].map(p => (p - yer + best + n) % n); }
 
 let asamaIz = "";
 function renderAsama(){

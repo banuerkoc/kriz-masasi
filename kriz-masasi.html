@@ -1731,7 +1731,7 @@ const GERCEK = [
     scct: "kaza",
     kaynaklar: [
       {ad: "NBC News", url: "https://www.nbcnews.com/business/business-news/cracker-barrel-logo-rcna227389"},
-      {ad: "Atlanta Journal-Constitution", url: "https://www.ajc.com/news/2025/08/cracker-barrel-relents-says-its-old-logo-will-return"}
+      {ad: "CBS News", url: "https://www.cbsnews.com/news/cracker-barrel-to-return-old-logo-after-backlash"}
     ]},
   { id: "astronomer-kisscam-2025", marka: "Astronomer", ulke: "Dünya", yer: "ABD", tarih: "Temmuz 2025", kategori: "Yönetici skandalı",
     ozet: "Bir Coldplay konserinde \"öpücük kamerası\" görüntüsünde, veri şirketi Astronomer'ın CEO'su ile insan kaynakları yöneticisinin sarılırken görüldüğü video viral oldu. Görüntü ve bu süreçte yayılan sahte bir \"CEO özrü\", şirketi bir anda dünya gündemine taşıdı.",
@@ -2191,8 +2191,9 @@ function renderGauges(){
   $("#stratText").textContent = STRATS[r.eff].metin;
 }
 
-/* Seçeneklerin sırası her aşamada sabit ama karışık olsun (doğru yol hep ilk sırada olmasın) */
-function sira(i){ const n = state.scen.asamalar[i].op.length; const k = (hash(state.scen.id + i) * n) | 0; return [...Array(n).keys()].map(j => (j + k) % n); }
+/* Doğru seçeneğin yeri: her harf altı senaryoda toplam 10 kez, art arda en fazla iki kez */
+const DOGRU_YER = ["BACCB", "CABAC", "ACBBA", "CBACB", "BCAAC", "ABCBA"];
+function sira(i){ const op = state.scen.asamalar[i].op, n = op.length, best = op.findIndex(o => o.best); const yer = "ABC".indexOf(DOGRU_YER[SCENARIOS.indexOf(state.scen) % 6][i % 5]); return [...Array(n).keys()].map(p => (p - yer + best + n) % n); }
 
 let asamaIz = "";
 function renderAsama(){
