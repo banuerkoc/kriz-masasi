@@ -1,11 +1,11 @@
 <meta charset="utf-8">
 <title>Kriz Masası</title>
+<meta name="claude:search" content="Kriz iletişimi simülasyonu. Ahşap bir toplantı masasındaki altı vaka dosyasından biri açılır, kriz bireysel ya da takım halinde beş aşamada yönetilir. Kriz karnesi, iletişim planı, gerçek kriz vakaları, prompt kütüphanesi ve rehber içerir.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: beyaz bir yayın stüdyosu. Açılışta kendi kendine yayılan bir paylaşım ağı ve derse geri sayım; altında koyu sahnede dönen kriz radarı, solda senaryo kartları, sağda kriz ibresi; en altta akan gündem ve mühürle onaylanan plan. Tek, açık bir tema: beyaz zemin, bol boşluk. Renkler iki logodan: İKÇÜ kırmızısı, DEOSGB sarısı ve grisi. */
 :root{
   --bg:#ffffff; --surface:#ffffff; --ink:#26221f; --muted:#6f6862; --line:#ebe6e0; --soft:#f6f3ef;
   --sun:#ffc914; --coral:#e8412c; --teal:#119c86; --violet:#b3122e; --pink:#ff8a1f; --tang:#f29a1a; --blue:#2f6fde;
@@ -39,52 +39,6 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tabs a{text-decoration:none;color:var(--muted);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
 .tabs a[aria-current="page"]{background:var(--violet);color:#fff}
 .tabs a:hover:not([aria-current="page"]){color:var(--ink);background:var(--surface)}
-
-/* ---------- Açılış ---------- */
-.opening{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg)}
-#net{position:absolute;inset:0;width:100%;height:100%;display:block}
-.opening .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding-block:clamp(36px,6vw,80px) clamp(32px,5vw,64px);align-items:center}
-@media (max-width:900px){.opening .wrap{grid-template-columns:minmax(0,1fr)}}
-.opening .copy{display:grid;gap:18px;justify-items:start}
-.badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(38,34,31,.06)}
-.badge b{background:var(--violet);color:#fff;border-radius:999px;padding:3px 10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
-.opening h2{font-size:clamp(38px,6.6vw,86px);font-weight:900;letter-spacing:-.045em;line-height:.98}
-.opening h2 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,1,.3,1) both}
-.opening h2 .w:nth-child(2){animation-delay:.08s}.opening h2 .w:nth-child(3){animation-delay:.16s}.opening h2 .w:nth-child(4){animation-delay:.24s}.opening h2 .w:nth-child(5){animation-delay:.32s}.opening h2 .w:nth-child(6){animation-delay:.4s}.opening h2 .w:nth-child(7){animation-delay:.48s}
-@keyframes rise{from{transform:translateY(.4em);opacity:0}to{transform:none;opacity:1}}
-.opening h2 .hl{background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 .06em}
-.opening h2 .red{color:var(--violet)}
-.opening .lead{margin:0;font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:600px}
-.ctas{display:flex;gap:10px;flex-wrap:wrap}
-.btn.big{padding:14px 22px;font-size:15.5px}
-.facts{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:6px}
-.facts div{display:grid}
-.facts b{font-family:var(--f-display);font-size:28px;font-weight:900;line-height:1}
-.facts span{font-size:13px;color:var(--muted);font-weight:500}
-.countdown{justify-self:end;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px 22px;display:grid;gap:12px;box-shadow:0 20px 50px rgba(38,34,31,.10);min-width:0;max-width:440px;width:100%}
-@media (max-width:900px){.countdown{justify-self:start}}
-.countdown .eyebrow{color:var(--violet)}
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cd div{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center}
-.cd b{display:block;font-family:var(--f-mono);font-weight:700;font-size:clamp(24px,3vw,34px);font-variant-numeric:tabular-nums;line-height:1.1}
-.cd span{font-size:11.5px;color:var(--muted);font-weight:600}
-.countdown p{margin:0;font-size:14px;color:var(--muted)}
-.countdown .where{display:flex;gap:8px;flex-wrap:wrap}
-.countdown .where span{font-size:12.5px;font-weight:600;background:var(--soft);border-radius:8px;padding:4px 9px}
-@media (prefers-reduced-motion:reduce){.opening h2 .w{animation:none}}
-
-.ticker{background:var(--surface);color:var(--ink);border-block:1px solid var(--line);overflow:hidden;display:flex;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-.ticker .live{flex:none;background:var(--coral);color:#fff;font-family:var(--f-mono);font-weight:700;font-size:12px;letter-spacing:.1em;padding:9px 14px;display:flex;align-items:center;gap:8px;padding-left:max(14px,env(safe-area-inset-left,0px))}
-.ticker .live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.ticker .track{flex:1;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ticker .run{display:inline-block;padding-left:100%;animation:run 60s linear infinite;font-size:13.5px;font-weight:500}
-.ticker .run span{margin-right:42px}
-.ticker .run b{color:var(--violet);font-family:var(--f-mono);margin-right:8px}
-@keyframes run{to{transform:translateX(-100%)}}
-.ticker .ai{flex:none;font-family:var(--f-mono);font-size:12px;padding:9px 14px;display:flex;gap:8px;align-items:center;padding-right:max(14px,env(safe-area-inset-right,0px))}
-.ticker .ai i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
-.ticker .ai[data-on="1"] i{background:var(--teal);box-shadow:0 0 0 4px rgba(17,156,134,.25)}
 
 main{padding-block:28px 56px}
 section[data-view]{display:grid;gap:22px}
@@ -526,20 +480,6 @@ body:not(.takim) .takim-only{display:none!important}
 .mod-t b{font-family:var(--f-display);font-size:18px;font-weight:800}
 .mod-t span{font-size:14px;color:var(--muted);line-height:1.45}
 
-/* Senaryo kartları */
-.choice{background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);min-height:0;padding:22px;gap:12px;border-radius:20px}
-.choice:hover{box-shadow:var(--sh-2);border-color:#dcd7d1}
-.choice::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--cc)}
-.choice .ic{background:var(--c);width:46px;height:46px;border-radius:14px}
-.choice .ic svg{width:24px;height:24px}
-.choice .kurum-ad{font-weight:700;font-size:14px;color:var(--ink)}
-.choice .meta{font-size:12.5px;color:var(--muted)}
-.choice .ilham{font-size:13px;color:var(--muted);font-style:italic;border-top:1px solid var(--line);padding-top:10px;margin:0}
-.choice .go{color:var(--ink);display:flex;justify-content:space-between;align-items:center}
-.choice .go::after{content:"→";font-size:18px;transition:transform .15s}
-.choice:hover .go::after{transform:translateX(4px)}
-.bar-t .ilham{font-size:13.5px;font-style:italic}
-
 /* Kriz masası */
 .takimad{display:grid;gap:6px;justify-items:center;width:100%;max-width:420px;justify-self:center}
 .takimad label{font-size:13px;font-weight:700;color:var(--muted)}
@@ -625,25 +565,12 @@ body:not(.takim) .takim-only{display:none!important}
 body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;box-shadow:inset 0 0 0 6px var(--coral),inset 0 0 120px rgba(232,65,44,.35);animation:alarm 1.2s ease-out forwards}
 @keyframes alarm{0%,40%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.toast,.flash,.flash-in,.sonuc,.masa-yuzey .soz-ok i,.ksahip::before{animation:none}body.alarm::after{animation:none;opacity:0}}
-.brifler{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px 28px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--sh-1)}
-@media (max-width:860px){.brifler{grid-template-columns:minmax(0,1fr)}}
-.brif-t{display:grid;gap:6px}
-.brif-t .eyebrow{color:var(--violet)}
-.brif-t p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
-#brifList{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
-#brifList a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.3;transition:border-color .15s,background .15s}
-#brifList a:hover{border-color:var(--ink);background:var(--soft)}
-#brifList a::before{content:"PDF";flex:none;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--coral);border-radius:6px;padding:4px 6px}
-#brifList small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+/*MASA_CSS*/
 </style>
 
 <header class="top">
   <div class="wrap">
-    <a class="logos" href="#masa" aria-label="Kriz Masası: İzmir Kâtip Çelebi Üniversitesi ve DEOSGB ders konukluğu">
-      <img src="{{LOGO_IKCU}}" alt="İzmir Kâtip Çelebi Üniversitesi" width="300" height="149">
-      <span class="x" aria-hidden="true">×</span>
-      <img src="{{LOGO_DEOSGB}}" alt="DEOSGB Ortak Sağlık ve Güvenlik Birimi" width="861" height="303">
-    </a>
+    <a class="marka" href="#masa"><i aria-hidden="true"></i>Kriz Masası</a>
     <nav class="tabs" aria-label="Bölümler" style="margin-left:auto">
       <a href="#masa" data-tab="masa">Kriz Masası</a>
       <a href="#gercek" data-tab="gercek">Gerçek Krizler</a>
@@ -653,85 +580,34 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
   </div>
 </header>
 
-<section class="opening" id="opening" aria-labelledby="openTitle">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="copy">
-      <span class="badge"><b>KRİZ MASASI</b>Konuk dersi · Halkla İlişkiler ve Reklamcılık</span>
-      <h2 id="openTitle"><span class="w">Kriz</span> <span class="w red">iletişimi</span> <span class="w">simülasyonu</span></h2>
-      <p class="lead">Kriz Masası, halkla ilişkiler ve reklamcılık öğrencileri için hazırlanmış bir vaka uygulamasıdır. Katılımcılar altı kurumsal krizden birini kurum adına yönetir, aldıkları kararların paydaş güvenine, kamuoyundaki yayılıma ve çalışan moraline etkisini aşama aşama görür.</p>
-      <div class="ctas">
-        <a class="btn violet big" href="#masa" id="startCta">Senaryolar</a>
-        <a class="btn ghost big" href="#promptlar">Prompt kütüphanesi</a>
-      </div>
-      <div class="facts">
-        <div><b>6</b><span>kriz senaryosu</span></div>
-        <div><b>30</b><span>karar aşaması</span></div>
-        <div><b>10</b><span>gerçek vaka</span></div>
-        <div><b>12</b><span>prompt şablonu</span></div>
-      </div>
-    </div>
-    <aside class="countdown">
-      <span class="eyebrow">Uygulama akışı</span>
-      <ol class="nasil">
-        <li><b>Hazırlık.</b> İki sayfalık brif kurumu, paydaşları ve ilgili mevzuatı tanıtır.</li>
-        <li><b>Kriz yönetimi.</b> Kriz beş aşamada ilerler. Her aşamada yeni gelişmeler ve üç iletişim seçeneği yer alır.</li>
-        <li><b>Değerlendirme.</b> Kriz karnesi, alınan kararları önerilen yaklaşımla karşılaştırır.</li>
-        <li><b>İletişim planı.</b> İlk açıklama, olası basın soruları ve kanal planı tek belgede toplanır.</li>
-      </ol>
-      <p><strong style="color:var(--ink)">Kurumsal İletişimde Çevik Yaklaşımlar</strong><br>Banu Erkoç · İKÇÜ Halkla İlişkiler ve Reklamcılık konuk dersi</p>
-    </aside>
-  </div>
-</section>
-
-<div class="ticker">
-  <div class="live"><i></i>CANLI</div>
-  <div class="track" aria-hidden="true"><div class="run" id="tickerRun"></div></div>
-</div>
-
 <main class="wrap">
 
 <section data-view="masa" id="v-masa">
-  <nav class="steps" aria-label="Adımlar">
-    <button type="button" data-step="secim"><b>1</b>Senaryo</button>
-    <span aria-hidden="true"></span>
-    <button type="button" data-step="masa" class="takim-only"><b>2</b>Kriz masası</button>
-    <span aria-hidden="true" class="takim-only"></span>
-    <button type="button" data-step="yonet"><b>2</b>Kriz yönetimi</button>
-    <span aria-hidden="true"></span>
-    <button type="button" data-step="plan"><b>3</b>Karne ve plan</button>
-  </nav>
-
-  <div class="step" id="st-secim">
-    <div class="stephead">
-      <h2>Senaryo seçimi</h2>
-      <p>Uygulama bireysel ya da takım halinde yürütülebilir. Senaryolardaki kurumlar ve olaylar kurgusaldır.</p>
+  <div class="step" id="st-secim" style="gap:0">
+    <div class="giris">
+      <h1>Kriz iletişimi simülasyonu</h1>
+      <p>Masadaki her dosya, bir kurumun yaşadığı krizi anlatır. Katılımcılar seçtikleri krizi kurum adına yönetir, aldıkları kararların paydaş güvenine, kamuoyundaki yayılıma ve çalışan moraline etkisini aşama aşama görür.</p>
     </div>
-    <div class="modlar" role="radiogroup" aria-label="Oyun biçimi">
-      <button type="button" class="mod" role="radio" data-mod="bireysel" aria-checked="true">
-        <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-        <span class="mod-t"><b>Bireysel</b><span>Bütün kararları tek kişi alır. Projeksiyon eşliğinde sınıfça da uygulanabilir.</span></span>
-      </button>
-      <button type="button" class="mod" role="radio" data-mod="takim" aria-checked="false">
-        <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M12.5 15.4c1-.3 2.2-.4 3.5-.4 3 0 5.2 2 6 5"/></svg></span>
-        <span class="mod-t"><b>Takım</b><span>Sekiz kişiye kadar gruplar için. Katılımcılar kriz masasındaki unvanları paylaşır, her aşamada son kararı farklı bir unvan verir.</span></span>
-      </button>
+    <div class="oda">
+      <div class="sandalye u" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sandalye a" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tabla"><ul class="dosyalar" id="scenList" aria-label="Kriz senaryoları"></ul></div>
     </div>
-    <div class="choices" id="scenList" role="list"></div>
-    <div class="brifler">
-      <div class="brif-t">
-        <span class="eyebrow">Hazırlık brifleri</span>
-        <p>Kurum profili, olayın ilk bilgileri, paydaşlar, ilgili mevzuat ve hazırlık soruları. Senaryonun sonraki aşamaları briflerde yer almaz.</p>
-      </div>
-      <ul id="brifList"></ul>
+    <div class="akis">
+      <h2>Uygulama akışı</h2>
+      <ol>
+        <li><b>Hazırlık</b><span>İki sayfalık brif kurumu, paydaşları ve ilgili mevzuatı tanıtır.</span></li>
+        <li><b>Kriz yönetimi</b><span>Kriz beş aşamada ilerler. Her aşamada yeni gelişmeler ve üç iletişim seçeneği yer alır.</span></li>
+        <li><b>Değerlendirme</b><span>Kriz karnesi, alınan kararları önerilen yaklaşımla karşılaştırır.</span></li>
+        <li><b>İletişim planı</b><span>İlk açıklama, olası basın soruları ve kanal planı tek belgede toplanır.</span></li>
+      </ol>
     </div>
   </div>
 
   <div class="step" id="st-masa" hidden>
     <div class="stephead">
-      <span class="eyebrow" id="masaEyebrow" style="color:var(--violet)">Kriz masası</span>
       <h2>Kriz masası</h2>
-      <p>Takımın adı ve her koltukta oturacak kişinin adı bu ekrana yazılıyor. Unvanlar senaryoya göre değiştirilebilir; boş koltuk bırakmak da mümkün.</p>
+      <p>Koltuklara ekip üyelerinin adı yazılır. Unvanlar değiştirilebilir, boş koltuk kalabilir.</p>
     </div>
     <div class="takimad">
       <label for="takimAd">Takım adı</label>
@@ -739,58 +615,22 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
     </div>
     <div class="masa" id="masaKur" data-edit="1"></div>
     <div class="masa-alt">
-      <button class="btn ghost" type="button" data-goto="secim">← Senaryolar</button>
-      <button class="btn violet big" type="button" id="masaBasla">Masa hazır →</button>
+      <button class="btn ghost" type="button" data-goto="secim">← Dosyalar</button>
+      <button class="btn violet big" type="button" id="masaBasla">Krizi başlat</button>
     </div>
   </div>
 
   <div class="step" id="st-yonet" hidden>
-    <div class="bar">
-      <div class="bar-t">
-        <span class="eyebrow" id="scenEyebrow">Kriz</span>
-        <h2 id="kurumAd"></h2>
-        <p id="scenSummary"></p>
-        <p class="ilham" id="scenIlham"></p>
-      </div>
-      <button class="btn ghost" type="button" data-goto="secim">Senaryolar</button>
-    </div>
-
-    <div class="masa oyun" id="masaBand" hidden></div>
-
-    <div class="desk">
-      <div class="col-feed">
-        <h3>Gündem</h3>
-        <ul class="feed" id="feed" aria-live="polite"></ul>
-      </div>
-
-      <div class="karar-col">
-        <ol class="asamalar" id="asamaList" aria-label="Aşamalar"></ol>
-        <div class="karar" id="karar">
-          <span class="eyebrow" id="kEyebrow">Aşama 1 / 5</span>
-          <h3 id="kBaslik"></h3>
-          <p class="kdurum" id="kDurum"></p>
-          <p class="ksoru" id="kSoru"></p>
-          <p class="ksahip" id="kSahip" hidden></p>
-          <div class="secenekler" id="kSecenek" role="group" aria-label="Seçenekler"></div>
-          <div class="kilit" id="kilitRow" hidden>
-            <button class="btn violet big" type="button" id="kilitBtn" disabled>Kararı kesinleştir</button>
-            <span id="kilitNot">Seçenekler masada tartışıldıktan sonra biri işaretleniyor.</span>
-          </div>
-          <p class="kisayol" id="kisayol">Klavye kısayolları: A, B, C seçim</p>
-          <div class="sonuc" id="kSonuc" hidden aria-live="polite">
-            <p class="snc-baslik" id="sBaslik"></p>
-            <p id="sMetin"></p>
-            <div class="deltalar" id="sDelta"></div>
-            <p class="ders" id="sDers"></p>
-            <div class="btnrow"><button class="btn violet big" type="button" id="nextBtn">Sonraki aşama →</button></div>
-          </div>
+    <div class="hud"><div class="hud-s">
+      <div class="hud-k"><b id="kurumAd"></b><button type="button" data-goto="secim">Dosyalara dön</button></div>
+      <ol class="asamalar" id="asamaList" aria-label="Aşamalar"></ol>
+      <div class="hud-m">
+        <div class="metreler">
+          <div class="metre"><span>Güven</span><b id="mGuven">0</b><i><em id="bGuven"></em></i></div>
+          <div class="metre ters"><span>Yayılım</span><b id="mYayilim">0</b><i><em id="bYayilim"></em></i></div>
+          <div class="metre"><span>Moral</span><b id="mMoral">0</b><i><em id="bMoral"></em></i></div>
         </div>
-      </div>
-
-      <div class="col-gauge">
-        <div class="radarwrap mini"><canvas id="radar" role="img" aria-label="Kriz radarı: her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz."></canvas></div>
-        <div class="gauge">
-          <svg viewBox="0 0 300 170" aria-hidden="true">
+        <div class="gauge"><svg viewBox="0 0 300 170" aria-hidden="true">
             <path d="M30 150 A120 120 0 0 1 90 46" fill="none" stroke="var(--teal)" stroke-width="22" stroke-linecap="round"/>
             <path d="M98 41 A120 120 0 0 1 202 41" fill="none" stroke="var(--sun)" stroke-width="22"/>
             <path d="M210 46 A120 120 0 0 1 270 150" fill="none" stroke="var(--coral)" stroke-width="22" stroke-linecap="round"/>
@@ -800,26 +640,42 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
           <div class="num" id="riskNum" aria-label="Risk puanı">0</div>
           <div class="weather" id="weather">Hafif rüzgar</div>
         </div>
-        <div class="metreler">
-          <div class="metre"><span>Paydaş güveni</span><b id="mGuven">0</b><i><em id="bGuven"></em></i></div>
-          <div class="metre ters"><span>Gündemde yayılım</span><b id="mYayilim">0</b><i><em id="bYayilim"></em></i></div>
-          <div class="metre"><span>Çalışan morali</span><b id="mMoral">0</b><i><em id="bMoral"></em></i></div>
+      </div>
+    </div></div>
+
+    <div class="masa oyun" id="masaBand" hidden></div>
+
+    <div class="desk">
+      <div class="col-feed">
+        <h3>Gündem</h3>
+        <ul class="feed" id="feed" aria-live="polite"></ul>
+        <h3>Gündem radarı</h3>
+        <div class="radarwrap mini"><canvas id="radar" role="img" aria-label="Kriz radarı: her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz."></canvas></div>
+        <p class="radar-k">Her nokta bir paylaşım. Merkeze yakın noktalar kurum için daha olumsuz.</p>
+      </div>
+
+      <div class="karar-col">
+        <div class="karar" id="karar">
+          <h2 id="kBaslik"></h2>
+          <p class="kdurum" id="kDurum"></p>
+          <p class="ksoru" id="kSoru"></p>
+          <div class="secenekler" id="kSecenek" role="group" aria-label="Seçenekler"></div>
+          <div class="kilit" id="kilitRow" hidden>
+            <button class="btn violet big" type="button" id="kilitBtn" disabled>Kararı kesinleştir</button>
+            <span id="kilitNot"></span>
+          </div>
+          <div class="sonuc" id="kSonuc" hidden aria-live="polite">
+            <p class="snc-baslik" id="sBaslik"></p>
+            <p id="sMetin"></p>
+            <div class="deltalar" id="sDelta"></div>
+            <p class="ders" id="sDers"></p>
+            <div class="btnrow"><button class="btn violet big" type="button" id="nextBtn">Sonraki aşama →</button></div>
+          </div>
+          <p class="kisayol" id="kisayol"></p>
         </div>
-        <div class="verdict">
-          <span class="pill" id="clusterPill" data-c="kaza">Kaza kümesi</span>
-          <span class="eyebrow" style="color:var(--muted)">Önerilen strateji</span>
-          <strong id="stratName">–</strong>
-          <details class="more"><summary>Neden?</summary><p id="stratText"></p><ul class="why" id="whyList"></ul></details>
-        </div>
-        <div class="settings">
-          <label for="rep">Kriz öncesi itibar</label>
-          <select id="rep">
-            <option value="iyi">Güçlü</option>
-            <option value="orta" selected>Orta</option>
-            <option value="zayif">Zayıf</option>
-          </select>
-          <label class="check"><input type="checkbox" id="hist"> Kurumun geçmişinde benzer bir kriz var</label>
-          <button class="btn ghost" type="button" id="resetBtn">Senaryoyu yeniden başlat</button>
+        <div class="analiz">
+          <details open><summary>Durum analizi: <span id="clusterPill"></span>, önerilen strateji <span id="stratName"></span></summary><p id="stratText"></p><ul class="why" id="whyList"></ul></details>
+          <button type="button" id="resetBtn">Senaryoyu yeniden başlat</button>
         </div>
       </div>
     </div>
@@ -902,7 +758,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
         <g class="seat" style="--dx:-90px;--dy:0px"><circle cx="48" cy="140" r="20" fill="var(--sun)"/><text x="48" y="182">Kalite</text></g>
       </g>
       <g class="top">
-        <ellipse cx="210" cy="140" rx="140" ry="76" fill="#f4ede4" stroke="#e2d6c6" stroke-width="3"/>
+        <ellipse cx="210" cy="140" rx="140" ry="76" fill="#e9dfcf" stroke="#c3b194" stroke-width="4"/>
         <g class="items">
           <rect x="150" y="112" width="58" height="40" rx="4" fill="#fff" stroke="#e2d6c6" stroke-width="2" transform="rotate(-8 179 132)"/>
           <rect x="158" y="122" width="34" height="3" fill="#d9cfc2" transform="rotate(-8 179 132)"/>
@@ -923,7 +779,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="flash" id="flash" hidden role="dialog" aria-modal="true" aria-labelledby="flashTitle">
   <div class="flash-in">
-    <div class="flash-top"><i></i>SON DAKİKA</div>
+    <div class="flash-top"><i></i>Son dakika</div>
     <div class="flash-body">
       <span class="eyebrow" id="flashEyebrow"></span>
       <h2 id="flashTitle"></h2>
@@ -966,7 +822,7 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
       <ul class="loop">
         <li>Dinle</li><li class="arrow">→</li><li>Taslak çıkar</li><li class="arrow">→</li><li class="human">İnsan kontrol eder</li><li class="arrow">→</li><li>Yayınla</li><li class="arrow">→</li><li>Ölç</li><li class="arrow">→</li><li>Öğren, başa dön</li>
       </ul>
-      <p style="margin:0;color:var(--muted)">Yapay zeka, kırmızı çerçeveli adım dışındaki her adımı hızlandırıyor. Çeviklik, metni hızlı yazmaktan çok döngüyü kısa tutup her turda öğrenmekten geliyor.</p>
+      <p style="margin:0;color:var(--muted)">Yapay zeka, koyu renkli adım dışındaki her adımı hızlandırıyor. Çeviklik, metni hızlı yazmaktan çok döngüyü kısa tutup her turda öğrenmekten geliyor.</p>
     </div>
     <div class="card full">
       <h3>Durumsal Kriz İletişimi Teorisi (SCCT)</h3>
@@ -1014,10 +870,57 @@ body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:
 </section>
 </main>
 
+<section class="vakabant" id="vakaBant" aria-labelledby="vbBaslik">
+  <div class="wrap">
+    <h2 id="vbBaslik">Son iki yılın gerçek krizleri</h2>
+    <ul id="vakaListe"></ul>
+  </div>
+</section>
+
+<dialog class="klasor" id="dosya" aria-labelledby="dBaslik">
+  <div class="k-ust"><span id="dNo"></span><button type="button" id="dKapat">Kapat</button></div>
+  <div class="k-ic">
+    <div>
+      <h2 id="dBaslik"></h2>
+      <p class="k-kur"><b id="dKurum"></b><span id="dSektor"></span></p>
+      <p id="dOzet"></p>
+      <h3>İlk paylaşımlar</h3>
+      <ul class="k-post" id="dPost"></ul>
+      <p class="k-kaynak" id="dKaynak"></p>
+    </div>
+    <div>
+      <h3>Uygulama biçimi</h3>
+    <div class="modlar" role="radiogroup" aria-label="Oyun biçimi">
+      <button type="button" class="mod" role="radio" data-mod="bireysel" aria-checked="true">
+        <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <span class="mod-t"><b>Bireysel</b><span>Bütün kararları tek kişi alır. Projeksiyon eşliğinde sınıfça da uygulanabilir.</span></span>
+      </button>
+      <button type="button" class="mod" role="radio" data-mod="takim" aria-checked="false">
+        <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M12.5 15.4c1-.3 2.2-.4 3.5-.4 3 0 5.2 2 6 5"/></svg></span>
+        <span class="mod-t"><b>Takım</b><span>Sekiz kişiye kadar gruplar için. Katılımcılar kriz masasındaki unvanları paylaşır, her aşamada son kararı farklı bir unvan verir.</span></span>
+      </button>
+    </div>
+      <details class="k-kosul">
+        <summary>Başlangıç koşulları</summary>
+        <div>
+          <label for="rep">Kurumun kriz öncesi itibarı
+          <select id="rep"><option value="iyi">Güçlü</option><option value="orta" selected>Orta</option><option value="zayif">Zayıf</option></select></label>
+          <label class="check"><input type="checkbox" id="hist"> Kurumun geçmişinde benzer bir kriz var</label>
+        </div>
+      </details>
+      <div class="k-git">
+        <button class="btn violet big" type="button" id="dBasla">Krizi başlat</button>
+        <a class="btn ghost big" id="dBrif" target="_blank" rel="noopener">Hazırlık brifi (PDF, 2 sayfa)</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
-    <span>Kriz Masası · İzmir Katip Çelebi Üniversitesi ders konukluğu, 19 Ekim 2026 · Banu Erkoç</span>
+    <span>Kriz Masası · Hazırlayan: Banu Erkoç</span>
     <span>Senaryolardaki kurumlar, kişiler ve olaylar kurgusaldır.</span>
+    <img class="alt-logo" src="{{LOGO_DEOSGB}}" alt="DEOSGB Ortak Sağlık ve Güvenlik Birimi" width="861" height="303">
   </div>
 </footer>
 

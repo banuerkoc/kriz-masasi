@@ -1,5 +1,4 @@
 /* ---------------- Görsel ayarlar ---------------- */
-const SCEN_COLOR = {fabrika:["var(--sun-t)","#e0a800"], robot:["var(--blue-t)","var(--blue)"], video:["var(--red-t)","var(--violet)"], sut:["var(--teal-t)","var(--teal)"], kilit:["var(--orange-t)","var(--pink)"], megafon:["var(--red-t)","var(--coral)"]};
 const CH = {
   "X":{c:"#1d1d1f",ab:"X"}, "Instagram":{c:"#e0337a",ab:"IG"}, "TikTok":{c:"#0aa8b0",ab:"TT"}, "LinkedIn":{c:"#1666c5",ab:"in"},
   "Haber":{c:"#f07c00",ab:"HB"}, "Basın":{c:"#c99700",ab:"BS"}, "İç kanal":{c:"#4a4744",ab:"İÇ"}, "Şikayet sitesi":{c:"#e5463a",ab:"ŞK"}
@@ -112,7 +111,7 @@ function drawRadar(now){
   const {ctx, w, dpr, colors} = radar; if (!ctx || !w) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, w);
-  const c = w / 2, R = w / 2 - 26; if (R < 12) return;
+  const c = w / 2, R = w / 2 - 46; if (R < 12) return;
   const text = colors["--stage-text"] || "#fff";
   ctx.strokeStyle = colors["--line"] || "#ebe6e0"; ctx.lineWidth = 1;
   for (let i = 1; i <= 4; i++){ ctx.beginPath(); ctx.arc(c, c, R * i / 4, 0, Math.PI * 2); ctx.stroke(); }
@@ -123,17 +122,19 @@ function drawRadar(now){
     ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(a0) * R, c + Math.sin(a0) * R); ctx.stroke();
     const a = -Math.PI / 2 + i * sector;
     ctx.fillStyle = colors["--muted"] || "#6f6862";
-    ctx.fillText(name === "Şikayet sitesi" ? "Şikayet" : name, c + Math.cos(a) * (R + 14), c + Math.sin(a) * (R + 14));
+    ctx.textAlign = Math.cos(a) > .3 ? "left" : Math.cos(a) < -.3 ? "right" : "center";
+    ctx.fillText(name === "Şikayet sitesi" ? "Şikayet" : name, c + Math.cos(a) * (R + 9), c + Math.sin(a) * (R + 12));
+    ctx.textAlign = "center";
   });
   /* tarama ışını */
   if (!reduceMotion){
     radar.angle = (now / 4000 * Math.PI * 2) % (Math.PI * 2);
     const g = ctx.createConicGradient ? ctx.createConicGradient(radar.angle - Math.PI / 3, c, c) : null;
     if (g){
-      g.addColorStop(0, "rgba(179,18,46,0)"); g.addColorStop(1/6 - .001, "rgba(179,18,46,.14)"); g.addColorStop(1/6, "rgba(179,18,46,0)"); g.addColorStop(1, "rgba(179,18,46,0)");
+      g.addColorStop(0, "rgba(44,102,112,0)"); g.addColorStop(1/6 - .001, "rgba(44,102,112,.14)"); g.addColorStop(1/6, "rgba(44,102,112,0)"); g.addColorStop(1, "rgba(44,102,112,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = "rgba(179,18,46,.55)"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(44,102,112,.55)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(radar.angle) * R, c + Math.sin(radar.angle) * R); ctx.stroke();
   }
   /* noktalar */
@@ -173,27 +174,41 @@ const ICONS = {
   kilit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   megafon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'
 };
+const EGIM = [-1.1, .7, -.5, .9, -.8, 1.1];
 function renderScenList(){
   const box = $("#scenList"); box.textContent = "";
-  SCENARIOS.forEach(s => {
-    const [bg, fg] = SCEN_COLOR[s.ikon] || ["var(--blue-t)", "var(--blue)"];
-    const b = el("button", {type: "button", class: "choice", role: "listitem", style: `--c:${bg};--cc:${fg}`});
-    const ic = el("span", {class: "ic"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
-    b.append(ic, el("h3", {text: s.baslik}), el("div", {}, el("div", {class: "kurum-ad", text: s.kurum}), el("div", {class: "meta", text: s.sektor})),
-      el("p", {text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."}), el("p", {class: "ilham", text: "Kurum adının kaynağı: " + s.ilham}),
-      el("span", {class: "go", text: takimMi() ? "5 karar aşaması · Kriz masası" : "5 karar aşaması"}));
-    b.onclick = () => startScen(s.id);
-    box.append(b);
+  SCENARIOS.forEach((s, i) => {
+    const g = s.asamalar[0].g, h = g.find(x => x[0] === "Haber") || g[0];
+    const ic = el("span", {class: "ic", "aria-hidden": "true"}); ic.innerHTML = ICONS[s.ikon] || ICONS.fabrika;
+    const b = el("button", {type: "button", class: "dos", style: `--r:${EGIM[i % 6]}deg`, "aria-haspopup": "dialog"},
+      el("span", {class: "kagit"}, el("small", {text: h[1]}), document.createTextNode(h[2])),
+      el("span", {class: "kapak"}, el("strong", {text: s.baslik}), ic, el("span", {class: "kur", text: s.kurum}), el("span", {class: "oz", text: s.ozet.split(". ")[0].replace(/\.$/, "") + "."})));
+    b.onclick = () => dosyaAc(s, i);
+    box.append(el("li", {style: `--i:${i}`}, b));
   });
+}
+/* Açılan dosya: olay, uygulama biçimi, brif ve başlatma tek yerde */
+let acikDosya = null;
+function dosyaAc(s, i){
+  acikDosya = s;
+  $("#dNo").textContent = `Dosya ${i + 1} / ${SCENARIOS.length}`;
+  $("#dBaslik").textContent = s.baslik; $("#dKurum").textContent = s.kurum; $("#dSektor").textContent = s.sektor; $("#dOzet").textContent = s.ozet;
+  $("#dKaynak").textContent = "Kurum kurgusaldır. Adının kaynağı: " + s.ilham + ".";
+  const ul = $("#dPost"); ul.textContent = "";
+  s.asamalar[0].g.forEach(([kanal, kaynak, metin, erisim]) => { const ch = chOf(kanal);
+    ul.append(el("li", {}, el("span", {class: "av", "aria-hidden": "true", style: `background:${ch.c}`, text: ch.ab}), el("div", {}, document.createTextNode(metin), el("small", {text: `${kaynak}, ${kanal}` + (erisim ? ` · ${fmtNum(erisim)} kişi gördü` : "")})))); });
+  $("#dBrif").href = brifAdi(s, i);
+  $("#dosya").showModal(); $("#dosya").scrollTop = 0;
+}
+function renderVakaListe(){
+  const ul = $("#vakaListe");
+  GERCEK.forEach(v => { const b = el("button", {type: "button"}, el("b", {text: v.marka}), el("span", {text: `${v.kategori}, ${v.tarih}`}));
+    b.onclick = () => { gFiltre = "Tümü"; renderGercek(); setTab("gercek", true); try { history.replaceState(null, "", "#gercek"); } catch {} document.getElementById("vaka-" + v.id)?.scrollIntoView(); };
+    ul.append(el("li", {}, b)); });
 }
 
 /* Hazırlık brifleri: brif/olustur.js ile aynı dosya adları */
 const brifAdi = (s, i) => `brifler/brif-${String(i + 1).padStart(2, "0")}-${s.baslik.toLocaleLowerCase("tr").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
-function renderBrifler(){
-  const ul = $("#brifList"); if (!ul) return; ul.textContent = "";
-  SCENARIOS.forEach((s, i) => ul.append(el("li", {}, el("a", {href: brifAdi(s, i), target: "_blank", rel: "noopener"}, el("span", {}, document.createTextNode(s.baslik), el("small", {text: s.kurum}))))));
-}
-
 /* ---------------- Adımlar ---------------- */
 let step = "secim", chosen = false;
 function goStep(t){
@@ -202,21 +217,11 @@ function goStep(t){
   if (t === "masa" && !takimMi()) t = "yonet";
   step = t;
   ["secim", "masa", "yonet", "plan"].forEach(k => $("#st-" + k).hidden = k !== t);
-  const order = ["secim", "masa", "yonet", "plan"];
-  let no = 0;
-  document.querySelectorAll(".steps button").forEach(b => { if (b.dataset.step !== "masa" || takimMi()) b.querySelector("b").textContent = ++no; });
   if (t !== "yonet") toastTemizle();
   if (t === "masa") renderMasa($("#masaKur"), true);
-  document.querySelectorAll(".steps button").forEach(b => {
-    const k = b.dataset.step;
-    if (k === t) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
-    b.dataset.done = order.indexOf(k) < order.indexOf(t) ? "1" : "0";
-    b.disabled = (k !== "secim" && !chosen) || (k === "plan" && !state.bitti);
-  });
-  $("#opening").hidden = !(currentTab === "masa" && t === "secim");
   if (t === "yonet"){ renderAll(); requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); }); }
   if (t === "plan") preparePlan();
-  if (t === "secim" && !$("#opening").hidden) requestAnimationFrame(() => { netBuild(); });
+  bantGoster();
   window.scrollTo({top: 0, behavior: "auto"});
 }
 function puan(){
@@ -251,7 +256,7 @@ function preparePlan(){
 function startScen(id){
   selectScen(id); chosen = true;
   if (takimMi()){ goStep("masa"); return; }
-  masaKurulumu();
+  goStep("yonet"); setTimeout(() => haberVer(0), 700);
 }
 function masaMetni(){
   const dolu = [...UST, ...ALT].filter(isimOf);
@@ -293,22 +298,15 @@ function renderFeed(){
   });
 }
 
-function renderTicker(){
-  const sig = visibleSignals().slice().reverse().slice(0, 6);
-  const run = $("#tickerRun"); run.textContent = "";
-  const items = sig.length ? sig : [{asama: 0, kanal: "Kriz Masası", metin: "Senaryo seçildiğinde gündem burada akmaya başlayacak."}];
-  items.forEach(x => run.append(el("span", {}, el("b", {text: "Aşama " + (x.asama + 1) + " · " + x.kanal}), document.createTextNode(x.metin))));
-}
-
 function renderGauges(){
   const r = scct();
   $("#riskNum").textContent = r.score;
   $("#needle").style.transform = `rotate(${-90 + r.score * 1.8}deg)`;
   $("#weather").textContent = weatherOf(r.score)[0];
   [["Guven", state.guven], ["Yayilim", state.yayilim], ["Moral", state.moral]].forEach(([k, v]) => { $("#m" + k).textContent = v; $("#b" + k).style.width = v + "%"; });
-  const pill = $("#clusterPill"); pill.dataset.c = r.kume; pill.textContent = CLUSTERS[r.kume].ad;
+  $("#clusterPill").textContent = CLUSTERS[r.kume].ad.toLocaleLowerCase("tr");
   const wl = $("#whyList"); wl.textContent = ""; r.why.forEach(t => wl.append(el("li", {text: t})));
-  $("#stratName").textContent = STRATS[r.eff].ad;
+  $("#stratName").textContent = STRATS[r.eff].ad.toLocaleLowerCase("tr");
   $("#stratText").textContent = STRATS[r.eff].metin;
 }
 
@@ -323,18 +321,14 @@ function renderAsama(){
     if (j < state.secimler.length) d = x.op[state.secimler[j]].best ? "iyi" : (x.op[state.secimler[j]].e[0] < -10 ? "kotu" : "orta");
     ol.append(el("li", {"data-s": d}, el("b", {text: String(j + 1).padStart(2, "0")}), el("span", {text: x.b})));
   });
-  $("#kEyebrow").textContent = `Aşama ${i + 1} / ${s.asamalar.length} · ${a.b}`;
   $("#kBaslik").textContent = a.b;
   $("#kDurum").textContent = a.d;
   $("#kSoru").textContent = a.soru;
   const box = $("#kSecenek"); box.textContent = "";
   const secili = state.cevaplandi ? state.secimler[i] : -1;
-  const ks = $("#kSahip");
-  ks.hidden = !takimMi();
-  if (takimMi()){ const k = sozSahibi(); ks.textContent = `Bu aşamanın karar sahibi: ${kisi(k)}. Seçenekler masada tartışıldıktan sonra son söz bu koltukta.`; }
   $("#kilitRow").hidden = !takimMi() || state.cevaplandi;
   $("#kilitBtn").disabled = state.secili < 0;
-  $("#kilitNot").textContent = state.secili < 0 ? "Seçenekler masada tartışıldıktan sonra biri işaretleniyor." : "Karar kesinleşene kadar seçim değiştirilebilir.";
+  $("#kilitNot").textContent = state.secili < 0 ? `Son karar: ${kisi(sozSahibi())}.` : `Son karar: ${kisi(sozSahibi())}. Kesinleşene kadar seçim değiştirilebilir.`;
   $("#kisayol").textContent = state.cevaplandi ? "Klavye kısayolu: Enter, sonraki adım" : takimMi() ? "Klavye kısayolları: A, B, C seçim · Enter karar" : "Klavye kısayolları: A, B, C seçim";
   sira(i).forEach((oi, pos) => {
     const o = a.op[oi];
@@ -353,16 +347,16 @@ function renderAsama(){
   const sn = $("#kSonuc");
   sn.hidden = !state.cevaplandi;
   if (state.cevaplandi){
-    const o = a.op[secili];
+    const o = a.op[secili]; sn.dataset.r = o.best ? "iyi" : "kotu";
     const sb = $("#sBaslik"); sb.dataset.r = o.best ? "iyi" : "kotu";
     sb.textContent = o.best ? "Etkili bir karar." : "Bu karar krizi büyüttü.";
     $("#sMetin").textContent = o.s;
     const dl = $("#sDelta"); dl.textContent = "";
     [["Güven", o.e[0], 1], ["Yayılım", o.e[1], -1], ["Moral", o.e[2], 1]].forEach(([ad, v, yon]) => {
       if (!v) return;
-      dl.append(el("span", {"data-p": String(v * yon > 0 ? 1 : 0), text: `${ad} ${v > 0 ? "+" : ""}${v}`}));
+      dl.append(el("span", {"data-p": String(v * yon > 0 ? 1 : 0)}, el("b", {text: (v > 0 ? "+" : "−") + Math.abs(v)}), document.createTextNode(ad)));
     });
-    if (a.k) dl.append(el("span", {"data-p": "0", text: "Kriz türü: " + CLUSTERS[a.k].ad}));
+    if (a.k) dl.append(el("span", {"data-p": "0", text: "Kriz artık " + CLUSTERS[a.k].ad.toLocaleLowerCase("tr") + " içinde"}));
     $("#sDers").textContent = a.ders;
     $("#nextBtn").textContent = i === s.asamalar.length - 1 ? "Kriz karnesi ve plan →" : "Sonraki aşama →";
   }
@@ -381,11 +375,11 @@ function ilerle(){
   if (state.asama >= state.scen.asamalar.length - 1){ state.bitti = true; goStep("plan"); return; }
   state.asama++; state.cevaplandi = false; state.secili = -1;
   renderAll();
-  (takimMi() ? $("#masaBand") : $("#karar")).scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+  window.scrollTo({top: Math.max(0, $("#st-yonet").offsetTop - 1), behavior: reduceMotion ? "auto" : "smooth"});
   haberVer(state.asama);
 }
 
-function renderAll(){ if (takimMi()) renderMasa($("#masaBand"), false); $("#masaBand").hidden = !takimMi(); renderAsama(); renderFeed(); renderGauges(); renderTicker(); if (reduceMotion) drawRadar(performance.now()); }
+function renderAll(){ if (takimMi()) renderMasa($("#masaBand"), false); $("#masaBand").hidden = !takimMi(); renderAsama(); renderFeed(); renderGauges(); if (reduceMotion) drawRadar(performance.now()); }
 
 function baslangic(){
   const rep = $("#rep").value, hist = $("#hist").checked;
@@ -403,9 +397,7 @@ function reset(){
 function selectScen(id){
   const s = SCENARIOS.find(x => x.id === id); if (!s) return;
   state.scen = s;
-  $("#kurumAd").textContent = s.kurum; $("#scenEyebrow").textContent = s.baslik + " · " + s.sektor;
-  $("#scenSummary").textContent = s.ozet;
-  $("#scenIlham").textContent = "Kurum adının kaynağı: " + s.ilham;
+  $("#kurumAd").textContent = s.kurum;
   reset();
 }
 
@@ -484,7 +476,7 @@ function planText(p){
   lines.push("", "KANAL PLANI"); (p.kanal_plani || []).forEach(x => lines.push(`${x.zaman}: ${x.aksiyon}`));
   lines.push("", "YAYINDAN ÖNCE DOĞRULA"); (p.dogrulanacaklar || []).forEach(x => lines.push("- " + x));
   lines.push("", "KAÇIN"); (p.kacinilacaklar || []).forEach(x => lines.push("- " + x));
-  lines.push("", "Kriz Masası · İKÇÜ Halkla İlişkiler ve Reklamcılık · Senaryo kurgusaldır.");
+  lines.push("", "Kriz Masası · Senaryo kurgusaldır.");
   return lines.join("\n");
 }
 
@@ -591,15 +583,13 @@ function renderMasa(box, edit){
       d.append(av, u, i);
     } else {
       d.append(av, el("small", {text: unvanOf(k)}), el("b", {class: isimOf(k) ? "" : "bos", text: isimOf(k) || "Boş koltuk"}));
-      if (aktif === k) d.append(el("span", {class: "soz", text: "SÖZ SENDE"}));
     }
     return d;
   };
   UST.forEach(k => box.append(koltuk(k, "ust")));
   const y = el("div", {class: "masa-yuzey"});
   if (edit) y.append(el("div", {}, el("span", {class: "eyebrow", text: state.scen.baslik}), el("strong", {text: state.scen.kurum}), el("small", {text: "Kriz masası · 8 koltuk"})));
-  else y.append(el("div", {}, el("span", {class: "eyebrow", text: (takim.ad || "Kriz masası") + " · Aşama " + (state.asama + 1) + " / " + state.scen.asamalar.length}),
-    el("strong", {text: state.scen.asamalar[state.asama].b}), el("span", {class: "soz-ok"}, el("i"), document.createTextNode("Söz: " + kisi(aktif)))));
+  else y.append(el("p", {text: (takim.ad ? takim.ad + ", " : "") + state.scen.asamalar[state.asama].b.toLocaleLowerCase("tr") + ": son karar " + kisi(aktif)}));
   box.append(y);
   ALT.forEach(k => box.append(koltuk(k, "alt")));
 }
@@ -613,7 +603,7 @@ function toastGoster(x, gecikme){
     const ch = chOf(x.kanal);
     const t = el("div", {class: "toast", style: `--c:${ch.c}`, role: "status"},
       el("span", {class: "av", style: `background:${ch.c}`, text: ch.ab}),
-      el("div", {}, el("small", {}, el("b", {text: "YENİ"}), document.createTextNode(`${x.kaynak} · ${x.kanal}`)), el("p", {text: x.metin})));
+      el("div", {}, el("small", {}, el("b", {text: "Yeni"}), document.createTextNode(`${x.kaynak} · ${x.kanal}`)), el("p", {text: x.metin})));
     const kapat = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
     t.onclick = kapat;
     const box = $("#toasts"); box.prepend(t);
@@ -677,96 +667,12 @@ function renderGercek(){
     v.kaynaklar.forEach(k => kay.append(el("a", {href: k.url, target: "_blank", rel: "noopener noreferrer", text: k.ad})));
     const dl = el("dl");
     [["Ne oldu?", v.ozet], ["Kurum nasıl konuştu?", v.iletisim], ["Nasıl kapandı?", v.sonuc]].forEach(([t, d]) => dl.append(el("div", {}, el("dt", {text: t}), el("dd", {text: d}))));
-    g.append(el("article", {class: "vaka"},
+    g.append(el("article", {class: "vaka", id: "vaka-" + v.id},
       el("header", {}, el("div", {}, el("span", {class: "eyebrow", style: "color:var(--muted)", text: v.tarih + " · " + v.kategori}), el("h3", {text: v.marka})),
         el("div", {class: "meta"}, el("span", {class: v.ulke === "Türkiye" ? "tr" : "dunya", text: v.ulke === "Türkiye" ? "Türkiye" : v.yer}), el("span", {class: "pill", "data-c": v.scct, text: CLUSTERS[v.scct].ad}))),
       dl, el("p", {class: "ders-v"}, el("b", {text: "Ders: "}), document.createTextNode(v.ders)), kay));
   });
 }
-
-/* ---------------- Açılış: yayılan paylaşım ağı ---------------- */
-const net = {cv: null, ctx: null, w: 0, h: 0, dpr: 1, nodes: [], edges: [], adj: [], next: 0, visible: true, col: {}};
-const HUBS = ["X", "TikTok", "Haber", "Instagram", "LinkedIn", "TV", "WhatsApp"];
-function netColors(){
-  const cs = getComputedStyle(document.documentElement);
-  ["--violet", "--sun", "--muted", "--line", "--ink", "--surface"].forEach(k => net.col[k] = cs.getPropertyValue(k).trim());
-}
-function netBuild(){
-  if (!net.cv) return;
-  const r = net.cv.getBoundingClientRect(); if (!r.width) return;
-  net.dpr = Math.min(2, window.devicePixelRatio || 1); net.w = r.width; net.h = r.height;
-  net.cv.width = Math.round(r.width * net.dpr); net.cv.height = Math.round(r.height * net.dpr);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const n = Math.max(28, Math.min(95, Math.round(net.w * net.h / 9500)));
-  net.nodes = Array.from({length: n}, (_, i) => ({x: rnd() * net.w, y: rnd() * net.h, ph: rnd() * 6.28, sp: .4 + rnd() * .6, hub: i < HUBS.length ? HUBS[i] : null, lit: -1, hop: 0}));
-  net.edges = []; net.adj = net.nodes.map(() => []);
-  net.nodes.forEach((a, i) => {
-    const near = net.nodes.map((b, j) => [j, (a.x - b.x) ** 2 + (a.y - b.y) ** 2]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 3);
-    near.forEach(([j]) => { if (!net.adj[i].includes(j)){ net.adj[i].push(j); net.adj[j].push(i); net.edges.push([i, j]); } });
-  });
-  net.next = 0;
-}
-function netIgnite(now){
-  if (!net.nodes.length) return;
-  const right = net.nodes.map((nd, i) => i).filter(i => net.nodes[i].x > net.w * .45);
-  const pool = right.length ? right : net.nodes.map((_, i) => i);
-  const src = pool[Math.floor(Math.random() * pool.length)];
-  net.nodes.forEach(nd => { nd.lit = -1; nd.hop = 0; });
-  const q = [src]; net.nodes[src].lit = now;
-  while (q.length){
-    const i = q.shift();
-    net.adj[i].forEach(j => { if (net.nodes[j].lit < 0){ net.nodes[j].hop = net.nodes[i].hop + 1; net.nodes[j].lit = net.nodes[i].lit + 260 + Math.random() * 260; q.push(j); } });
-  }
-  net.next = now + 6500;
-}
-function netPos(nd, now){ const t = reduceMotion ? 0 : now / 1000 * nd.sp; return [nd.x + Math.cos(nd.ph + t) * 6, nd.y + Math.sin(nd.ph + t * 1.3) * 6]; }
-function netDraw(now){
-  const {ctx, w, h, dpr, col} = net; if (!ctx || !w) return;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  if (!reduceMotion && now > net.next) netIgnite(now);
-  const P = net.nodes.map(nd => netPos(nd, now));
-  const fadeL = x => w < 900 ? .35 : Math.min(1, .15 + Math.max(0, (x - w * .3) / (w * .45)));
-  const lit = nd => { if (nd.lit < 0 || now < nd.lit) return 0; const a = now - nd.lit; return a < 2600 ? 1 - a / 2600 : 0; };
-  ctx.lineWidth = 1;
-  net.edges.forEach(([i, j]) => {
-    const a = net.nodes[i], b = net.nodes[j], f = Math.min(fadeL(P[i][0]), fadeL(P[j][0]));
-    ctx.strokeStyle = col["--line"]; ctx.globalAlpha = .9 * f;
-    ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke();
-    if (a.lit >= 0 && b.lit >= 0){
-      const [s, e] = a.lit < b.lit ? [i, j] : [j, i];
-      if (now > net.nodes[s].lit){
-        const span = Math.max(1, net.nodes[e].lit - net.nodes[s].lit), p = Math.min(1, (now - net.nodes[s].lit) / span), fade = lit(net.nodes[e]) || (p < 1 ? 1 : 0);
-        if (fade > 0){
-          ctx.strokeStyle = net.nodes[s].hop < 2 ? col["--violet"] : col["--sun"]; ctx.globalAlpha = fade * f; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(P[s][0], P[s][1]); ctx.lineTo(P[s][0] + (P[e][0] - P[s][0]) * p, P[s][1] + (P[e][1] - P[s][1]) * p); ctx.stroke(); ctx.lineWidth = 1;
-        }
-      }
-    }
-  });
-  net.nodes.forEach((nd, i) => {
-    const [x, y] = P[i], f = fadeL(x), k = lit(nd);
-    const hot = nd.hop < 2 ? col["--violet"] : col["--sun"];
-    ctx.globalAlpha = f;
-    if (k > 0){
-      const age = now - nd.lit;
-      if (age < 900){ ctx.strokeStyle = hot; ctx.globalAlpha = f * (1 - age / 900); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 4 + age / 900 * 22, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1; ctx.globalAlpha = f; }
-      ctx.fillStyle = hot; ctx.beginPath(); ctx.arc(x, y, nd.hub ? 6 + k * 3 : 3 + k * 2.5, 0, 6.283); ctx.fill();
-    } else {
-      ctx.fillStyle = col["--line"]; ctx.beginPath(); ctx.arc(x, y, nd.hub ? 5 : 2.6, 0, 6.283); ctx.fill();
-    }
-    if (nd.hub && f > .5){
-      ctx.font = "700 11px 'JetBrains Mono', monospace"; const tw = ctx.measureText(nd.hub).width;
-      ctx.globalAlpha = f * (k > 0 ? 1 : .55);
-      ctx.fillStyle = k > 0 ? hot : col["--surface"]; ctx.strokeStyle = k > 0 ? hot : col["--line"];
-      const bx = x + 9, by = y - 20, bw = tw + 14, bh = 20;
-      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 6); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = k > 0 ? (nd.hop < 2 ? "#fff" : "#26221f") : col["--muted"]; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-      ctx.fillText(nd.hub, bx + 7, by + bh / 2 + 1);
-    }
-  });
-  ctx.globalAlpha = 1;
-}
-function netLoop(now){ if (net.visible && !$("#opening").hidden) netDraw(now); requestAnimationFrame(netLoop); }
 
 /* ---------------- Sekmeler ---------------- */
 let currentTab = "masa";
@@ -775,18 +681,18 @@ function setTab(t, scroll){
   currentTab = t;
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== t);
   document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  $("#opening").hidden = !(t === "masa" && step === "secim");
-  if (t === "masa") requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); netBuild(); });
+  bantGoster();
+  if (t === "masa") requestAnimationFrame(() => { sizeRadar(); drawRadar(performance.now()); });
   if (scroll) window.scrollTo({top: 0, behavior: "auto"});
 }
+function bantGoster(){ $("#vakaBant").hidden = !(currentTab === "masa" && step === "secim"); }
 function showTab(){ setTab(location.hash.slice(1)); }
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   const t = a.getAttribute("href").slice(1);
-  if (!["masa", "gercek", "promptlar", "rehber"].includes(t) || a.id === "startCta") return;
+  if (!["masa", "gercek", "promptlar", "rehber"].includes(t)) return;
   a.addEventListener("click", e => { e.preventDefault(); setTab(t, true); try { history.replaceState(null, "", "#" + t); } catch {} });
 });
 
-document.querySelectorAll(".steps button").forEach(b => b.onclick = () => goStep(b.dataset.step));
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goStep(b.dataset.goto));
 $("#nextBtn").onclick = ilerle;
 $("#kilitBtn").onclick = () => { if (state.secili >= 0) sec(state.secili); };
@@ -798,13 +704,15 @@ function modSec(m){
   state.mod = m; store.set("mod", m);
   document.body.classList.toggle("takim", m === "takim");
   document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === m)));
-  renderScenList();
-  if (chosen && step !== "secim"){ goStep("secim"); }
+  $("#dBasla").textContent = m === "takim" ? "Kriz masasını kur" : "Krizi başlat";
 }
 document.querySelectorAll(".mod").forEach(b => {
   b.onclick = () => modSec(b.dataset.mod);
   b.onkeydown = e => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)){ e.preventDefault(); const o = b.dataset.mod === "takim" ? "bireysel" : "takim"; modSec(o); document.querySelector(`.mod[data-mod="${o}"]`).focus(); } };
 });
+$("#dKapat").onclick = () => $("#dosya").close();
+$("#dosya").addEventListener("click", e => { if (e.target.id === "dosya") $("#dosya").close(); });
+$("#dBasla").onclick = () => { $("#dosya").close(); startScen(acikDosya.id); };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && flasKapat){ flasKapat(); return; }
   if (currentTab !== "masa" || step !== "yonet" || !$("#flash").hidden || !$("#setup").hidden) return;
@@ -827,24 +735,17 @@ $("#copyStatement").onclick = e => state.lastPlan && copy(state.lastPlan.ilk_aci
 $("#copyPlan").onclick = e => state.lastPlan && copy(planText(state.lastPlan), e.currentTarget);
 $("#pdfBtn").onclick = makePdf;
 window.addEventListener("hashchange", showTab);
-window.addEventListener("resize", () => { sizeRadar(); drawRadar(performance.now()); netBuild(); netDraw(performance.now()); });
-$("#startCta").onclick = e => { e.preventDefault(); setTab("masa"); goStep("secim"); requestAnimationFrame(() => $("#v-masa").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"})); };
-new MutationObserver(() => { readColors(); netColors(); drawRadar(performance.now()); }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+window.addEventListener("resize", () => { sizeRadar(); drawRadar(performance.now()); });
+new MutationObserver(() => { readColors(); drawRadar(performance.now()); }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 
 /* ---------------- Başlangıç ---------------- */
 radar.cv = $("#radar"); radar.ctx = radar.cv.getContext("2d"); readColors();
 state.mod = store.get("mod", "bireysel") === "takim" ? "takim" : "bireysel";
-document.body.classList.toggle("takim", takimMi());
-document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mod === state.mod)));
 $("#takimAd").value = takim.ad || "";
-renderScenList(); renderBrifler(); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
+renderScenList(); renderVakaListe(); modSec(state.mod); renderPrompts(); renderGercek(); selectScen(SCENARIOS[0].id); showTab(); goStep("secim");
 sizeRadar();
 if (reduceMotion) drawRadar(performance.now()); else requestAnimationFrame(radarLoop);
 document.fonts?.ready.then(() => drawRadar(performance.now()));
-net.cv = $("#net"); net.ctx = net.cv.getContext("2d"); netColors(); netBuild();
-new IntersectionObserver(es => { net.visible = es[0].isIntersecting; }).observe($("#opening"));
-if (reduceMotion){ netIgnite(performance.now() - 1200); netDraw(performance.now()); } else { netIgnite(performance.now()); requestAnimationFrame(netLoop); }
-
 
 (async () => {
   try { if (window.claude?.use) downloads = await claude.use("downloads"); } catch { downloads = null; }
